@@ -7,3 +7,12 @@ djangorestframework-simplejwt==5.5.1
 tensorflow-cpu
 numpy
 requests
+
+# Chatbot voice assistant (self-hosted, free) -- Meta's MMS speech
+# models via Hugging Face transformers. torch is the CPU build; these are
+# large installs (expect a few GB total including the download for
+# transformers' own first-run model downloads, which are separate from
+# this pip install).
+torch
+transformers
+soundfile

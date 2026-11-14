@@ -3,7 +3,7 @@ Testing/hardening pass -- chatbot app had no real test coverage. Covers
 intent matching against the curated FAQ, the fallback response, input
 sanitization/validation, and that the endpoint requires authentication.
 """
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
@@ -12,8 +12,11 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+from django.core.files.uploadedfile import SimpleUploadedFile
+
 from .gemini_chat import generate_chat_reply
 from .matcher import match_intent, sanitize_message
+from . import mms_speech
 
 User = get_user_model()
 
@@ -375,3 +378,234 @@ class ChatMessageViewAiTests(APITestCase):
             format="json",
         )
         mock_generate.assert_called_once_with("hello", [], "kn")
+
+
+def _make_wav_bytes(duration_seconds=1.0, sample_rate=16000):
+    """Tiny real WAV file (silence) for feeding transcribe_audio in tests --
+    real bytes through the real soundfile.read() path, only the ML model
+    itself is mocked."""
+    import io
+
+    import numpy as np
+    import soundfile as sf
+
+    samples = np.zeros(int(duration_seconds * sample_rate), dtype="float32")
+    buffer = io.BytesIO()
+    sf.write(buffer, samples, sample_rate, format="WAV", subtype="PCM_16")
+    return buffer.getvalue()
+
+
+class MmsSpeechTests(APITestCase):
+    """Direct unit tests of chatbot/mms_speech.py, independent of the view.
+    Mocks only the heavy model classes (VitsModel/AutoTokenizer/
+    Wav2Vec2ForCTC/AutoProcessor) -- torch and soundfile themselves run for
+    real, since they're cheap, pure-local operations with no network or
+    multi-GB download involved."""
+
+    def setUp(self):
+        # Model caches are module-level singletons -- reset between tests
+        # so one test's mocked model doesn't leak into the next.
+        mms_speech._tts_cache = {}
+        mms_speech._asr_model = None
+        mms_speech._asr_processor = None
+        mms_speech._asr_loaded_language = None
+
+    @patch("chatbot.mms_speech.AutoTokenizer")
+    @patch("chatbot.mms_speech.VitsModel")
+    def test_synthesize_speech_returns_wav_bytes_on_success(self, mock_vits_model, mock_tokenizer):
+        import torch
+
+        mock_model = MagicMock()
+        mock_model.return_value.waveform = torch.zeros(1, 1600)
+        mock_model.config.sampling_rate = 16000
+        mock_vits_model.from_pretrained.return_value = mock_model
+        mock_tokenizer.from_pretrained.return_value = MagicMock(return_value={"input_ids": torch.tensor([[1]])})
+
+        result = mms_speech.synthesize_speech("hello", "en")
+
+        self.assertIsInstance(result, bytes)
+        self.assertGreater(len(result), 0)
+        mock_vits_model.from_pretrained.assert_called_once_with("facebook/mms-tts-eng")
+
+    @patch("chatbot.mms_speech.AutoTokenizer")
+    @patch("chatbot.mms_speech.VitsModel")
+    def test_synthesize_speech_loads_the_right_model_per_language(self, mock_vits_model, mock_tokenizer):
+        import torch
+
+        mock_model = MagicMock()
+        mock_model.return_value.waveform = torch.zeros(1, 1600)
+        mock_model.config.sampling_rate = 16000
+        mock_vits_model.from_pretrained.return_value = mock_model
+        mock_tokenizer.from_pretrained.return_value = MagicMock(return_value={"input_ids": torch.tensor([[1]])})
+
+        mms_speech.synthesize_speech("ನಮಸ್ಕಾರ", "kn")
+
+        mock_vits_model.from_pretrained.assert_called_once_with("facebook/mms-tts-kan")
+
+    @patch("chatbot.mms_speech.AutoTokenizer")
+    @patch("chatbot.mms_speech.VitsModel")
+    def test_synthesize_speech_caches_the_model_across_calls(self, mock_vits_model, mock_tokenizer):
+        import torch
+
+        mock_model = MagicMock()
+        mock_model.return_value.waveform = torch.zeros(1, 1600)
+        mock_model.config.sampling_rate = 16000
+        mock_vits_model.from_pretrained.return_value = mock_model
+        mock_tokenizer.from_pretrained.return_value = MagicMock(return_value={"input_ids": torch.tensor([[1]])})
+
+        mms_speech.synthesize_speech("one", "en")
+        mms_speech.synthesize_speech("two", "en")
+
+        mock_vits_model.from_pretrained.assert_called_once()
+
+    @patch("chatbot.mms_speech.AutoTokenizer")
+    @patch("chatbot.mms_speech.VitsModel")
+    def test_synthesize_speech_returns_none_on_any_failure(self, mock_vits_model, mock_tokenizer):
+        mock_vits_model.from_pretrained.side_effect = RuntimeError("model load failed")
+
+        self.assertIsNone(mms_speech.synthesize_speech("hello", "en"))
+
+    @patch("chatbot.mms_speech.AutoProcessor")
+    @patch("chatbot.mms_speech.Wav2Vec2ForCTC")
+    def test_transcribe_audio_returns_transcript_on_success(self, mock_wav2vec, mock_processor):
+        import torch
+
+        mock_proc_instance = MagicMock()
+        mock_proc_instance.return_value.input_values = torch.zeros(1, 100)
+        mock_proc_instance.batch_decode.return_value = ["namaskara"]
+        mock_processor.from_pretrained.return_value = mock_proc_instance
+
+        mock_model_instance = MagicMock()
+        mock_model_instance.return_value.logits = torch.zeros(1, 10, 5)
+        mock_wav2vec.from_pretrained.return_value = mock_model_instance
+
+        result = mms_speech.transcribe_audio(_make_wav_bytes(), "en")
+
+        self.assertEqual(result, "namaskara")
+        mock_processor.from_pretrained.assert_called_once_with("facebook/mms-1b-all", target_lang="eng")
+
+    @patch("chatbot.mms_speech.AutoProcessor")
+    @patch("chatbot.mms_speech.Wav2Vec2ForCTC")
+    def test_transcribe_audio_switches_language_adapter_without_reloading_the_model(
+        self, mock_wav2vec, mock_processor
+    ):
+        import torch
+
+        mock_proc_instance = MagicMock()
+        mock_proc_instance.return_value.input_values = torch.zeros(1, 100)
+        mock_proc_instance.batch_decode.return_value = ["text"]
+        mock_processor.from_pretrained.return_value = mock_proc_instance
+
+        mock_model_instance = MagicMock()
+        mock_model_instance.return_value.logits = torch.zeros(1, 10, 5)
+        mock_wav2vec.from_pretrained.return_value = mock_model_instance
+
+        mms_speech.transcribe_audio(_make_wav_bytes(), "en")
+        mms_speech.transcribe_audio(_make_wav_bytes(), "kn")
+
+        mock_wav2vec.from_pretrained.assert_called_once()  # model loaded only once
+        mock_proc_instance.tokenizer.set_target_lang.assert_called_once_with("kan")
+        mock_model_instance.load_adapter.assert_called_once_with("kan")
+
+    @patch("chatbot.mms_speech.AutoProcessor")
+    @patch("chatbot.mms_speech.Wav2Vec2ForCTC")
+    def test_transcribe_audio_returns_none_on_any_failure(self, mock_wav2vec, mock_processor):
+        mock_wav2vec.from_pretrained.side_effect = RuntimeError("model load failed")
+
+        self.assertIsNone(mms_speech.transcribe_audio(_make_wav_bytes(), "en"))
+
+    @patch("chatbot.mms_speech.AutoProcessor")
+    @patch("chatbot.mms_speech.Wav2Vec2ForCTC")
+    def test_transcribe_audio_rejects_an_over_long_recording_without_touching_the_model(
+        self, mock_wav2vec, mock_processor
+    ):
+        long_audio = _make_wav_bytes(duration_seconds=mms_speech.MAX_AUDIO_SECONDS + 5)
+
+        result = mms_speech.transcribe_audio(long_audio, "en")
+
+        self.assertIsNone(result)
+        mock_wav2vec.from_pretrained.assert_not_called()
+
+
+class SpeechToTextViewTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.user = make_user()
+        self.url = reverse("chatbot-speech-to-text")
+        self.client.force_authenticate(self.user)
+
+    @patch("chatbot.views.transcribe_audio")
+    def test_successful_transcription_returns_the_transcript(self, mock_transcribe):
+        mock_transcribe.return_value = "when should I water my rice"
+        audio = SimpleUploadedFile("recording.wav", _make_wav_bytes(), content_type="audio/wav")
+
+        response = self.client.post(self.url, {"audio": audio, "ui_language": "en"}, format="multipart")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["transcript"], "when should I water my rice")
+
+    def test_missing_audio_file_returns_400(self):
+        response = self.client.post(self.url, {"ui_language": "en"}, format="multipart")
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_oversized_audio_file_returns_400_without_calling_transcribe(self):
+        with patch("chatbot.views.transcribe_audio") as mock_transcribe:
+            oversized = SimpleUploadedFile(
+                "recording.wav", b"0" * (6 * 1024 * 1024), content_type="audio/wav"
+            )
+            response = self.client.post(self.url, {"audio": oversized}, format="multipart")
+
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+            mock_transcribe.assert_not_called()
+
+    @patch("chatbot.views.transcribe_audio")
+    def test_transcription_failure_returns_502_with_a_friendly_detail(self, mock_transcribe):
+        mock_transcribe.return_value = None
+        audio = SimpleUploadedFile("recording.wav", _make_wav_bytes(), content_type="audio/wav")
+
+        response = self.client.post(self.url, {"audio": audio}, format="multipart")
+
+        self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+        self.assertIn("try typing", response.data["detail"].lower())
+
+    def test_requires_authentication(self):
+        self.client.force_authenticate(None)
+        audio = SimpleUploadedFile("recording.wav", _make_wav_bytes(), content_type="audio/wav")
+        response = self.client.post(self.url, {"audio": audio}, format="multipart")
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+
+class TextToSpeechViewTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.user = make_user()
+        self.url = reverse("chatbot-text-to-speech")
+        self.client.force_authenticate(self.user)
+
+    @patch("chatbot.views.synthesize_speech")
+    def test_successful_synthesis_returns_wav_audio(self, mock_synthesize):
+        mock_synthesize.return_value = b"RIFF....WAVEfmt "
+
+        response = self.client.post(self.url, {"text": "hello", "ui_language": "en"}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response["Content-Type"], "audio/wav")
+        self.assertEqual(response.content, b"RIFF....WAVEfmt ")
+        mock_synthesize.assert_called_once_with("hello", "en")
+
+    def test_missing_text_returns_400(self):
+        response = self.client.post(self.url, {"ui_language": "en"}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    @patch("chatbot.views.synthesize_speech")
+    def test_synthesis_failure_returns_502(self, mock_synthesize):
+        mock_synthesize.return_value = None
+
+        response = self.client.post(self.url, {"text": "hello", "ui_language": "en"}, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+
+    def test_requires_authentication(self):
+        self.client.force_authenticate(None)
+        response = self.client.post(self.url, {"text": "hello"}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)

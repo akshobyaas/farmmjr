@@ -4,9 +4,11 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import ChatbotPage from "./ChatbotPage";
 import * as chatbotApi from "../api/chatbot";
+import * as audioRecorder from "../utils/audioRecorder";
 import i18n from "../i18n";
 
 vi.mock("../api/chatbot");
+vi.mock("../utils/audioRecorder");
 
 // jsdom doesn't implement scrollIntoView -- stub it like ScanUploadPage.test.jsx
 // stubs URL.createObjectURL for a browser API jsdom lacks.
@@ -169,18 +171,12 @@ describe("ChatbotPage", () => {
 
 describe("ChatbotPage voice input", () => {
   afterEach(() => {
-    // Explicitly unmount (idempotent if RTL's own automatic cleanup
-    // already ran) before deleting the mocked API below -- the
-    // unmount-cleanup effect in ChatbotPage calls recognitionRef into
-    // this same window global, so deleting it first would make that
-    // effect fail with a stale/undefined reference instead of testing
-    // real unmount behavior.
     cleanup();
-    delete window.SpeechRecognition;
-    delete window.webkitSpeechRecognition;
   });
 
-  it("does not render a microphone button when SpeechRecognition is unsupported", () => {
+  it("does not render a microphone button when audio recording is unsupported", () => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(false);
+
     render(
       <MemoryRouter>
         <ChatbotPage />
@@ -189,12 +185,11 @@ describe("ChatbotPage voice input", () => {
     expect(screen.queryByLabelText(/start voice input/i)).not.toBeInTheDocument();
   });
 
-  it("starts recognition in the active language and fills the input without auto-sending", async () => {
-    let instance;
-    window.SpeechRecognition = vi.fn().mockImplementation(function () {
-      instance = { start: vi.fn(), stop: vi.fn(), lang: "", onresult: null, onerror: null, onend: null };
-      return instance;
-    });
+  it("records, transcribes on stop, and fills the input without auto-sending", async () => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(true);
+    const stop = vi.fn().mockReturnValue(new Blob(["fake-wav"], { type: "audio/wav" }));
+    audioRecorder.startRecording.mockResolvedValue({ stop });
+    chatbotApi.transcribeAudio.mockResolvedValue("how is my rice crop");
 
     render(
       <MemoryRouter>
@@ -202,88 +197,112 @@ describe("ChatbotPage voice input", () => {
       </MemoryRouter>
     );
 
+    // First tap starts recording.
     await userEvent.click(screen.getByLabelText(/start voice input/i));
-    expect(instance.lang).toBe("en-IN");
-    expect(instance.start).toHaveBeenCalled();
-
-    act(() => {
-      instance.onresult({ results: [[{ transcript: "how is my rice crop" }]] });
-    });
-    expect(screen.getByPlaceholderText(/type your question/i)).toHaveValue("how is my rice crop");
-    expect(chatbotApi.sendChatMessage).not.toHaveBeenCalled();
-  });
-
-  it("resets the listening state when recognition errors (e.g. permission denied)", async () => {
-    let instance;
-    window.SpeechRecognition = vi.fn().mockImplementation(function () {
-      instance = { start: vi.fn(), stop: vi.fn(), lang: "", onresult: null, onerror: null, onend: null };
-      return instance;
-    });
-
-    render(
-      <MemoryRouter>
-        <ChatbotPage />
-      </MemoryRouter>
-    );
-
-    await userEvent.click(screen.getByLabelText(/start voice input/i));
+    expect(audioRecorder.startRecording).toHaveBeenCalled();
     expect(screen.getByLabelText(/listening/i)).toBeInTheDocument();
 
-    act(() => {
-      instance.onerror({ error: "not-allowed" });
+    // Second tap stops it, sends the recorded blob for transcription, and
+    // fills the input -- but never auto-sends it.
+    await userEvent.click(screen.getByLabelText(/listening/i));
+    expect(stop).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText(/type your question/i)).toHaveValue("how is my rice crop");
     });
+    expect(chatbotApi.sendChatMessage).not.toHaveBeenCalled();
     expect(screen.getByLabelText(/start voice input/i)).toBeInTheDocument();
+  });
+
+  it("stays idle when the microphone permission is denied", async () => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(true);
+    audioRecorder.startRecording.mockRejectedValue(new Error("Permission denied"));
+
+    render(
+      <MemoryRouter>
+        <ChatbotPage />
+      </MemoryRouter>
+    );
+
+    await userEvent.click(screen.getByLabelText(/start voice input/i));
+    await waitFor(() => {
+      expect(screen.getByLabelText(/start voice input/i)).toBeInTheDocument();
+    });
+    expect(screen.queryByLabelText(/listening/i)).not.toBeInTheDocument();
+  });
+
+  it("resets to idle without filling the input when transcription fails", async () => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(true);
+    const stop = vi.fn().mockReturnValue(new Blob(["fake-wav"], { type: "audio/wav" }));
+    audioRecorder.startRecording.mockResolvedValue({ stop });
+    chatbotApi.transcribeAudio.mockRejectedValue(new Error("Network Error"));
+
+    render(
+      <MemoryRouter>
+        <ChatbotPage />
+      </MemoryRouter>
+    );
+
+    await userEvent.click(screen.getByLabelText(/start voice input/i));
+    await userEvent.click(screen.getByLabelText(/listening/i));
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/start voice input/i)).toBeInTheDocument();
+    });
+    expect(screen.getByPlaceholderText(/type your question/i)).toHaveValue("");
   });
 });
 
 describe("ChatbotPage voice output", () => {
-  afterEach(() => {
-    // Same reason as the voice-input describe block above: unmount while
-    // window.speechSynthesis still exists, since ChatbotPage's own
-    // unmount-cleanup effect calls window.speechSynthesis.cancel().
-    cleanup();
-    delete window.speechSynthesis;
-    delete global.SpeechSynthesisUtterance;
-  });
-
-  function stubSpeechSynthesis() {
-    const speak = vi.fn();
-    const cancel = vi.fn();
-    window.speechSynthesis = { speak, cancel, getVoices: () => [] };
-    global.SpeechSynthesisUtterance = vi.fn().mockImplementation(function (text) {
-      return { text, lang: "" };
+  function stubAudioPlayback() {
+    const instances = [];
+    window.Audio = vi.fn().mockImplementation(function () {
+      const instance = { play: vi.fn(), pause: vi.fn(), onended: null };
+      instances.push(instance);
+      return instance;
     });
-    return { speak, cancel };
+    window.URL.createObjectURL = vi.fn().mockReturnValue("blob:fake-url");
+    window.URL.revokeObjectURL = vi.fn();
+    return instances;
   }
 
-  it("does not render a speaker toggle when speechSynthesis is unsupported", () => {
+  beforeEach(() => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(false);
+  });
+
+  afterEach(() => {
+    cleanup();
+    delete window.Audio;
+  });
+
+  it("always shows the speaker toggle (no feature detection needed for server-side playback)", () => {
+    stubAudioPlayback();
     render(
       <MemoryRouter>
         <ChatbotPage />
       </MemoryRouter>
     );
-    expect(screen.queryByLabelText(/mute voice replies/i)).not.toBeInTheDocument();
-    expect(screen.queryByLabelText(/unmute voice replies/i)).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/mute voice replies/i)).toBeInTheDocument();
   });
 
   it("does not speak the initial greeting on mount", () => {
-    const { speak } = stubSpeechSynthesis();
+    const instances = stubAudioPlayback();
     render(
       <MemoryRouter>
         <ChatbotPage />
       </MemoryRouter>
     );
-    expect(speak).not.toHaveBeenCalled();
+    expect(instances.length).toBe(0);
   });
 
   it("speaks a new bot reply, in the active language, when voice output is on", async () => {
-    const { speak } = stubSpeechSynthesis();
+    const instances = stubAudioPlayback();
     chatbotApi.sendChatMessage.mockResolvedValue({
       reply: "Water early in the morning.",
       recognized: true,
       intent: null,
       source: "ai",
     });
+    chatbotApi.synthesizeSpeech.mockResolvedValue(new Blob(["fake-audio"], { type: "audio/wav" }));
 
     render(
       <MemoryRouter>
@@ -292,17 +311,19 @@ describe("ChatbotPage voice output", () => {
     );
 
     await sendMessage("when should I water?");
-    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
-    const spoken = speak.mock.calls[0][0];
-    expect(spoken.text).toBe("Water early in the morning.");
-    expect(spoken.lang).toBe("en-IN");
+    await waitFor(() => {
+      expect(chatbotApi.synthesizeSpeech).toHaveBeenCalledWith("Water early in the morning.", i18n.language);
+    });
+    await waitFor(() => expect(instances.length).toBe(1));
+    expect(instances[0].play).toHaveBeenCalled();
   });
 
-  it("cancels any in-progress speech before speaking the next reply", async () => {
-    const { speak, cancel } = stubSpeechSynthesis();
-    chatbotApi.sendChatMessage.mockResolvedValue({
-      reply: "ok", recognized: true, intent: null, source: "ai",
-    });
+  it("pauses any in-progress playback before speaking the next reply", async () => {
+    const instances = stubAudioPlayback();
+    chatbotApi.synthesizeSpeech.mockResolvedValue(new Blob(["fake-audio"], { type: "audio/wav" }));
+    chatbotApi.sendChatMessage
+      .mockResolvedValueOnce({ reply: "first", recognized: true, intent: null, source: "ai" })
+      .mockResolvedValueOnce({ reply: "second", recognized: true, intent: null, source: "ai" });
 
     render(
       <MemoryRouter>
@@ -310,13 +331,16 @@ describe("ChatbotPage voice output", () => {
       </MemoryRouter>
     );
 
-    await sendMessage("first");
-    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
-    expect(cancel).toHaveBeenCalledTimes(1);
+    await sendMessage("one");
+    await waitFor(() => expect(instances.length).toBe(1));
+
+    await sendMessage("two");
+    await waitFor(() => expect(instances.length).toBe(2));
+    expect(instances[0].pause).toHaveBeenCalled();
   });
 
-  it("does not speak the next reply after voice output is turned off", async () => {
-    const { speak } = stubSpeechSynthesis();
+  it("does not synthesize speech for the next reply after voice output is turned off", async () => {
+    stubAudioPlayback();
     chatbotApi.sendChatMessage.mockResolvedValue({
       reply: "ok", recognized: true, intent: null, source: "ai",
     });
@@ -332,11 +356,12 @@ describe("ChatbotPage voice output", () => {
 
     await sendMessage("hello");
     await waitFor(() => expect(chatbotApi.sendChatMessage).toHaveBeenCalled());
-    expect(speak).not.toHaveBeenCalled();
+    expect(chatbotApi.synthesizeSpeech).not.toHaveBeenCalled();
   });
 
-  it("stops any in-progress speech immediately when voice output is turned off", async () => {
-    const { speak, cancel } = stubSpeechSynthesis();
+  it("pauses in-progress playback immediately when voice output is turned off", async () => {
+    const instances = stubAudioPlayback();
+    chatbotApi.synthesizeSpeech.mockResolvedValue(new Blob(["fake-audio"], { type: "audio/wav" }));
     chatbotApi.sendChatMessage.mockResolvedValue({
       reply: "a long reply being read aloud", recognized: true, intent: null, source: "ai",
     });
@@ -348,42 +373,15 @@ describe("ChatbotPage voice output", () => {
     );
 
     await sendMessage("hello");
-    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
-    cancel.mockClear();
+    await waitFor(() => expect(instances.length).toBe(1));
 
     await userEvent.click(screen.getByLabelText(/mute voice replies/i));
-    expect(cancel).toHaveBeenCalled();
-  });
-
-  it("stops any in-progress speech and active recognition when the page unmounts", async () => {
-    const { speak, cancel } = stubSpeechSynthesis();
-    let recognitionInstance;
-    window.SpeechRecognition = vi.fn().mockImplementation(function () {
-      recognitionInstance = { start: vi.fn(), stop: vi.fn(), lang: "", onresult: null, onerror: null, onend: null };
-      return recognitionInstance;
-    });
-    chatbotApi.sendChatMessage.mockResolvedValue({
-      reply: "a reply", recognized: true, intent: null, source: "ai",
-    });
-
-    const { unmount } = render(
-      <MemoryRouter>
-        <ChatbotPage />
-      </MemoryRouter>
-    );
-
-    await userEvent.click(screen.getByLabelText(/start voice input/i));
-    await sendMessage("hello");
-    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
-    cancel.mockClear();
-
-    unmount();
-    expect(cancel).toHaveBeenCalled();
-    expect(recognitionInstance.stop).toHaveBeenCalled();
+    expect(instances[0].pause).toHaveBeenCalled();
   });
 
   it("speaks the next reply in a newly-switched UI language, not the one active at mount", async () => {
-    const { speak } = stubSpeechSynthesis();
+    stubAudioPlayback();
+    chatbotApi.synthesizeSpeech.mockResolvedValue(new Blob(["fake-audio"], { type: "audio/wav" }));
     chatbotApi.sendChatMessage.mockResolvedValue({
       reply: "ಬೆಳಿಗ್ಗೆ ನೀರು ಹಾಕಿ.", recognized: true, intent: null, source: "ai",
     });
@@ -398,15 +396,13 @@ describe("ChatbotPage voice output", () => {
       await i18n.changeLanguage("kn");
     });
 
-    // Once the UI has switched to Kannada, the placeholder/button text the
-    // shared sendMessage() helper looks for is in Kannada too -- find the
-    // input and submit the form directly, language-independent.
     const textbox = screen.getByRole("textbox");
     await userEvent.type(textbox, "ಯಾವಾಗ ನೀರು ಹಾಕಬೇಕು?");
     fireEvent.submit(textbox.closest("form"));
 
-    await waitFor(() => expect(speak).toHaveBeenCalledTimes(1));
-    expect(speak.mock.calls[0][0].lang).toBe("kn-IN");
+    await waitFor(() => {
+      expect(chatbotApi.synthesizeSpeech).toHaveBeenCalledWith("ಬೆಳಿಗ್ಗೆ ನೀರು ಹಾಕಿ.", "kn");
+    });
 
     await i18n.changeLanguage("en"); // restore default for later test files
   });
