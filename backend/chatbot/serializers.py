@@ -15,3 +15,20 @@ class ChatMessageSerializer(serializers.Serializer):
     # so one bad entry never blocks the farmer's next message.
     history = serializers.ListField(child=serializers.DictField(), required=False, default=list)
     ui_language = serializers.ChoiceField(choices=["en", "kn", "hi"], required=False, default="en")
+
+
+class SpeechToTextSerializer(serializers.Serializer):
+    # The audio itself comes from request.FILES, not from this serializer
+    # -- the view needs to distinguish "no file at all" from "file too
+    # large" with different responses, so that validation lives there
+    # rather than being split across the serializer and the view.
+    ui_language = serializers.ChoiceField(choices=["en", "kn", "hi"], required=False, default="en")
+
+
+class TextToSpeechSerializer(serializers.Serializer):
+    text = serializers.CharField(
+        max_length=MAX_MESSAGE_LENGTH,
+        allow_blank=False,
+        trim_whitespace=True,
+    )
+    ui_language = serializers.ChoiceField(choices=["en", "kn", "hi"], required=False, default="en")

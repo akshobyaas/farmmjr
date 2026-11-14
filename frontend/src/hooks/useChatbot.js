@@ -1,20 +1,23 @@
 import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { sendChatMessage } from "../api/chatbot";
+import { sendChatMessage, transcribeAudio, synthesizeSpeech } from "../api/chatbot";
+import { isAudioRecordingSupported, startRecording } from "../utils/audioRecorder";
 
 let nextId = 1;
 
-// BCP-47 codes Web Speech API expects, keyed by this app's own i18n codes.
-// Shared by both voice input (the mic button) and voice output (the
-// speaker toggle) -- defined once here, reused, never redefined.
-const languageToSpeechCode = { en: "en-IN", kn: "kn-IN", hi: "hi-IN" };
-
-// Extracted verbatim from ChatbotPage.jsx, as part of the frontend
-// structure cleanup (Sub-project 1). See
-// FRONTEND_REFACTOR_IMPLEMENTATION_PLAN.md Task 6.
+// Voice I/O now goes through the self-hosted MMS speech models
+// (backend/chatbot/mms_speech.py) instead of the browser's own
+// SpeechRecognition/speechSynthesis -- this works identically on every
+// browser/device (Safari and Firefox included, not just Chromium), with
+// real Kannada support rather than whatever the farmer's OS happens to
+// ship. The backend takes this app's own "en"/"kn"/"hi" codes directly
+// and maps them to the MMS models' own language codes itself, so the
+// frontend no longer needs a BCP-47 language map of its own.
 //
-// Review Focus item 3: the mic (SpeechRecognition/recognitionRef) and
-// speaker (speechSynthesis) logic, the mute-stops-speech behavior, and the
+// Extracted verbatim from ChatbotPage.jsx as part of the frontend
+// structure cleanup (Sub-project 1); see FRONTEND_REFACTOR_IMPLEMENTATION_PLAN.md
+// Task 6. Review Focus item 3: the mic (audioRecorder) and speaker
+// (synthesizeSpeech/Audio) logic, the mute-stops-audio behavior, and the
 // unmount-cleanup effect all stay together in this one hook -- they are
 // NOT split into separate chat-state vs. voice-I/O hooks, since the
 // cleanup effect below touches both.
@@ -31,35 +34,44 @@ export function useChatbot() {
   // Seeds with the initial greeting's count (1) so that greeting is never
   // spoken on mount -- only messages appended after mount count as "new".
   const spokenCountRef = useRef(messages.length);
-  // Holds the active SpeechRecognition instance (if any), so it can be
-  // stopped on unmount -- otherwise it keeps listening after the farmer
-  // navigates away from this page.
-  const recognitionRef = useRef(null);
+  // Holds the in-progress recording handle (see utils/audioRecorder.js),
+  // so a farmer navigating away mid-recording still releases the mic.
+  const recordingRef = useRef(null);
+  // Holds the Audio instance currently playing a spoken reply, so the
+  // next reply (or muting, or unmounting) can stop it first.
+  const currentAudioRef = useRef(null);
 
-  // Feature-detected on every render (not module scope) so a mocked
-  // window.SpeechRecognition set up before render -- as every test for
-  // this does -- is actually picked up; undefined in any browser without
-  // Web Speech API support, in which case the mic button below simply
-  // isn't rendered -- typed chat still works everywhere.
-  const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const speechSynthesisSupported = "speechSynthesis" in window;
+  const micSupported = isAudioRecordingSupported();
 
-  const handleMicClick = () => {
-    const recognition = new SpeechRecognitionCtor();
-    recognition.lang = languageToSpeechCode[i18n.language] || "en-IN";
-    recognition.interimResults = false;
-    recognition.continuous = false;
-    recognition.onresult = (event) => {
-      // Fills the text input only -- never auto-sends, so the farmer can
-      // review or edit the transcript before sending, same control they
-      // have when typing.
-      setInput(event.results[0][0].transcript);
-    };
-    recognition.onerror = () => setIsListening(false);
-    recognition.onend = () => setIsListening(false);
-    recognitionRef.current = recognition;
-    recognition.start();
-    setIsListening(true);
+  const handleMicClick = async () => {
+    if (isListening) {
+      setIsListening(false);
+      const recording = recordingRef.current;
+      recordingRef.current = null;
+      if (!recording) return;
+      try {
+        const audioBlob = recording.stop();
+        const transcript = await transcribeAudio(audioBlob, i18n.language);
+        // Fills the text input only -- never auto-sends, so the farmer
+        // can review or edit the transcript before sending, same control
+        // they have when typing.
+        if (transcript) setInput(transcript);
+      } catch {
+        // Transcription failed (network error, backend couldn't
+        // understand the recording, etc.) -- resets silently, same as
+        // the old SpeechRecognition onerror handler. The farmer can
+        // always just type instead.
+      }
+      return;
+    }
+
+    try {
+      recordingRef.current = await startRecording();
+      setIsListening(true);
+    } catch {
+      // getUserMedia rejected (e.g. permission denied) -- stay idle.
+      setIsListening(false);
+    }
   };
 
   useEffect(() => {
@@ -70,22 +82,44 @@ export function useChatbot() {
     const last = messages[messages.length - 1];
     const isNewBotMessage = messages.length > spokenCountRef.current && last.sender === "bot";
     spokenCountRef.current = messages.length;
-    if (!isNewBotMessage || !voiceOutputOn || !speechSynthesisSupported) return;
+    if (!isNewBotMessage || !voiceOutputOn) return;
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(last.text);
-    utterance.lang = languageToSpeechCode[i18n.language] || "en-IN";
-    window.speechSynthesis.speak(utterance);
+    let cancelled = false;
+    (async () => {
+      try {
+        const audioBlob = await synthesizeSpeech(last.text, i18n.language);
+        if (cancelled) return;
+        currentAudioRef.current?.pause();
+        const url = URL.createObjectURL(audioBlob);
+        const audio = new Audio(url);
+        audio.onended = () => URL.revokeObjectURL(url);
+        currentAudioRef.current = audio;
+        audio.play();
+      } catch {
+        // Synthesis failed -- the reply is already shown as text above,
+        // so the chat itself is unaffected; it just isn't read aloud.
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [messages, voiceOutputOn]);
 
-  // Stops any speech still playing and any still-active recognition when
-  // the farmer navigates away -- speechSynthesis is browser-wide, so
-  // without this a reply would keep being read aloud after leaving the
-  // page, and an open mic would keep listening.
+  // Turning voice off should stop whatever is already being read aloud
+  // right now, not just suppress future replies.
+  useEffect(() => {
+    if (!voiceOutputOn) currentAudioRef.current?.pause();
+  }, [voiceOutputOn]);
+
+  // Stops any audio still playing, and releases an in-progress recording,
+  // when the farmer navigates away -- without this, a reply would keep
+  // being read aloud after leaving the page, and an open mic would keep
+  // capturing audio.
   useEffect(() => {
     return () => {
-      if (speechSynthesisSupported) window.speechSynthesis.cancel();
-      recognitionRef.current?.stop();
+      currentAudioRef.current?.pause();
+      recordingRef.current?.stop();
     };
   }, []);
 
@@ -130,8 +164,7 @@ export function useChatbot() {
     voiceOutputOn,
     setVoiceOutputOn,
     bottomRef,
-    SpeechRecognitionCtor,
-    speechSynthesisSupported,
+    micSupported,
     handleMicClick,
     handleSubmit,
   };

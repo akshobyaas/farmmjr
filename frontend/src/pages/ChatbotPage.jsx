@@ -17,8 +17,7 @@ export default function ChatbotPage() {
     voiceOutputOn,
     setVoiceOutputOn,
     bottomRef,
-    SpeechRecognitionCtor,
-    speechSynthesisSupported,
+    micSupported,
     handleMicClick,
     handleSubmit,
   } = useChatbot();
@@ -27,24 +26,19 @@ export default function ChatbotPage() {
     <div className="dashboard-page">
       <AppHeader title={t("chatbot.title")} />
 
-      {speechSynthesisSupported && (
-        <button
-          type="button"
-          className="btn-icon chatbot-voice-toggle"
-          onClick={() => {
-            setVoiceOutputOn((prev) => {
-              const next = !prev;
-              // Turning voice off should stop whatever is already being
-              // read aloud right now, not just suppress future replies.
-              if (!next) window.speechSynthesis.cancel();
-              return next;
-            });
-          }}
-          aria-label={voiceOutputOn ? t("chatbot.voiceOnLabel") : t("chatbot.voiceOffLabel")}
-        >
-          <Icon name={voiceOutputOn ? "volumeUp" : "volumeOff"} size={20} />
-        </button>
-      )}
+      {/* Voice output now plays audio from the self-hosted MMS
+          text-to-speech endpoint (see useChatbot.js) rather than the
+          browser's own speechSynthesis -- playback via a plain <audio>
+          element works identically in every browser, so this toggle no
+          longer needs feature detection and is always shown. */}
+      <button
+        type="button"
+        className="btn-icon chatbot-voice-toggle"
+        onClick={() => setVoiceOutputOn((prev) => !prev)}
+        aria-label={voiceOutputOn ? t("chatbot.voiceOnLabel") : t("chatbot.voiceOffLabel")}
+      >
+        <Icon name={voiceOutputOn ? "volumeUp" : "volumeOff"} size={20} />
+      </button>
 
       <main className={`app-main ${styles["chatbot-main"]}`}>
         <div className={styles["chatbot-messages"]}>
@@ -87,12 +81,12 @@ export default function ChatbotPage() {
               className={styles["compose-input"]}
               disabled={sending}
             />
-            {SpeechRecognitionCtor && (
+            {micSupported && (
               <button
                 type="button"
                 className={`${styles["compose-mic-btn"]} ${isListening ? styles["compose-mic-listening"] : ""}`}
                 onClick={handleMicClick}
-                disabled={sending || isListening}
+                disabled={sending}
                 aria-label={isListening ? t("chatbot.micListening") : t("chatbot.micLabel")}
               >
                 <Icon name="mic" size={18} />
