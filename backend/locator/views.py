@@ -20,9 +20,23 @@ NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search"
 # overpass.kumi.systems is the commonly-recommended alternative public
 # instance (listed on the OSM wiki's Overpass API page) -- same query
 # language and response shape, no API key, just a different operator.
+#
+# Bug fix (follow-up): a later real failure showed BOTH of the above
+# mirrors down at the same moment -- overpass-api.de returned HTTP 502
+# *and* overpass.kumi.systems then timed out on the fallback attempt
+# ("Overpass mirror https://overpass-api.de/api/interpreter returned HTTP
+# 502" immediately followed by "Overpass request to
+# https://overpass.kumi.systems/api/interpreter failed ... ReadTimeout").
+# Two free, independently-operated shared instances can be degraded at
+# once -- it's rare but not rare enough to ignore for a feature farmers
+# rely on. Added two more public, no-API-key mirrors (also listed on the
+# OSM wiki's Overpass API page) so a genuine "nearby services unavailable"
+# now requires four independent instances to be down together, not two.
 OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.osm.ch/api/interpreter",
+    "https://overpass.openstreetmap.ru/api/interpreter",
 ]
 REQUEST_TIMEOUT_SECONDS = 10
 # Bug fix: _build_overpass_query() below bakes "[out:json][timeout:15]"

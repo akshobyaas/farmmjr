@@ -140,6 +140,32 @@ class NearbyServicesViewTests(APITestCase):
         self.assertEqual(mock_post.call_count, 2)
 
     @patch("locator.views.requests.post")
+    def test_overpass_both_original_mirrors_down_falls_back_to_third_mirror(self, mock_post):
+        # Real-world bug report (16 Nov 2026): both of the original two
+        # mirrors were down at the same moment -- overpass-api.de returned
+        # HTTP 502, then the kumi.systems fallback itself failed with
+        # ReadTimeout, confirmed from the user's own backend log:
+        # "Overpass mirror https://overpass-api.de/api/interpreter returned
+        # HTTP 502" immediately followed by "Overpass request to
+        # https://overpass.kumi.systems/api/interpreter failed ...
+        # ReadTimeout" and finally "All Overpass mirrors failed". Two
+        # independent free public instances can be degraded together, so a
+        # third (and fourth) mirror were added -- this reproduces that exact
+        # sequence and checks the view now recovers instead of giving up.
+        mock_post.side_effect = [
+            mock_response(502),
+            requests.Timeout("timed out"),
+            mock_response(200, OVERPASS_HIT),
+        ]
+        self.client.force_authenticate(self.user)
+
+        response = self.client.get(self.url, {"lat": "12.90", "lon": "74.85"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data["results"]), 1)
+        self.assertEqual(mock_post.call_count, 3)
+
+    @patch("locator.views.requests.post")
     def test_overpass_request_timeout_covers_the_querys_own_15s_budget(self, mock_post):
         # Real-world follow-up to the 502-fallback fix: after falling back
         # to the second mirror, that mirror itself then failed with
