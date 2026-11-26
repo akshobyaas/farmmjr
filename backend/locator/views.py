@@ -17,26 +17,27 @@ NOMINATIM_SEARCH_URL = "https://nominatim.openstreetmap.org/search"
 # real failure: "Overpass returned HTTP 502 for locator lookup"). Trying a
 # second public mirror before giving up turns that into a transient retry
 # instead of an outright "nearby services unavailable" for the farmer.
-# overpass.kumi.systems is the commonly-recommended alternative public
-# instance (listed on the OSM wiki's Overpass API page) -- same query
-# language and response shape, no API key, just a different operator.
+# The alternative public instances are listed on the OSM wiki's Overpass
+# API page -- same query language and response shape, no API key, just a
+# different operator.
 #
-# Bug fix (follow-up): a later real failure showed BOTH of the above
-# mirrors down at the same moment -- overpass-api.de returned HTTP 502
-# *and* overpass.kumi.systems then timed out on the fallback attempt
-# ("Overpass mirror https://overpass-api.de/api/interpreter returned HTTP
-# 502" immediately followed by "Overpass request to
-# https://overpass.kumi.systems/api/interpreter failed ... ReadTimeout").
-# Two free, independently-operated shared instances can be degraded at
-# once -- it's rare but not rare enough to ignore for a feature farmers
-# rely on. Added two more public, no-API-key mirrors (also listed on the
-# OSM wiki's Overpass API page) so a genuine "nearby services unavailable"
-# now requires four independent instances to be down together, not two.
+# Bug fix (follow-up): a later real failure showed BOTH mirrors failing in
+# the same request (HTTP 502 from overpass-api.de, then ReadTimeout from
+# the fallback), so a third mirror was added.
+#
+# Every URL here MUST be an instance with GLOBAL data. A regional extract
+# does not fail -- it answers HTTP 200 with zero elements for anywhere
+# outside its region, which the view can't tell apart from "nothing
+# nearby". That exact mistake was made once: overpass.osm.ch (Switzerland
+# only) was in this list, and a search for Mysuru came back empty with
+# error=None while the same query returned 12 places on the main instance.
+# The three below are all in the OSM wiki's "Instances with global data
+# coverage" table. overpass.private.coffee is the current name of the
+# instance formerly known as overpass.kumi.systems.
 OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-    "https://overpass.osm.ch/api/interpreter",
-    "https://overpass.openstreetmap.ru/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
 REQUEST_TIMEOUT_SECONDS = 10
 # Bug fix: _build_overpass_query() below bakes "[out:json][timeout:15]"
@@ -114,12 +115,22 @@ def _geocode_place(place):
 
 
 def _build_overpass_query(lat, lon):
+    # Bug fix: a real search for "Mysuru" and "Puttur" both came back with
+    # zero results despite decent OSM coverage in both places. Root cause:
+    # this only matched `node[...]` -- but a marketplace, agri shop, or
+    # government office is very often mapped as a `way` (a building
+    # footprint/area), not a single point node, especially in Indian towns.
+    # The `out center` directive below only makes sense for ways/relations
+    # (a node is already a point, "center" is a no-op for it) -- its
+    # presence here was a leftover sign the node-only restriction was a
+    # gap, not the intent. `nwr` (node+way+relation) is the standard
+    # Overpass QL shorthand for "any geometry type with this tag".
     clauses = "".join(
-        f'node["{key}"="{value}"](around:{SEARCH_RADIUS_METERS},{lat},{lon});\n'
+        f'nwr["{key}"="{value}"](around:{SEARCH_RADIUS_METERS},{lat},{lon});\n'
         for key, value, _label in _OVERPASS_TAG_QUERIES
     )
     clauses += (
-        f'node["office"="government"]["government"="agriculture"]'
+        f'nwr["office"="government"]["government"="agriculture"]'
         f"(around:{SEARCH_RADIUS_METERS},{lat},{lon});\n"
     )
     return f"[out:json][timeout:15];\n(\n{clauses});\nout center {MAX_RESULTS * 2};"
@@ -219,6 +230,14 @@ class NearbyServicesView(APIView):
         for el in elements:
             el_lat = el.get("lat")
             el_lon = el.get("lon")
+            if el_lat is None or el_lon is None:
+                # Bug fix: ways/relations (now included via `nwr`) don't
+                # carry top-level lat/lon -- with the query's `out center`
+                # directive, Overpass instead gives them a "center":
+                # {"lat": ..., "lon": ...} representative point.
+                center = el.get("center") or {}
+                el_lat = center.get("lat")
+                el_lon = center.get("lon")
             if el_lat is None or el_lon is None:
                 continue
             tags = el.get("tags", {})
