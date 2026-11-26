@@ -150,8 +150,8 @@ class NearbyServicesViewTests(APITestCase):
         # https://overpass.kumi.systems/api/interpreter failed ...
         # ReadTimeout" and finally "All Overpass mirrors failed". Two
         # independent free public instances can be degraded together, so a
-        # third (and fourth) mirror were added -- this reproduces that exact
-        # sequence and checks the view now recovers instead of giving up.
+        # third mirror was added -- this reproduces that exact sequence and
+        # checks the view now recovers instead of giving up.
         mock_post.side_effect = [
             mock_response(502),
             requests.Timeout("timed out"),
@@ -195,6 +195,67 @@ class NearbyServicesViewTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"], [])
+
+    def test_overpass_mirror_list_contains_no_regional_only_instances(self):
+        # Real-world bug report (16 Nov 2026): overpass.osm.ch was added as
+        # a fallback mirror, but it only holds data for Switzerland. It
+        # answered HTTP 200 with zero elements for Mysuru, so the view
+        # reported "no agricultural services found nearby" (error=None)
+        # while the same query returned 12 places on the main instance. A
+        # regional mirror is worse than no mirror: it turns an outage into
+        # a confident wrong answer. Every entry must be a global instance.
+        from .views import OVERPASS_URLS
+
+        regional_only_hosts = ["overpass.osm.ch", "overpass.openstreetmap.ru"]
+        for url in OVERPASS_URLS:
+            for host in regional_only_hosts:
+                self.assertNotIn(host, url)
+        self.assertGreaterEqual(len(OVERPASS_URLS), 3)
+
+    @patch("locator.views.requests.post")
+    def test_overpass_query_matches_ways_and_relations_not_just_point_nodes(self, mock_post):
+        # Real-world bug report (16 Nov 2026): searching "Mysuru" and
+        # "Puttur" both came back with zero results despite decent OSM
+        # coverage. Root cause: the query only matched node[...], but a
+        # marketplace/agri shop/government office is very often mapped as
+        # a way (a building footprint), not a single point node. `nwr`
+        # (node+way+relation) is the fix -- this checks the query sent to
+        # Overpass actually asks for all three, not just nodes.
+        mock_post.return_value = mock_response(200, {"elements": []})
+        self.client.force_authenticate(self.user)
+
+        self.client.get(self.url, {"lat": "12.90", "lon": "74.85"})
+
+        sent_query = mock_post.call_args.kwargs["data"]["data"]
+        self.assertIn('nwr["shop"="agrarian"]', sent_query)
+        self.assertNotIn('node["shop"="agrarian"]', sent_query)
+
+    @patch("locator.views.requests.post")
+    def test_way_or_relation_result_uses_its_center_point_not_skipped(self, mock_post):
+        # Companion to the nwr fix above: a way/relation result from
+        # Overpass (with the query's "out center" directive) carries its
+        # representative point as "center": {"lat": ..., "lon": ...}, not
+        # top-level "lat"/"lon" the way a node does. Before this fix such a
+        # result would be silently skipped (treated as malformed/missing
+        # coordinates) even though it's a real, valid match.
+        mock_post.return_value = mock_response(200, {
+            "elements": [
+                {
+                    "id": 99,
+                    "type": "way",
+                    "center": {"lat": 12.95, "lon": 74.90},
+                    "tags": {"amenity": "marketplace", "name": "Devaraja Market"},
+                },
+            ]
+        })
+        self.client.force_authenticate(self.user)
+
+        response = self.client.get(self.url, {"lat": "12.90", "lon": "74.85"})
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data["results"]), 1)
+        self.assertEqual(response.data["results"][0]["lat"], 12.95)
+        self.assertEqual(response.data["results"][0]["lon"], 74.90)
 
     @patch("locator.views.requests.post")
     def test_repeated_nearby_lat_lon_is_served_from_cache_not_a_second_overpass_call(self, mock_post):
