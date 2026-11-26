@@ -18,6 +18,8 @@ import LocatorPage from "./pages/LocatorPage";
 import ChatbotPage from "./pages/ChatbotPage";
 import AdvisoryPage from "./pages/AdvisoryPage";
 import TasksPage from "./pages/TasksPage";
+import RiskMapPage from "./pages/RiskMapPage";
+import ExpertReviewPage from "./pages/ExpertReviewPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import FindAccountPage from "./pages/FindAccountPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
@@ -163,6 +165,24 @@ function App() {
             element={
               <ProtectedRoute>
                 <TasksPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/risk-map"
+            element={
+              <ProtectedRoute>
+                <RiskMapPage />
+              </ProtectedRoute>
+            }
+          />
+          {/* Admin/expert only -- the backend enforces it (403 for farmers);
+              the dashboard only links here for admin accounts. */}
+          <Route
+            path="/review"
+            element={
+              <ProtectedRoute>
+                <ExpertReviewPage />
               </ProtectedRoute>
             }
           />

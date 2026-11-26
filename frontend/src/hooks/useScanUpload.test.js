@@ -1,7 +1,9 @@
 import { renderHook, act } from "@testing-library/react";
-import { vi, describe, test, expect, beforeEach } from "vitest";
+import { vi, describe, test, expect, beforeEach, afterEach } from "vitest";
+import { createElement } from "react";
 import { useScanUpload } from "./useScanUpload";
 import * as scansApi from "../api/scans";
+import { AuthContext } from "../context/AuthContext";
 
 vi.mock("../api/scans");
 
@@ -70,5 +72,44 @@ describe("useScanUpload", () => {
     expect(result.current.previewUrl).toBeNull();
     expect(result.current.result).toBeNull();
     expect(result.current.error).toBe("");
+  });
+});
+
+describe("useScanUpload scan-location sharing", () => {
+  const small = { size: 1024 };
+  const withUser = (user) => ({ children }) => createElement(AuthContext.Provider, { value: { user } }, children);
+
+  async function submitAs(user) {
+    scansApi.uploadScan.mockResolvedValue({ message: "ok", scan: { id: 1 } });
+    const { result } = renderHook(() => useScanUpload(), { wrapper: withUser(user) });
+    act(() => result.current.handleFileChange({ target: { files: [small] } }));
+    await act(async () => {
+      await result.current.handleSubmit({ preventDefault: () => {} });
+    });
+  }
+
+  afterEach(() => {
+    delete navigator.geolocation;
+  });
+
+  test("sends the device position only when the farmer opted in", async () => {
+    navigator.geolocation = {
+      getCurrentPosition: vi.fn((ok) => ok({ coords: { latitude: 12.3051, longitude: 76.6551 } })),
+    };
+    await submitAs({ share_scan_location: true });
+    expect(scansApi.uploadScan).toHaveBeenCalledWith(small, { latitude: 12.3051, longitude: 76.6551 });
+  });
+
+  test("never asks for the position when sharing is off", async () => {
+    navigator.geolocation = { getCurrentPosition: vi.fn() };
+    await submitAs({ share_scan_location: false });
+    expect(navigator.geolocation.getCurrentPosition).not.toHaveBeenCalled();
+    expect(scansApi.uploadScan).toHaveBeenCalledWith(small);
+  });
+
+  test("a denied permission still uploads, just without a position", async () => {
+    navigator.geolocation = { getCurrentPosition: vi.fn((ok, fail) => fail({ code: 1 })) };
+    await submitAs({ share_scan_location: true });
+    expect(scansApi.uploadScan).toHaveBeenCalledWith(small);
   });
 });

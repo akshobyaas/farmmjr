@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from protection.catalogue import seed_bio_products
 from crops.models import (
     Crop, CropStage, CropTask, Disease, DiseaseRiskRule, Recommendation, FertilizerSchedule, Lifecycle,
     OrganicManureMethod,
@@ -1531,6 +1532,10 @@ class Command(BaseCommand):
 
         if Crop.objects.exists():
             self._backfill_usp_content_for_existing_crops()
+            # Like the backfill above, this must run before the early
+            # return: it is idempotent and adds the biological product
+            # catalogue to databases seeded before the catalogue existed.
+            seed_bio_products(self.stdout)
             self.stdout.write(self.style.WARNING("Crops already exist — skipping seed to avoid duplicates."))
             return
 
@@ -1799,6 +1804,7 @@ class Command(BaseCommand):
             f"{Recommendation.objects.count()} recommendations, "
             f"{OrganicManureMethod.objects.count()} organic manure methods."
         ))
+        seed_bio_products(self.stdout)
 
     def _seed_crop_stages(self, crop, stage_defs):
         """

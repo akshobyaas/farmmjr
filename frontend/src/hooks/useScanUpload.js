@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { uploadScan } from "../api/scans";
+import { AuthContext } from "../context/AuthContext";
 import { useActiveTrackerForCrop } from "./useActiveTrackerForCrop";
 import { useSaveScanToDiary } from "./useSaveScanToDiary";
 
@@ -8,12 +9,35 @@ import { useSaveScanToDiary } from "./useSaveScanToDiary";
 // this is just a fast, friendly client-side check so a farmer doesn't wait
 // on a slow mobile upload just to be told the file was too big.
 const MAX_PREVIEW_SIZE_BYTES = 5 * 1024 * 1024;
+const LOCATION_TIMEOUT_MS = 8000;
+
+// Resolves to { latitude, longitude } or null -- never rejects, so a denied
+// permission, a timeout or a browser without geolocation just means the
+// scan is uploaded without a location.
+export function currentPosition() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) {
+      resolve(null);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+      () => resolve(null),
+      { enableHighAccuracy: false, timeout: LOCATION_TIMEOUT_MS, maximumAge: 10 * 60 * 1000 },
+    );
+  });
+}
 
 // Extracted verbatim from ScanUploadPage.jsx's state/effect/handlers, as
 // part of the frontend structure cleanup (Sub-project 1). See
 // FRONTEND_REFACTOR_IMPLEMENTATION_PLAN.md Task 7.
 export function useScanUpload() {
   const { t } = useTranslation();
+  // Plain useContext (not the throwing useAuth) so the hook still works in
+  // tests that render the page without an AuthProvider -- same precedent
+  // as LanguageSwitcher.
+  const auth = useContext(AuthContext);
+  const shareLocation = !!auth?.user?.share_scan_location;
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [error, setError] = useState("");
@@ -84,7 +108,8 @@ export function useScanUpload() {
     setResult(null);
     setSubmitting(true);
     try {
-      const data = await uploadScan(file);
+      const coords = shareLocation ? await currentPosition() : null;
+      const data = coords ? await uploadScan(file, coords) : await uploadScan(file);
       setResult(data);
     } catch (err) {
       setError(extractErrorMessage(err));

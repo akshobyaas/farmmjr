@@ -6,6 +6,7 @@ import Icon from "../components/Icon";
 import BottomNav from "../components/BottomNav";
 import { languageName } from "../i18n/languages";
 import { useDashboardData } from "../hooks/useDashboardData";
+import FollowUpCards from "../components/FollowUpCards";
 import styles from "./DashboardPage.module.css";
 
 // Phase 22 -- "Good morning/afternoon/evening" instead of a flat "Welcome",
@@ -36,6 +37,8 @@ export default function DashboardPage() {
 
   const profileLink = { label: t("dashboard.links.profile"), desc: t("dashboard.links.profileDesc"), icon: "user", to: "/profile", ready: true };
   const advisoryAdminLink = { label: t("dashboard.links.advisoryAdmin"), desc: t("dashboard.links.advisoryAdminDesc"), icon: "inbox", to: "/advisory", ready: true };
+  const riskMapLink = { label: t("dashboard.links.riskMap"), desc: t("dashboard.links.riskMapDesc"), icon: "landscape", to: "/risk-map", ready: true };
+  const reviewLink = { label: t("dashboard.links.review"), desc: t("dashboard.links.reviewDesc"), icon: "eco", to: "/review", ready: true };
 
   // The admin/expert role has exactly one app feature of its own --
   // answering advisory queries (see advisory/views.py's IsAdminExpert
@@ -43,13 +46,14 @@ export default function DashboardPage() {
   // every farmer tool (crop guidance, scanning, weather, videos, locator,
   // chatbot) that an admin account has no real use for.
   const links = isAdmin
-    ? [profileLink, advisoryAdminLink]
+    ? [profileLink, advisoryAdminLink, reviewLink, riskMapLink]
     : [
         profileLink,
         { label: t("dashboard.links.crops"), desc: t("dashboard.links.cropsDesc"), icon: "leaf", to: "/crops", ready: true },
         { label: t("dashboard.links.scan"), desc: t("dashboard.links.scanDesc"), icon: "search", to: "/scan", ready: true },
         { label: t("dashboard.links.scanHistory"), desc: t("dashboard.links.scanHistoryDesc"), icon: "history", to: "/scan/history", ready: true },
         { label: t("dashboard.links.weather"), desc: t("dashboard.links.weatherDesc"), icon: "cloudSun", to: "/weather", ready: true },
+        riskMapLink,
         { label: t("dashboard.links.videos"), desc: t("dashboard.links.videosDesc"), icon: "play", to: "/videos", ready: true },
         { label: t("dashboard.links.locator"), desc: t("dashboard.links.locatorDesc"), icon: "pin", to: "/locator", ready: true },
         { label: t("dashboard.links.chatbot"), desc: t("dashboard.links.chatbotDesc"), icon: "chat", to: "/chatbot", ready: true },
@@ -153,6 +157,8 @@ export default function DashboardPage() {
             </Link>
           </div>
         )}
+
+        {!isAdmin && <FollowUpCards />}
 
         {!isAdmin && todaysTasks.length > 0 && (
           <div className={styles["dashboard-tasks-card"]} data-testid="dashboard-tasks-card">

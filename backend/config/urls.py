@@ -14,6 +14,7 @@ urlpatterns = [
     path('api/', include('locator.urls')),
     path('api/', include('chatbot.urls')),
     path('api/', include('advisory.urls')),
+    path('api/', include('protection.urls')),
 ]
 
 if settings.DEBUG:

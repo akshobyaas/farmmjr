@@ -90,6 +90,7 @@ class UserPublicSerializer(serializers.ModelSerializer):
         fields = [
             "id", "username", "email", "first_name", "last_name",
             "role", "preferred_language", "phone_number", "is_verified",
+            "share_scan_location",
         ]
         read_only_fields = fields
 
@@ -109,8 +110,9 @@ class ProfileSerializer(serializers.ModelSerializer):
             "id", "username", "email", "first_name", "last_name",
             "phone_number", "home_location", "preferred_language", "role", "is_verified",
             "units_area", "units_weight", "onboarding_status",
+            "share_scan_location", "home_latitude", "home_longitude",
         ]
-        read_only_fields = ["id", "username", "email", "role", "is_verified"]
+        read_only_fields = ["id", "username", "email", "role", "is_verified", "home_latitude", "home_longitude"]
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
