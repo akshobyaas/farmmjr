@@ -7,6 +7,7 @@ import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 import PageSkeleton from "../components/PageSkeleton";
 import Icon from "../components/Icon";
+import ScanLocationToggle from "../components/ScanLocationToggle";
 import styles from "./ProfilePage.module.css";
 
 // Grouped-settings-list redesign: each editable field is still a real
@@ -154,6 +155,8 @@ export default function ProfilePage() {
             </form>
           )}
           {error && !form && <p className="form-error" role="alert">{error}</p>}
+
+          {form && form.role !== "admin" && <ScanLocationToggle initial={form.share_scan_location} />}
 
           {form && (
             <div className="danger-zone">

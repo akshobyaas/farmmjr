@@ -12,6 +12,7 @@ vi.mock("../api/scans");
 vi.mock("../api/crops");
 vi.mock("../api/cropTracker");
 vi.mock("../api/diary");
+vi.mock("../api/protection");
 
 const mockScan = {
   id: 5,

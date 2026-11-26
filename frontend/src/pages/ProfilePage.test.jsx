@@ -99,8 +99,8 @@ describe("ProfilePage", () => {
       </MemoryRouter>
     );
 
-    await waitFor(() => screen.getByLabelText(/location/i));
-    await userEvent.type(screen.getByLabelText(/location/i), "Puttur");
+    await waitFor(() => screen.getByLabelText(/home location/i));
+    await userEvent.type(screen.getByLabelText(/home location/i), "Puttur");
     await userEvent.click(screen.getByRole("button", { name: /save changes/i }));
 
     await waitFor(() => {
@@ -336,5 +336,39 @@ describe("ProfilePage", () => {
       });
       expect(mockNavigate).not.toHaveBeenCalledWith("/login");
     });
+  });
+
+  it("saves the scan-location sharing switch straight away (off by default)", async () => {
+    const mockGet = vi.fn().mockResolvedValue({ ...mockProfile, share_scan_location: false });
+    const mockUpdate = vi.fn().mockResolvedValue({ ...mockProfile, share_scan_location: true });
+    useAuth.mockReturnValue({ getProfile: mockGet, updateProfile: mockUpdate, logout: vi.fn() });
+    render(<MemoryRouter><ProfilePage /></MemoryRouter>);
+
+    const toggle = await screen.findByLabelText(/share scan locations/i);
+    expect(toggle).not.toBeChecked();
+    await userEvent.click(toggle);
+    expect(mockUpdate).toHaveBeenCalledWith({ share_scan_location: true });
+    expect(await screen.findByRole("status")).toHaveTextContent(/saved/i);
+    expect(toggle).toBeChecked();
+  });
+
+  it("puts the switch back if saving it fails", async () => {
+    const mockGet = vi.fn().mockResolvedValue({ ...mockProfile, share_scan_location: true });
+    const mockUpdate = vi.fn().mockRejectedValue(new Error("x"));
+    useAuth.mockReturnValue({ getProfile: mockGet, updateProfile: mockUpdate, logout: vi.fn() });
+    render(<MemoryRouter><ProfilePage /></MemoryRouter>);
+
+    const toggle = await screen.findByLabelText(/share scan locations/i);
+    await userEvent.click(toggle);
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(toggle).toBeChecked();
+  });
+
+  it("does not show the switch to admin accounts", async () => {
+    const mockGet = vi.fn().mockResolvedValue({ ...mockProfile, role: "admin" });
+    useAuth.mockReturnValue({ getProfile: mockGet, updateProfile: vi.fn(), logout: vi.fn() });
+    render(<MemoryRouter><ProfilePage /></MemoryRouter>);
+    await screen.findByLabelText(/username/i);
+    expect(screen.queryByLabelText(/share scan locations/i)).not.toBeInTheDocument();
   });
 });

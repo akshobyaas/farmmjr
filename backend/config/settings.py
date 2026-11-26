@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'videos',
     'locator',
     'chatbot',
+    'protection',
 ]
 
 # Must be set before the first migration involving auth — swapping later is painful.
@@ -180,6 +181,7 @@ REST_FRAMEWORK = {
         'locator_search': '15/minute',
         'chatbot': '30/minute',
         'advisory': '20/minute',
+        'protection': '60/minute',
     },
 }
 

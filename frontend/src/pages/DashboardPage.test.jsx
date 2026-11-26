@@ -6,6 +6,7 @@ import DashboardPage from "./DashboardPage";
 import { useAuth } from "../context/AuthContext";
 import { fetchRiskAlerts, fetchTodaysTasks } from "../api/cropTracker";
 import { listAdvisoryQueries } from "../api/advisory";
+import { fetchFollowUps } from "../api/protection";
 
 // AuthContext is partially mocked: useAuth() is replaced so tests can
 // control the logged-in user, but the real AuthContext object export is
@@ -20,6 +21,7 @@ vi.mock("../context/AuthContext", async () => {
 // api/scans: every export of api/cropTracker becomes a vi.fn().
 vi.mock("../api/cropTracker");
 vi.mock("../api/advisory");
+vi.mock("../api/protection");
 
 const mockNavigate = vi.fn();
 vi.mock("react-router-dom", async () => {
@@ -434,5 +436,26 @@ describe("DashboardPage", () => {
 
     expect(await screen.findByRole("link", { name: /advisory queries/i })).toBeInTheDocument();
     expect(screen.queryByText(/questions awaiting your answer/i)).not.toBeInTheDocument();
+  });
+
+  it("gives a farmer the risk map link and any due follow-up questions", async () => {
+    useAuth.mockReturnValue({ user: farmerUser, logout: vi.fn() });
+    vi.mocked(fetchFollowUps).mockResolvedValue([
+      { day: 7, treatment: { id: 4, product_name: "Neem oil 3%", applied_on: "2026-11-18" } },
+    ]);
+    render(<MemoryRouter><DashboardPage /></MemoryRouter>);
+
+    expect(await screen.findByText(/Day 7 after applying Neem oil 3%/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /disease risk map/i })).toHaveAttribute("href", "/risk-map");
+    expect(screen.queryByRole("link", { name: /expert review/i })).not.toBeInTheDocument();
+  });
+
+  it("gives an admin the expert review and risk map links, without farmer follow-ups", async () => {
+    useAuth.mockReturnValue({ user: adminUser, logout: vi.fn() });
+    render(<MemoryRouter><DashboardPage /></MemoryRouter>);
+
+    expect(await screen.findByRole("link", { name: /expert review/i })).toHaveAttribute("href", "/review");
+    expect(screen.getByRole("link", { name: /disease risk map/i })).toBeInTheDocument();
+    expect(fetchFollowUps).not.toHaveBeenCalled();
   });
 });

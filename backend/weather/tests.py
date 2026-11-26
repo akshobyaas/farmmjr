@@ -13,7 +13,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .forecast import fetch_forecast_summary
+from .forecast import fetch_daily_forecast, fetch_forecast_summary
 
 User = get_user_model()
 
@@ -356,3 +356,66 @@ class ForecastHelperTests(TestCase):
             ]
         })
         self.assertIsNone(fetch_forecast_summary("Puttur"))
+
+
+# 2026-11-25 00:00 IST == 2026-11-24 18:30 UTC; Mysuru is UTC+5:30 (19800 s).
+IST = 19800
+DAY0_UTC_MIDNIGHT = 1795564800  # 2026-11-25 00:00:00 UTC
+
+
+def daily_payload(entries_per_day, days=6, humidity=80, temp=25.0, rain=0.0):
+    rows = []
+    # Start at 2026-11-25 00:00 IST, 3-hourly.
+    start = DAY0_UTC_MIDNIGHT - IST
+    for i in range(days * entries_per_day):
+        rows.append({
+            "dt": start + i * 3 * 3600,
+            "main": {"humidity": humidity + (i % 3), "temp": temp + (i % 4)},
+            "rain": {"3h": rain},
+        })
+    return {"list": rows, "city": {"coord": {"lat": 12.2958, "lon": 76.6394}, "timezone": IST}}
+
+
+class DailyForecastHelperTests(TestCase):
+    @override_settings(OPENWEATHER_API_KEY="test-key")
+    @patch("weather.forecast.requests.get")
+    def test_groups_entries_into_local_calendar_days_capped_at_five(self, mock_get):
+        mock_get.return_value = mock_response(200, daily_payload(8, days=6, rain=1.0))
+        result = fetch_daily_forecast("Mysuru")
+        self.assertEqual(len(result["days"]), 5)
+        first = result["days"][0]
+        self.assertEqual(first["date"], "2026-11-25")
+        self.assertEqual(first["max_humidity_percent"], 82)
+        self.assertEqual(first["min_temp_celsius"], 25.0)
+        self.assertEqual(first["max_temp_celsius"], 28.0)
+        self.assertAlmostEqual(first["rainfall_mm"], 8.0)
+
+    @override_settings(OPENWEATHER_API_KEY="test-key")
+    @patch("weather.forecast.requests.get")
+    def test_returns_the_city_coordinates(self, mock_get):
+        mock_get.return_value = mock_response(200, daily_payload(8))
+        self.assertEqual(fetch_daily_forecast("Mysuru")["coord"], {"lat": 12.2958, "lon": 76.6394})
+
+    @override_settings(OPENWEATHER_API_KEY="test-key")
+    @patch("weather.forecast.requests.get")
+    def test_missing_rain_counts_as_zero(self, mock_get):
+        payload = daily_payload(8)
+        for row in payload["list"]:
+            row.pop("rain")
+        mock_get.return_value = mock_response(200, payload)
+        self.assertEqual(fetch_daily_forecast("Mysuru")["days"][0]["rainfall_mm"], 0.0)
+
+    @override_settings(OPENWEATHER_API_KEY="")
+    def test_returns_none_without_key(self):
+        self.assertIsNone(fetch_daily_forecast("Mysuru"))
+
+    @override_settings(OPENWEATHER_API_KEY="test-key")
+    @patch("weather.forecast.requests.get")
+    def test_returns_none_on_failure(self, mock_get):
+        mock_get.side_effect = requests.RequestException()
+        self.assertIsNone(fetch_daily_forecast("Mysuru"))
+        mock_get.side_effect = None
+        mock_get.return_value = mock_response(500)
+        self.assertIsNone(fetch_daily_forecast("Mysuru"))
+        mock_get.return_value = mock_response(200, {"list": "nonsense"})
+        self.assertIsNone(fetch_daily_forecast("Mysuru"))

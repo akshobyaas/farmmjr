@@ -14,16 +14,29 @@ class ScanUploadSerializer(serializers.ModelSerializer):
     into the database, with a real ScanHistory record to show for it.
     """
 
+    # Optional, write-only: the browser sends the device location only when
+    # the farmer has opted in (User.share_scan_location). It is re-checked
+    # here -- the server never trusts the client on that -- and rounded to
+    # 2 decimal places (~1 km) before it is stored.
+    latitude = serializers.FloatField(required=False, write_only=True, min_value=-90, max_value=90)
+    longitude = serializers.FloatField(required=False, write_only=True, min_value=-180, max_value=180)
+
     class Meta:
         model = ScanHistory
-        fields = ["id", "image", "predicted_disease", "confidence", "created_at"]
+        fields = ["id", "image", "predicted_disease", "confidence", "created_at", "latitude", "longitude"]
         read_only_fields = ["id", "predicted_disease", "confidence", "created_at"]
 
     def validate_image(self, value):
         return validate_and_sanitize_image(value)
 
     def create(self, validated_data):
-        validated_data["user"] = self.context["request"].user
+        user = self.context["request"].user
+        validated_data["user"] = user
+        lat = validated_data.pop("latitude", None)
+        lon = validated_data.pop("longitude", None)
+        if user.share_scan_location and lat is not None and lon is not None:
+            validated_data["latitude"] = round(lat, 2)
+            validated_data["longitude"] = round(lon, 2)
         return super().create(validated_data)
 
 

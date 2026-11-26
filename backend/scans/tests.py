@@ -178,3 +178,53 @@ class ScanHistoryCropFilterTests(APITestCase):
         ids = [r["id"] for r in response.data["results"]]
         self.assertIn(rice_scan.id, ids)
         self.assertIn(pepper_scan.id, ids)
+
+
+@override_settings(MEDIA_ROOT=TEST_MEDIA_ROOT)
+@patch("scans.views.ml_model.disease_lookup", return_value=None)
+@patch("scans.views.ml_model.predict", return_value=(None, None))
+class ScanLocationOptInTests(APITestCase):
+    """A scan's location is saved only when the farmer opted in, and only
+    rounded to ~1 km -- never their exact position."""
+
+    def setUp(self):
+        self.user = make_user()
+        self.url = reverse("scan-upload")
+        self.client.force_authenticate(self.user)
+
+    def post(self, **extra):
+        data = {"image": make_test_image("JPEG"), **extra}
+        return self.client.post(self.url, data, format="multipart")
+
+    def test_location_is_ignored_when_farmer_has_not_opted_in(self, *_):
+        response = self.post(latitude="12.30414", longitude="76.65295")
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        scan = ScanHistory.objects.get()
+        self.assertIsNone(scan.latitude)
+        self.assertIsNone(scan.longitude)
+
+    def test_location_is_saved_rounded_to_two_decimals_when_opted_in(self, *_):
+        self.user.share_scan_location = True
+        self.user.save(update_fields=["share_scan_location"])
+        response = self.post(latitude="12.30414", longitude="76.65295")
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        scan = ScanHistory.objects.get()
+        self.assertEqual((scan.latitude, scan.longitude), (12.3, 76.65))
+
+    def test_out_of_range_coordinates_are_rejected(self, *_):
+        self.user.share_scan_location = True
+        self.user.save(update_fields=["share_scan_location"])
+        response = self.post(latitude="123", longitude="76.6")
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_only_one_coordinate_is_ignored(self, *_):
+        self.user.share_scan_location = True
+        self.user.save(update_fields=["share_scan_location"])
+        self.post(latitude="12.3")
+        self.assertIsNone(ScanHistory.objects.get().latitude)
+
+    def test_coordinates_are_never_echoed_in_the_scan_result(self, *_):
+        self.user.share_scan_location = True
+        self.user.save(update_fields=["share_scan_location"])
+        response = self.post(latitude="12.30414", longitude="76.65295")
+        self.assertNotIn("latitude", response.data["scan"])

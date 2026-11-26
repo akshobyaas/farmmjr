@@ -4,6 +4,7 @@ import { useScanDetail } from "../hooks/useScanDetail";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 import LowConfidenceNudge from "../components/LowConfidenceNudge";
+import BioRecommendations from "../components/BioRecommendations";
 import PageSkeleton from "../components/PageSkeleton";
 import styles from "./ScanHistoryDetailPage.module.css";
 
@@ -80,6 +81,14 @@ export default function ScanHistoryDetailPage() {
           )}
 
           <LowConfidenceNudge scan={scan} />
+
+          {scan?.predicted_disease?.id && (
+            <BioRecommendations
+              diseaseId={scan.predicted_disease.id}
+              trackerId={activeTracker?.id || null}
+              scanId={scan.id}
+            />
+          )}
 
           {activeTracker && (
             <div style={{ marginTop: 16 }}>

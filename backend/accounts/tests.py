@@ -661,3 +661,28 @@ class EmailFailSoftTests(APITestCase):
 
         self.assertIsNotNone(settings.EMAIL_TIMEOUT)
         self.assertLess(settings.EMAIL_TIMEOUT, 8)
+
+
+class ScanLocationSharingSettingTests(APITestCase):
+    """The scan-location opt-in is off by default, the farmer can switch it
+    on from their profile, and the derived home coordinates are read-only."""
+
+    def setUp(self):
+        self.user = make_user()
+        self.client.force_authenticate(self.user)
+        self.url = reverse("profile-detail", args=[self.user.id])
+
+    def test_sharing_is_off_by_default(self):
+        self.assertFalse(self.user.share_scan_location)
+        self.assertFalse(self.client.get(reverse("me")).data["share_scan_location"])
+
+    def test_farmer_can_turn_sharing_on(self):
+        response = self.client.patch(self.url, {"share_scan_location": True}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.share_scan_location)
+
+    def test_home_coordinates_cannot_be_set_by_the_client(self):
+        self.client.patch(self.url, {"home_latitude": 1.0, "home_longitude": 2.0}, format="json")
+        self.user.refresh_from_db()
+        self.assertIsNone(self.user.home_latitude)

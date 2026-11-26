@@ -3,9 +3,17 @@ import api from "./axios";
 // Uploading a scan needs multipart/form-data, not JSON — axios sets the
 // correct multipart boundary header automatically once it sees a FormData
 // body, so we don't set Content-Type by hand here.
-export async function uploadScan(file) {
+//
+// `coords` ({ latitude, longitude }) is only passed when the farmer has
+// turned on scan-location sharing; the server re-checks that setting and
+// rounds the position to ~1 km before saving it.
+export async function uploadScan(file, coords) {
   const formData = new FormData();
   formData.append("image", file);
+  if (coords) {
+    formData.append("latitude", coords.latitude);
+    formData.append("longitude", coords.longitude);
+  }
   const { data } = await api.post("scans/upload/", formData);
   return data;
 }

@@ -1,0 +1,187 @@
+/* Shared styles for the crop-protection features: recommendation cards,
+   follow-up cards, risk map outlook strip, soil card and expert review. */
+
+.section {
+  margin-top: 20px;
+}
+
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--color-text);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--color-text);
+}
+
+.field {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.reasons {
+  margin: 6px 0;
+  padding-left: 18px;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
+
+.caution {
+  background: var(--color-warning-tint);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+.source {
+  font-size: 0.85rem;
+  word-break: break-word;
+}
+
+.disclaimer {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.choice {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  padding: 8px 14px;
+  min-height: 40px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.choice-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font: inherit;
+  margin: 6px 0;
+}
+
+.success {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+/* --- Risk badges and the 5-day strip --- */
+
+.badge {
+  display: inline-block;
+  border-radius: var(--radius-pill);
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-high {
+  background: var(--color-alert-tint);
+  color: var(--color-alert);
+}
+
+.badge-moderate {
+  background: var(--color-warning-tint);
+  color: var(--color-warning);
+}
+
+.badge-low {
+  background: var(--color-info-tint);
+  color: var(--color-info);
+}
+
+.badge-none {
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.strip-day {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.strip-cell {
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-tint);
+}
+
+.strip-cell-on {
+  background: var(--color-alert);
+}
+
+.map {
+  height: 320px;
+  width: 100%;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.soil-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.soil-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.review-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin: 6px 0;
+}

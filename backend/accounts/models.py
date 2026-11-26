@@ -25,6 +25,17 @@ class User(AbstractUser):
     )
     phone_number = models.CharField(max_length=15, blank=True)
     home_location = models.CharField(max_length=200, blank=True)
+    # Coordinates of home_location, filled in automatically from the
+    # weather forecast response (OpenWeatherMap returns the city's lat/lon
+    # with every forecast). home_coords_location records which
+    # home_location string these coordinates belong to, so a changed
+    # location is re-resolved instead of keeping stale coordinates.
+    home_latitude = models.FloatField(null=True, blank=True)
+    home_longitude = models.FloatField(null=True, blank=True)
+    home_coords_location = models.CharField(max_length=200, blank=True)
+    # Opt-in (default off): when on, scans carry an approximate (~1 km)
+    # location so nearby farmers can be warned about the same disease.
+    share_scan_location = models.BooleanField(default=False)
     is_verified = models.BooleanField(
         default=False,
         help_text="Set to True once the user confirms their email address."

@@ -24,6 +24,23 @@ class ScanHistory(models.Model):
     )
     confidence = models.FloatField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    # Only set when the farmer has opted in (User.share_scan_location);
+    # always rounded to 2 decimal places (~1 km) before saving.
+    latitude = models.FloatField(null=True, blank=True)
+    longitude = models.FloatField(null=True, blank=True)
+    # Filled in by an admin/expert reviewing the scan: the disease they
+    # confirm is actually in the photo (may differ from the model's
+    # prediction). Confirmed images become training data for the next
+    # model version (manage.py export_labelled_images).
+    expert_label = models.ForeignKey(
+        Disease,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="expert_labelled_scans",
+    )
+    expert_label_note = models.CharField(max_length=200, blank=True)
+    expert_reviewed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at"]

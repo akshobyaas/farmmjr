@@ -63,7 +63,11 @@
       "advisoryAsk": "Ask an Expert",
       "advisoryAskDesc": "Get expert advice on your questions",
       "advisoryAdmin": "Advisory Queries",
-      "advisoryAdminDesc": "Review and answer farmer questions"
+      "advisoryAdminDesc": "Review and answer farmer questions",
+      "riskMap": "Disease risk map",
+      "riskMapDesc": "5-day risk outlook, nearby reports and soil",
+      "review": "Expert review",
+      "reviewDesc": "Check farmers' outcome reports and label scan photos"
     }
   },
   "login": {
@@ -118,7 +122,11 @@
     "confirmPassword": "Confirm Password",
     "deleteMyAccount": "Delete My Account",
     "deleting": "Deleting…",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "shareScanLocation": "Share scan locations for the disease map",
+    "shareScanLocationHelp": "When on, each scan sends your approximate location, rounded to about 1 km. Other farmers only see counts in an area, never your name or exact place.",
+    "shareScanLocationSaved": "Saved.",
+    "shareScanLocationError": "Could not save this setting. Please try again."
   },
   "crops": {
     "title": "Your Farm",
@@ -343,5 +351,107 @@
     "diaryTitle": "Relevant diary entries",
     "noDiaryEntries": "No diary entries yet for this crop.",
     "backToCrop": "Back to Crop Detail"
+  },
+  "protection": {
+    "risk": {
+      "high": "High",
+      "moderate": "Moderate",
+      "low": "Low",
+      "none": "No alert"
+    },
+    "riskMap": {
+      "title": "Disease risk map",
+      "intro": "Your farm's disease risk for the next 5 days, from the weather forecast and your crop's stage.",
+      "adminIntro": "All farms with a location, coloured by their highest risk, and where shared scans found disease.",
+      "noLocation": "Set your village or town on your profile to see the risk outlook.",
+      "goToProfile": "Open profile",
+      "unavailable": "The risk outlook is unavailable right now. Please try again later.",
+      "loading": "Loading risk map…",
+      "yourFarm": "Your farm",
+      "noTrackers": "Start tracking a crop to see its disease risk.",
+      "outlookTitle": "5-day outlook",
+      "alertOn": "Alert from {{date}}",
+      "noAlert": "No alert in the next 5 days",
+      "daysRequired": "Needs {{count}} day(s) in a row",
+      "conditionMet": "Weather conditions met",
+      "conditionNotMet": "Weather conditions not met",
+      "source": "Source",
+      "showOptions": "Show biological options",
+      "hideOptions": "Hide biological options",
+      "nearbyTitle": "Reported near you",
+      "nearbyHelp": "Confident scans shared by farmers within 10 km in the last 14 days.",
+      "nearbyEmpty": "No disease reports near you in the last 14 days.",
+      "nearbyRow": "{{disease}}: {{count}}",
+      "clustersNote": "Purple circles show areas (about 11 km) where shared scans found disease. No names are shown.",
+      "legend": "Farm colour = highest risk in the next 5 days"
+    },
+    "soil": {
+      "title": "Soil",
+      "estimate": "Estimate from ISRIC SoilGrids (satellite data, about 250 m)",
+      "card": "From your Soil Health Card",
+      "ph": "pH",
+      "clay": "Clay (%)",
+      "sand": "Sand (%)",
+      "soc": "Organic carbon (g/kg)",
+      "enterCard": "Enter Soil Health Card values",
+      "save": "Save",
+      "cancel": "Cancel",
+      "clear": "Use the estimate instead",
+      "unavailable": "Soil data is unavailable right now.",
+      "noLocation": "Set your location on your profile to see soil data.",
+      "invalid": "Please check the values (pH 3–10, percentages 0–100).",
+      "notUsed": "Shown for your information; none of our sources gives soil limits for the biological options."
+    },
+    "reco": {
+      "title": "Biological / organic options",
+      "loading": "Finding options…",
+      "none": "None of our sources lists a biological option for this disease.",
+      "fallback": "Standard advice",
+      "dose": "Dose",
+      "timing": "When",
+      "cautions": "Caution",
+      "source": "Source",
+      "why": "Why this option",
+      "applied": "I applied this",
+      "logging": "Saving…",
+      "logged": "Logged. We'll ask how it went after 7 and 14 days.",
+      "logError": "Could not save. Please try again.",
+      "disclaimer": "Read the product label and check with your local agriculture officer or Krishi Vigyan Kendra (KVK) before use."
+    },
+    "followUp": {
+      "title": "How did your treatment go?",
+      "question": "Day {{day}} after applying {{product}} on {{date}}",
+      "better": "Better",
+      "same": "Same",
+      "worse": "Worse",
+      "notSure": "Not sure",
+      "note": "Note (optional)",
+      "photo": "Add a photo (optional)",
+      "submit": "Send answer",
+      "submitting": "Sending…",
+      "thanks": "Thank you, your answer helps other farmers.",
+      "chooseResult": "Choose how the crop looks now.",
+      "error": "Could not send your answer. Please try again."
+    },
+    "review": {
+      "title": "Expert review",
+      "outcomesTitle": "Outcome reports to check",
+      "outcomesEmpty": "No outcome reports waiting.",
+      "scansTitle": "Scan photos to label",
+      "scansEmpty": "No scan photos waiting.",
+      "confirm": "Confirm",
+      "reject": "Reject",
+      "outcomeLine": "{{farmer}} · {{product}} · day {{day}}",
+      "result": "Farmer said: {{result}}",
+      "modelSaid": "Model on photo: {{label}} ({{pct}}%)",
+      "predicted": "Model predicted: {{disease}} ({{pct}}%)",
+      "noPrediction": "No model prediction",
+      "labelAs": "Disease actually shown",
+      "notListed": "Healthy / not a listed disease",
+      "note": "Note (optional)",
+      "save": "Save label",
+      "error": "Could not save. Please try again.",
+      "loadError": "Could not load the review lists."
+    }
   }
 }

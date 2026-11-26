@@ -7,11 +7,13 @@ import * as scansApi from "../api/scans";
 import * as cropsApi from "../api/crops";
 import * as cropTrackerApi from "../api/cropTracker";
 import * as diaryApi from "../api/diary";
+import * as protectionApi from "../api/protection";
 
 vi.mock("../api/scans");
 vi.mock("../api/crops");
 vi.mock("../api/cropTracker");
 vi.mock("../api/diary");
+vi.mock("../api/protection");
 
 // jsdom doesn't implement object URLs — stub them so the preview logic
 // (URL.createObjectURL / revokeObjectURL) has something to call.
@@ -327,5 +329,27 @@ describe("ScanUploadPage", () => {
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent(/could not reach the server/i);
     });
+  });
+
+  it("shows biological options for the predicted disease, linked to this scan", async () => {
+    scansApi.uploadScan.mockResolvedValue({
+      message: "Prediction: Blast (Rice) — 91.0% confidence.",
+      scan: { id: 42, image: null, confidence: 0.91, predicted_disease: { id: 6, name: "Blast", crop_name: "Rice" } },
+    });
+    protectionApi.fetchRecommendations.mockResolvedValue({
+      products: [{ id: 3, name: "Bacillus subtilis seed treatment (rice)", agent: "Bacillus subtilis", dose: "10 g per kg of seed",
+        timing: "", cautions: "", reasons: [], source_title: "TNAU", source_url: "https://agritech.tnau.ac.in" }],
+      fallback_treatment: null,
+    });
+    protectionApi.logTreatment.mockResolvedValue({ id: 1 });
+
+    render(<MemoryRouter><ScanUploadPage /></MemoryRouter>);
+    await selectFile(makeImageFile());
+    await userEvent.click(screen.getByRole("button", { name: /upload photo/i }));
+
+    expect(await screen.findByText("Bacillus subtilis seed treatment (rice)")).toBeInTheDocument();
+    expect(protectionApi.fetchRecommendations).toHaveBeenCalledWith({ disease: 6, tracker: undefined });
+    await userEvent.click(screen.getByRole("button", { name: /i applied this/i }));
+    expect(protectionApi.logTreatment).toHaveBeenCalledWith({ product: 3, disease: 6, tracker: null, scan: 42 });
   });
 });

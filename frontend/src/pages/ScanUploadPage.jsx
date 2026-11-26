@@ -4,6 +4,7 @@ import { useScanUpload } from "../hooks/useScanUpload";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 import LowConfidenceNudge from "../components/LowConfidenceNudge";
+import BioRecommendations from "../components/BioRecommendations";
 import Icon from "../components/Icon";
 import styles from "./ScanUploadPage.module.css";
 
@@ -108,6 +109,14 @@ export default function ScanUploadPage() {
             )}
 
             <LowConfidenceNudge scan={result.scan} />
+
+            {result.scan?.predicted_disease?.id && (
+              <BioRecommendations
+                diseaseId={result.scan.predicted_disease.id}
+                trackerId={activeTracker?.id || null}
+                scanId={result.scan.id}
+              />
+            )}
 
             {activeTracker && (
               <div style={{ marginTop: 16 }}>
