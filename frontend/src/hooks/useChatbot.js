@@ -29,6 +29,10 @@ export function useChatbot() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  // "transcribing" while the recording is with the server, "error" when it
+  // came back with nothing usable -- shown on the page instead of failing
+  // silently, so a slow server isn't mistaken for a broken mic.
+  const [voiceStatus, setVoiceStatus] = useState("idle");
   const [voiceOutputOn, setVoiceOutputOn] = useState(true);
   const bottomRef = useRef(null);
   // Seeds with the initial greeting's count (1) so that greeting is never
@@ -49,22 +53,28 @@ export function useChatbot() {
       const recording = recordingRef.current;
       recordingRef.current = null;
       if (!recording) return;
+      setVoiceStatus("transcribing");
       try {
         const audioBlob = recording.stop();
         const transcript = await transcribeAudio(audioBlob, i18n.language);
         // Fills the text input only -- never auto-sends, so the farmer
         // can review or edit the transcript before sending, same control
         // they have when typing.
-        if (transcript) setInput(transcript);
+        if (transcript && transcript.trim()) {
+          setInput(transcript.trim());
+          setVoiceStatus("idle");
+        } else {
+          setVoiceStatus("error");
+        }
       } catch {
-        // Transcription failed (network error, backend couldn't
-        // understand the recording, etc.) -- resets silently, same as
-        // the old SpeechRecognition onerror handler. The farmer can
-        // always just type instead.
+        // Network error, timeout, or the backend couldn't understand the
+        // recording -- the farmer can always type instead.
+        setVoiceStatus("error");
       }
       return;
     }
 
+    setVoiceStatus("idle");
     try {
       recordingRef.current = await startRecording();
       setIsListening(true);
@@ -161,6 +171,7 @@ export function useChatbot() {
     setInput,
     sending,
     isListening,
+    voiceStatus,
     voiceOutputOn,
     setVoiceOutputOn,
     bottomRef,

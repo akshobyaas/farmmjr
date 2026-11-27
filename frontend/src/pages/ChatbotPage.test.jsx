@@ -249,6 +249,74 @@ describe("ChatbotPage voice input", () => {
       expect(screen.getByLabelText(/start voice input/i)).toBeInTheDocument();
     });
     expect(screen.getByPlaceholderText(/type your question/i)).toHaveValue("");
+    // The failure is shown, not swallowed -- before, the farmer saw nothing
+    // and could not tell "still working" from "broken".
+    expect(screen.getByRole("alert")).toHaveTextContent(/couldn.t understand/i);
+  });
+
+  it("shows that it is transcribing, and blocks the mic until it finishes", async () => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(true);
+    const stop = vi.fn().mockReturnValue(new Blob(["fake-wav"], { type: "audio/wav" }));
+    audioRecorder.startRecording.mockResolvedValue({ stop });
+    let finish;
+    chatbotApi.transcribeAudio.mockReturnValue(new Promise((resolve) => { finish = resolve; }));
+
+    render(
+      <MemoryRouter>
+        <ChatbotPage />
+      </MemoryRouter>
+    );
+
+    await userEvent.click(screen.getByLabelText(/start voice input/i));
+    await userEvent.click(screen.getByLabelText(/listening/i));
+
+    expect(await screen.findByRole("status")).toHaveTextContent(/transcribing/i);
+    expect(screen.getByLabelText(/start voice input/i)).toBeDisabled();
+
+    finish("ಏನ್ ಸಮಾಚಾರ");
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText(/type your question/i)).toHaveValue("ಏನ್ ಸಮಾಚಾರ");
+    });
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/start voice input/i)).not.toBeDisabled();
+  });
+
+  it("says so when nothing could be heard in the recording", async () => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(true);
+    const stop = vi.fn().mockReturnValue(new Blob(["fake-wav"], { type: "audio/wav" }));
+    audioRecorder.startRecording.mockResolvedValue({ stop });
+    chatbotApi.transcribeAudio.mockResolvedValue("");
+
+    render(
+      <MemoryRouter>
+        <ChatbotPage />
+      </MemoryRouter>
+    );
+
+    await userEvent.click(screen.getByLabelText(/start voice input/i));
+    await userEvent.click(screen.getByLabelText(/listening/i));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/couldn.t understand/i);
+  });
+
+  it("clears the error once the farmer tries the mic again", async () => {
+    audioRecorder.isAudioRecordingSupported.mockReturnValue(true);
+    const stop = vi.fn().mockReturnValue(new Blob(["fake-wav"], { type: "audio/wav" }));
+    audioRecorder.startRecording.mockResolvedValue({ stop });
+    chatbotApi.transcribeAudio.mockRejectedValue(new Error("timeout"));
+
+    render(
+      <MemoryRouter>
+        <ChatbotPage />
+      </MemoryRouter>
+    );
+
+    await userEvent.click(screen.getByLabelText(/start voice input/i));
+    await userEvent.click(screen.getByLabelText(/listening/i));
+    await screen.findByRole("alert");
+
+    await userEvent.click(screen.getByLabelText(/start voice input/i));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
 
