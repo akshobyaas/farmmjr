@@ -232,7 +232,9 @@
     "micLabel": "Start voice input",
     "micListening": "Listening…",
     "voiceOnLabel": "Mute voice replies",
-    "voiceOffLabel": "Unmute voice replies"
+    "voiceOffLabel": "Unmute voice replies",
+    "voiceTranscribing": "Transcribing your voice… this can take a few seconds.",
+    "voiceError": "Couldn't understand the recording. Please try again or type your question."
   },
   "locator": {
     "title": "Nearby Services",

@@ -14,6 +14,7 @@ export default function ChatbotPage() {
     setInput,
     sending,
     isListening,
+    voiceStatus,
     voiceOutputOn,
     setVoiceOutputOn,
     bottomRef,
@@ -86,7 +87,7 @@ export default function ChatbotPage() {
                 type="button"
                 className={`${styles["compose-mic-btn"]} ${isListening ? styles["compose-mic-listening"] : ""}`}
                 onClick={handleMicClick}
-                disabled={sending}
+                disabled={sending || voiceStatus === "transcribing"}
                 aria-label={isListening ? t("chatbot.micListening") : t("chatbot.micLabel")}
               >
                 <Icon name="mic" size={18} />
@@ -102,6 +103,13 @@ export default function ChatbotPage() {
             </button>
           </form>
         </div>
+
+        {voiceStatus === "transcribing" && (
+          <p className={styles["voice-status"]} role="status">{t("chatbot.voiceTranscribing")}</p>
+        )}
+        {voiceStatus === "error" && (
+          <p className={`form-error ${styles["voice-status"]}`} role="alert">{t("chatbot.voiceError")}</p>
+        )}
 
         <p className="auth-switch">
           <Link to="/dashboard">{t("common.backToDashboard")}</Link>
