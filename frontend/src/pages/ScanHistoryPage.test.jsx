@@ -86,6 +86,32 @@ describe("ScanHistoryPage", () => {
     );
   });
 
+  it("flags only scans below the low-confidence threshold as needing a check", async () => {
+    // A bare "42.8%" means nothing to a farmer; the same 60% cut-off the
+    // Ask-an-Expert nudge uses decides which rows get a "Needs checking" tag.
+    const lowScan = { ...scan1, id: 6, confidence: 0.428 };
+    scansApi.fetchScanHistory.mockResolvedValue({
+      count: 3,
+      next: null,
+      previous: null,
+      results: [lowScan, scan1, scan2],
+    });
+
+    render(
+      <MemoryRouter>
+        <ScanHistoryPage />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/3 scans total/i)).toBeInTheDocument();
+    });
+
+    const flags = screen.getAllByText(/needs checking/i);
+    expect(flags).toHaveLength(1);
+    expect(flags[0].closest("a")).toHaveAttribute("href", "/scan/history/6");
+  });
+
   it("pages forward and back using the server's next/previous cursors", async () => {
     scansApi.fetchScanHistory.mockResolvedValueOnce({
       count: 11,

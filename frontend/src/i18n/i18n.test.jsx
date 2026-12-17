@@ -170,3 +170,25 @@ describe("Phase 18 — localizeField (crop-guidance content translation)", () =>
     expect(localizeField(null, "name", "kn")).toBe("");
   });
 });
+
+describe("Accessibility — the page's lang attribute follows the active language", () => {
+  // Screen readers pick their pronunciation voice from <html lang>. If it
+  // stayed "en" while the UI showed Kannada, a screen reader would read
+  // Kannada text with English pronunciation rules (WCAG 3.1.1).
+  it("sets <html lang> to the language the user switches to", async () => {
+    await act(async () => {
+      await i18n.changeLanguage("kn");
+    });
+    expect(document.documentElement.lang).toBe("kn");
+
+    await act(async () => {
+      await i18n.changeLanguage("hi");
+    });
+    expect(document.documentElement.lang).toBe("hi");
+
+    await act(async () => {
+      await i18n.changeLanguage("en");
+    });
+    expect(document.documentElement.lang).toBe("en");
+  });
+});

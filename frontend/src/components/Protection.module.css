@@ -185,3 +185,36 @@
   border-radius: var(--radius-sm);
   margin: 6px 0;
 }
+
+/* Risk map key (dataviz pass): one swatch + text per colour on the map,
+   so identity never rests on colour alone. Text stays in the text ink;
+   only the swatch carries the colour. */
+.legend {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  font-size: var(--text-label);
+  color: var(--color-text);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendSwatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--color-border);
+  flex-shrink: 0;
+}
+
+.legendSwatchCluster {
+  opacity: 0.45;
+}

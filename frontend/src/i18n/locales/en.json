@@ -24,7 +24,7 @@
     "quickActionsTitle": "Quick Actions",
     "tasksCardTitle": "Today's Tasks",
     "tasksViewAll": "View all",
-    "tasksEmpty": "No tasks due today.",
+    "tasksEmpty": "No tasks due today. Tap View all to see what's coming up.",
     "highlights": {
       "weatherTitle": "Today's Weather",
       "weatherDesc": "See current conditions for your area",
@@ -286,6 +286,7 @@
     "detailLoading": "Loading scan…",
     "predictionUnavailableDetail": "Prediction unavailable for this scan.",
     "lowConfidenceWarning": "We're not very sure about this one. An expert can help confirm it.",
+    "lowConfidenceChip": "Needs checking",
     "lowConfidenceQuestionPrefill": "My crop scan predicted {{disease}} but with only {{pct}}% confidence. Can you help confirm what's wrong?",
     "saveToDiaryButton": "Save to Diary",
     "savingToDiary": "Saving…",
@@ -324,9 +325,9 @@
     "tabCompleted": "Completed",
     "loadError": "Could not load your tasks. Please try again.",
     "toggleError": "Could not update that task. Please try again.",
-    "emptyToday": "No tasks for today.",
-    "emptyUpcoming": "No upcoming tasks yet.",
-    "emptyCompleted": "You haven't completed any tasks yet."
+    "emptyToday": "No tasks for today. Check Upcoming to see what's next.",
+    "emptyUpcoming": "No upcoming tasks. Start tracking a crop in My Farm to get tasks for each growth stage.",
+    "emptyCompleted": "You haven't completed any tasks yet. Tick a task when it's done and it will show here."
   },
   "welcome": {
     "title": "Welcome to Smart Farming!",
@@ -385,7 +386,9 @@
       "nearbyEmpty": "No disease reports near you in the last 14 days.",
       "nearbyRow": "{{disease}}: {{count}}",
       "clustersNote": "Purple circles show areas (about 11 km) where shared scans found disease. No names are shown.",
-      "legend": "Farm colour = highest risk in the next 5 days"
+      "legend": "Farm colour = highest risk in the next 5 days",
+      "legendLabel": "Map key",
+      "legendCluster": "Disease found nearby"
     },
     "soil": {
       "title": "Soil",
@@ -402,7 +405,7 @@
       "unavailable": "Soil data is unavailable right now.",
       "noLocation": "Set your location on your profile to see soil data.",
       "invalid": "Please check the values (pH 3–10, percentages 0–100).",
-      "notUsed": "Shown for your information; none of our sources gives soil limits for the biological options."
+      "notUsed": "For your information only. Our sources give no soil limits for these biological products."
     },
     "reco": {
       "title": "Biological / organic options",

@@ -163,7 +163,10 @@ export default function RiskMapPage() {
                       key={`farm-${farm.lat}-${farm.lon}-${farm.farmer || "own"}`}
                       center={[farm.lat, farm.lon]}
                       radius={11}
-                      pathOptions={{ color: RISK_COLORS[level], fillColor: RISK_COLORS[level], fillOpacity: 0.7 }}
+                      // White 2px ring + solid fill: orange and green are under
+                      // 3:1 against light map tiles, so the ring separates the
+                      // marker from the basemap and from overlapping markers.
+                      pathOptions={{ color: "#ffffff", weight: 2, fillColor: RISK_COLORS[level], fillOpacity: 0.9 }}
                     >
                       <Popup>
                         <strong>{farm.is_own ? t("protection.riskMap.yourFarm") : farm.farmer || farm.location}</strong>
@@ -190,7 +193,26 @@ export default function RiskMapPage() {
                 ))}
               </MapContainer>
             </div>
+            {/* Map key: the colours alone don't say which is High and which
+                is Low (and aren't readable for colour-blind farmers), so
+                every colour on the map is named here. */}
             <p className={styles.disclaimer}>{t("protection.riskMap.legend")}</p>
+            <ul className={styles.legend} aria-label={t("protection.riskMap.legendLabel")}>
+              {["high", "moderate", "low", "none"].map((level) => (
+                <li key={level} className={styles.legendItem}>
+                  <span className={styles.legendSwatch} style={{ background: RISK_COLORS[level] }} aria-hidden="true" />
+                  {t(`protection.risk.${level}`)}
+                </li>
+              ))}
+              <li className={styles.legendItem}>
+                <span
+                  className={`${styles.legendSwatch} ${styles.legendSwatchCluster}`}
+                  style={{ background: CLUSTER_COLOR }}
+                  aria-hidden="true"
+                />
+                {t("protection.riskMap.legendCluster")}
+              </li>
+            </ul>
             <p className={styles.disclaimer}>{t("protection.riskMap.clustersNote")}</p>
           </>
         )}
