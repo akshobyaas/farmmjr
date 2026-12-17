@@ -547,6 +547,26 @@ class PasswordResetTests(APITestCase):
         replay = self.client.post(self.confirm_url, payload, format="json")
         self.assertEqual(replay.status_code, status.HTTP_400_BAD_REQUEST)
 
+    def test_confirm_logs_out_every_existing_session(self):
+        # A reset is often done because the account may be compromised, so a
+        # refresh token issued before the reset (e.g. on a stolen phone)
+        # must stop working the moment the password changes.
+        from django.utils.encoding import force_bytes
+        from django.utils.http import urlsafe_base64_encode
+
+        old_refresh = str(RefreshToken.for_user(self.user))
+
+        payload = {
+            "uid": urlsafe_base64_encode(force_bytes(self.user.pk)),
+            "token": password_reset_token.make_token(self.user),
+            "new_password": "BrandNewPass#123", "new_password_confirm": "BrandNewPass#123",
+        }
+        response = self.client.post(self.confirm_url, payload, format="json")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        refresh = self.client.post(reverse("login-refresh"), {"refresh": old_refresh}, format="json")
+        self.assertEqual(refresh.status_code, status.HTTP_401_UNAUTHORIZED)
+
 
 class FindAccountTests(APITestCase):
     def setUp(self):

@@ -250,4 +250,9 @@ class PasswordResetConfirmView(APIView):
         user = serializer.validated_data["user"]
         user.set_password(serializer.validated_data["new_password"])
         user.save(update_fields=["password"])
+        # Log out every existing session: a reset often follows a lost or
+        # compromised device, so refresh tokens issued before it must stop
+        # working now instead of living out their 7-day lifetime.
+        for token in OutstandingToken.objects.filter(user=user):
+            BlacklistedToken.objects.get_or_create(token=token)
         return Response({"detail": "Password reset successfully. You can now log in with your new password."}, status=status.HTTP_200_OK)
