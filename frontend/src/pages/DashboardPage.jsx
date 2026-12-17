@@ -9,6 +9,13 @@ import { useDashboardData } from "../hooks/useDashboardData";
 import FollowUpCards from "../components/FollowUpCards";
 import styles from "./DashboardPage.module.css";
 
+// Icon per task category on the "Today's tasks" card; anything not listed
+// (spraying, pruning, other, or a future category) falls back to a leaf.
+const TASK_ICONS = {
+  irrigation: "waterDrop",
+  fertilizer: "eco",
+};
+
 // Phase 22 -- "Good morning/afternoon/evening" instead of a flat "Welcome",
 // based on the viewer's own local clock (new Date() reads it in whatever
 // timezone the device is set to).
@@ -174,11 +181,22 @@ export default function DashboardPage() {
             </div>
             <ul className={styles["dashboard-task-list"]}>
               {todaysTasks.map((task) => (
-                <li key={task.id} className={styles["dashboard-task-item"]}>
-                  <span className={styles["dashboard-task-category"]}>
-                    {t(`dashboard.taskCategories.${task.category}`, { defaultValue: task.category })}
+                <li
+                  key={task.id}
+                  className={`${styles["dashboard-task-item"]} ${styles[`dashboard-task-${task.category}`] || ""}`}
+                >
+                  {/* Colour + icon per task type, so a farmer can tell
+                      "water today" from "manure today" at a glance before
+                      reading the instruction itself. */}
+                  <span className={styles["dashboard-task-icon"]} aria-hidden="true">
+                    <Icon name={TASK_ICONS[task.category] || "leaf"} size={18} />
                   </span>
-                  <span className={styles["dashboard-task-instruction"]}>{task.instruction}</span>
+                  <span className={styles["dashboard-task-body"]}>
+                    <span className={styles["dashboard-task-category"]}>
+                      {t(`dashboard.taskCategories.${task.category}`, { defaultValue: task.category })}
+                    </span>
+                    <span className={styles["dashboard-task-instruction"]}>{task.instruction}</span>
+                  </span>
                 </li>
               ))}
             </ul>

@@ -158,11 +158,9 @@
   min-width: 0;
 }
 .crop-info-label {
-  font-size: 11.5px;
+  font-size: var(--text-label);
   font-weight: 600;
   color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .crop-info-value {
   font-size: 15px;
@@ -272,11 +270,9 @@
 }
 .organic-field-label {
   display: block;
-  font-size: 11.5px;
+  font-size: var(--text-label);
   font-weight: 600;
   color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 2px;
 }
 .organic-field-value {
@@ -315,11 +311,9 @@
 }
 .diary-entry-card .diary-entry-date {
   margin-top: 0;
-  font-size: 11.5px;
+  font-size: var(--text-label);
   font-weight: 600;
   color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .diary-entry-activities {
   display: flex;

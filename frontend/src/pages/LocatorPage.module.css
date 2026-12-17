@@ -14,11 +14,9 @@
   filter: drop-shadow(0 4px 10px rgba(47, 143, 194, 0.2));
 }
 .locator-intro-eyebrow {
-  font-size: 12.5px;
+  font-size: var(--text-label);
   font-weight: 700;
   color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin: 8px 0 2px;
 }
 .locator-intro-heading {

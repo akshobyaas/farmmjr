@@ -110,11 +110,9 @@
   min-width: 0;
 }
 .profile-field-label {
-  font-size: 12px;
+  font-size: var(--text-label);
   font-weight: 600;
   color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 /* A plain, borderless text field -- the row itself already carries the
    visual boundary (icon + divider), so the input shouldn't also draw its

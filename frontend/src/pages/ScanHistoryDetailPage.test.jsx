@@ -106,9 +106,16 @@ describe("ScanHistoryDetailPage", () => {
 
     // The confirmation must name the scan's OWN date (Sep 10, 2026), never
     // implying the diary entry itself is backdated -- the backend always
-    // writes it under today regardless of this scan's date.
+    // writes it under today regardless of this scan's date. The page
+    // formats with the machine's own locale ("Sep 10, 2026" in en-US,
+    // "10 Sept 2026" in en-IN), so build the expected text the same way.
+    const scanDate = new Date(mockScan.created_at).toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
     await waitFor(() => {
-      expect(screen.getByText(/Sep 10, 2026/)).toBeInTheDocument();
+      expect(screen.getByText((text) => text.includes(scanDate))).toBeInTheDocument();
     });
     expect(screen.getByText(/today/i)).toBeInTheDocument();
   });

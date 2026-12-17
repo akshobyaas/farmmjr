@@ -24,6 +24,17 @@
   --color-sky-light: #A9DCEE;
   --color-gold: #C2790E;
   --color-gold-light: #F0C877;
+  /* Text colour for gold-on-gold-light chips: --color-gold on
+     --color-gold-light is only 2.19:1; this is 5.45:1 (WCAG AA 4.5:1). */
+  --color-gold-text: #6B4300;
+  /* Type scale (design-system pass, Dec 2026). Farmers read this on
+     low-end phones, often outdoors, in Kannada/Hindi scripts that need
+     more height than Latin: nothing below 13px except the bottom nav,
+     which has to fit five labels on a 360px screen. */
+  --text-nav: 12px;
+  --text-label: 13px;
+  --text-small: 14px;
+  --text-body: 15px;
   --radius-card: 16px;
   --radius-btn: 12px;
   --radius-sm: 8px;

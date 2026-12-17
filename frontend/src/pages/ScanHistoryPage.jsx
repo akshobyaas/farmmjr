@@ -4,6 +4,7 @@ import { useScanHistory } from "../hooks/useScanHistory";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
+import { LOW_CONFIDENCE_THRESHOLD } from "../components/LowConfidenceNudge";
 import styles from "./ScanHistoryPage.module.css";
 
 function formatDate(isoString) {
@@ -55,7 +56,7 @@ export default function ScanHistoryPage() {
                     )}
                   </span>
                   <span className="list-row-text">
-                    <span className="list-row-title">
+                    <span className={`list-row-title ${styles["scan-history-title"]}`}>
                       {scan.disease_name
                         ? `${scan.disease_name}${scan.crop_name ? ` — ${scan.crop_name}` : ""}`
                         : t("scan.predictionUnavailable")}
@@ -64,6 +65,12 @@ export default function ScanHistoryPage() {
                       {typeof scan.confidence === "number" && `${(scan.confidence * 100).toFixed(1)}% · `}
                       {formatDate(scan.created_at)}
                     </span>
+                    {/* Same cut-off as the Ask-an-Expert nudge, so the list
+                        shows at a glance which results an expert should
+                        confirm instead of leaving "42.8%" to interpretation. */}
+                    {typeof scan.confidence === "number" && scan.confidence < LOW_CONFIDENCE_THRESHOLD && (
+                      <span className={styles["scan-history-flag"]}>{t("scan.lowConfidenceChip")}</span>
+                    )}
                   </span>
                   <span className="list-row-chevron" aria-hidden="true">
                     <Icon name="chevronRight" size={18} />

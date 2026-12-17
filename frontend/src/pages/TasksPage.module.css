@@ -69,11 +69,9 @@
   cursor: pointer;
 }
 .tasks-category {
-  font-size: 11px;
+  font-size: var(--text-label);
   font-weight: 600;
   color: var(--color-primary-dark);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 /* Completed vs pending must stay visibly distinct at a glance (user
    feedback: "keep upcoming and completed easy to distinguish") -- a

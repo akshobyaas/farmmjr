@@ -30,4 +30,15 @@ i18n.use(initReactI18next).init({
   },
 });
 
+// Keep <html lang> in step with the active language, so screen readers
+// read Kannada/Hindi text with the right pronunciation voice (WCAG 3.1.1)
+// instead of the "en" hardcoded in index.html.
+function syncDocumentLang(lng) {
+  if (typeof document !== "undefined" && lng) {
+    document.documentElement.lang = lng;
+  }
+}
+syncDocumentLang(i18n.language);
+i18n.on("languageChanged", syncDocumentLang);
+
 export default i18n;

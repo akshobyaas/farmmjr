@@ -73,5 +73,10 @@ export default defineConfig({
     // worker_threads instead of child_process.fork, which starts far
     // faster and avoids this entirely.
     pool: 'threads',
+    // Form tests type with userEvent one key at a time. With 61 files
+    // running in parallel on a busy Windows PC, a few of them (Register,
+    // Advisory) ran just past the 5 s default and failed at random. A
+    // longer limit removes that false failure; assertions are unchanged.
+    testTimeout: 15000,
   },
 })

@@ -20,7 +20,7 @@ vi.mock("react-leaflet", () => ({
   ),
   TileLayer: () => <div data-testid="tile-layer" />,
   CircleMarker: ({ center, pathOptions, children }) => (
-    <div data-testid="circle" data-center={JSON.stringify(center)} data-color={pathOptions.color}>{children}</div>
+    <div data-testid="circle" data-center={JSON.stringify(center)} data-color={pathOptions.fillColor}>{children}</div>
   ),
   Popup: ({ children }) => <div>{children}</div>,
 }));
@@ -72,6 +72,18 @@ describe("RiskMapPage", () => {
     expect(circles).toHaveLength(2);
     expect(circles[0]).toHaveAttribute("data-color", "#c0392b");
     expect(within(circles[0]).getByText("Your farm")).toBeInTheDocument();
+  });
+
+  it("has a legend naming every risk colour, so the map isn't decoded by colour alone", async () => {
+    fetchRiskOutlook.mockResolvedValue(outlook);
+    fetchRiskMap.mockResolvedValue(riskMap);
+    renderPage();
+
+    const legend = await screen.findByRole("list", { name: /map key/i });
+    for (const label of ["High", "Moderate", "Low", "No alert"]) {
+      expect(within(legend).getByText(label)).toBeInTheDocument();
+    }
+    expect(within(legend).getByText(/disease found nearby/i)).toBeInTheDocument();
   });
 
   it("shows the 5-day strip, alert day, advisory and source for each rule", async () => {
