@@ -67,3 +67,20 @@ class SeedDemoDataBackfillTests(TestCase):
         self.assertEqual(CropStage.objects.count(), stage_count)
         self.assertEqual(DiseaseRiskRule.objects.count(), rule_count)
         self.assertEqual(CropTask.objects.count(), task_count)
+
+    def test_rerunning_seed_fills_blank_crop_translations_without_overwriting(self):
+        # Databases seeded before Phase 18 have Crop rows with blank
+        # Kannada/Hindi fields, so the app showed "Rice" instead of "ಭತ್ತ"
+        # in Kannada mode. Re-running the seed must fill the blanks, and
+        # must leave a translation someone edited by hand alone.
+        call_command("seed_demo_data")
+        Crop.objects.filter(name="Rice").update(name_kn="", name_hi="", soil_type_kn="")
+        Crop.objects.filter(name="Cocoa").update(name_kn="ಕೊಕೊ (edited)")
+
+        call_command("seed_demo_data")
+
+        rice = Crop.objects.get(name="Rice")
+        self.assertEqual(rice.name_kn, "ಭತ್ತ")
+        self.assertNotEqual(rice.name_hi, "")
+        self.assertNotEqual(rice.soil_type_kn, "")
+        self.assertEqual(Crop.objects.get(name="Cocoa").name_kn, "ಕೊಕೊ (edited)")

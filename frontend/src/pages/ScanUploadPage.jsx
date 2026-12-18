@@ -83,7 +83,11 @@ export default function ScanUploadPage() {
             {result.scan?.image && (
               <img src={result.scan.image} alt="Uploaded crop scan" className="scan-preview-image" />
             )}
-            <p className="status-message">{result.message}</p>
+            {/* The server's summary line is English-only and, when there is a
+                prediction, repeats the translated heading and confidence
+                below. Keep it only for the no-prediction cases, where it is
+                the sole explanation. */}
+            {!result.scan?.predicted_disease && <p className="status-message">{result.message}</p>}
 
             {result.scan?.predicted_disease && (
               <div className="scan-result-details">

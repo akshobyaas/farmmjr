@@ -15,13 +15,34 @@ import { languageStorage } from "../i18n/languageStorage";
 // it degrades to that instead of throwing.
 export const AuthContext = createContext(null);
 
+// Restoring a session on page load. A 502 while the server is starting (the
+// CNN model takes ~20 s to load) or a dropped rural connection used to log
+// the farmer out. Server and network errors are now retried for ~30 s while
+// the loading screen shows; a 401 (invalid session) is not retried.
+const SESSION_RETRY_DELAYS_MS = [2000, 4000, 6000, 8000, 10000];
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function getMeWithRetry() {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await api.get("auth/me/");
+    } catch (error) {
+      const status = error?.response?.status;
+      const temporary = status === undefined || status >= 500;
+      if (!temporary || attempt >= SESSION_RETRY_DELAYS_MS.length) throw error;
+      await wait(SESSION_RETRY_DELAYS_MS[attempt]);
+    }
+  }
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true); // true while we check for an existing session
 
   const fetchMe = useCallback(async () => {
     try {
-      const { data } = await api.get("auth/me/");
+      const { data } = await getMeWithRetry();
       // Task 19 -- onboarding_status (Task 16) lives on ProfileSerializer
       // only, not on UserPublicSerializer (what /auth/me/ returns), so it
       // is never "already on" this response -- a second call merges it
@@ -41,9 +62,14 @@ export function AuthProvider({ children }) {
         // on /welcome because of a one-off network blip.
         setUser(data);
       }
-    } catch {
+    } catch (error) {
       setUser(null);
-      tokenStorage.clear();
+      // Only an invalid session (401) throws the saved login away. A server
+      // or network error that outlasted the retries leaves it in place, so
+      // the next visit signs the farmer straight back in.
+      if (error?.response?.status === 401) {
+        tokenStorage.clear();
+      }
     } finally {
       setLoading(false);
     }

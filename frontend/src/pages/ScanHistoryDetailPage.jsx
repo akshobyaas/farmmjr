@@ -10,8 +10,8 @@ import styles from "./ScanHistoryDetailPage.module.css";
 
 // Same formatting ScanHistoryPage.jsx's list already uses -- kept local
 // to each page rather than factored out, matching that existing pattern.
-function formatDate(isoString) {
-  return new Date(isoString).toLocaleDateString(undefined, {
+function formatDate(isoString, language) {
+  return new Date(isoString).toLocaleDateString(language, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -19,7 +19,7 @@ function formatDate(isoString) {
 }
 
 export default function ScanHistoryDetailPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const { scan, error, activeTracker, diarySaveStatus, handleSaveToDiary } = useScanDetail(id);
 
@@ -94,7 +94,7 @@ export default function ScanHistoryDetailPage() {
             <div style={{ marginTop: 16 }}>
               {diarySaveStatus === "saved" ? (
                 <p className="status-message">
-                  {t("scan.savedToDiaryWithDate", { date: formatDate(scan.created_at) })}
+                  {t("scan.savedToDiaryWithDate", { date: formatDate(scan.created_at, i18n.language) })}
                 </p>
               ) : (
                 <button

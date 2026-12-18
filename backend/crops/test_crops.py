@@ -35,6 +35,18 @@ class CropListTests(APITestCase):
         names = [c["name"] for c in response.data]
         self.assertEqual(names, ["Arecanut"])
 
+    def test_search_matches_the_kannada_name(self):
+        # A farmer using the app in Kannada types the crop's Kannada name.
+        response = self.client.get(self.url, {"search": "ಅಡಿಕೆ"})
+        self.assertEqual([c["name"] for c in response.data], ["Arecanut"])
+
+    def test_search_matches_common_local_english_names(self):
+        # "paddy" is what most farmers here call rice; "supari" is arecanut.
+        Crop.objects.create(name="Rice", soil_type="Clay", climate="Humid")
+        for term, expected in [("paddy", "Rice"), ("Supari", "Arecanut")]:
+            response = self.client.get(self.url, {"search": term})
+            self.assertEqual([c["name"] for c in response.data], [expected], term)
+
     def test_translated_fields_present_and_blank_when_untranslated(self):
         response = self.client.get(self.url)
         arecanut_data = next(c for c in response.data if c["name"] == "Arecanut")

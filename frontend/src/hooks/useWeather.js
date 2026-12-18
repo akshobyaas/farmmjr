@@ -1,3 +1,4 @@
+import { errorMessage } from "../api/errorMessage";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fetchWeather, fetchForecast } from "../api/weather";
@@ -41,7 +42,7 @@ export function useWeather() {
         setForecast(null);
       }
     } catch (err) {
-      setError(err.response?.data?.detail || t("weather.fetchError"));
+      setError(errorMessage(err, t("weather.fetchError")));
     } finally {
       setLoading(false);
     }

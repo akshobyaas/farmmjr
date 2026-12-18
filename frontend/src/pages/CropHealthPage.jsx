@@ -8,8 +8,8 @@ import Icon from "../components/Icon";
 import styles from "./CropHealthPage.module.css";
 
 // Same short-date convention CropDetailPage/ScanHistoryPage already use.
-function formatScanDate(isoString) {
-  return new Date(isoString).toLocaleDateString(undefined, {
+function formatScanDate(isoString, language) {
+  return new Date(isoString).toLocaleDateString(language, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -24,7 +24,7 @@ function formatScanDate(isoString) {
 // never hidden behind a title/aria-label or a hover/focus-only tooltip.
 export default function CropHealthPage() {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { loading, latestScan, scans, diaryEntries, riskAlert, status } = useCropHealth(id);
 
   if (loading) {
@@ -61,7 +61,7 @@ export default function CropHealthPage() {
           <h2 className="crop-section-title">{t("cropHealth.latestScanTitle")}</h2>
           {latestScan ? (
             <div className="field-box">
-              <span className="field-box-label">{formatScanDate(latestScan.created_at)}</span>
+              <span className="field-box-label">{formatScanDate(latestScan.created_at, i18n.language)}</span>
               <span className="field-box-input">
                 {latestScan.disease_name || t("scan.predictionUnavailable")}
               </span>
@@ -89,7 +89,7 @@ export default function CropHealthPage() {
                     <span className="list-row-title">
                       {scan.disease_name || t("scan.predictionUnavailable")}
                     </span>
-                    <span className="list-row-subtitle">{formatScanDate(scan.created_at)}</span>
+                    <span className="list-row-subtitle">{formatScanDate(scan.created_at, i18n.language)}</span>
                   </span>
                   <span className="list-row-chevron" aria-hidden="true">
                     <Icon name="chevronRight" size={18} />

@@ -18,7 +18,10 @@
   cursor: pointer;
   font: inherit;
 }
-.tasks-tab-active {
+/* Two classes, so it outranks the shared .chip background/colour, which has
+   the same single-class weight and loads later. Without this the selected
+   tab looked identical to the others. */
+.tasks-tab.tasks-tab-active {
   background: var(--color-primary);
   color: #fff;
 }

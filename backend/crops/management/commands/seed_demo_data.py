@@ -1530,15 +1530,6 @@ class Command(BaseCommand):
         # exact bug that caused the admin_expert demo account to go missing.
         self._seed_test_accounts()
 
-        if Crop.objects.exists():
-            self._backfill_usp_content_for_existing_crops()
-            # Like the backfill above, this must run before the early
-            # return: it is idempotent and adds the biological product
-            # catalogue to databases seeded before the catalogue existed.
-            seed_bio_products(self.stdout)
-            self.stdout.write(self.style.WARNING("Crops already exist — skipping seed to avoid duplicates."))
-            return
-
         data = [
             {
                 "name": "Arecanut",
@@ -1714,6 +1705,16 @@ class Command(BaseCommand):
             },
         ]
 
+        if Crop.objects.exists():
+            self._backfill_usp_content_for_existing_crops()
+            self._backfill_crop_translations(data)
+            # Like the backfill above, this must run before the early
+            # return: it is idempotent and adds the biological product
+            # catalogue to databases seeded before the catalogue existed.
+            seed_bio_products(self.stdout)
+            self.stdout.write(self.style.WARNING("Crops already exist — skipping seed to avoid duplicates."))
+            return
+
         crops_by_name = {}
         for crop_data in data:
             crop = Crop.objects.create(
@@ -1865,6 +1866,33 @@ class Command(BaseCommand):
                     instruction=task_def["instruction"],
                     source_citation=task_def["source_citation"],
                 )
+
+    # Translated Crop fields, filled on re-runs where they are still blank.
+    CROP_TRANSLATION_FIELDS = (
+        "name_kn", "name_hi", "soil_type_kn", "soil_type_hi",
+        "climate_kn", "climate_hi", "planting_method_kn", "planting_method_hi",
+    )
+
+    def _backfill_crop_translations(self, data):
+        """
+        Databases seeded before Phase 18 have Crop rows whose Kannada/Hindi
+        fields are blank, because the early return in handle() skips the
+        loop that sets them; the app then showed "Rice" instead of "ಭತ್ತ"
+        in Kannada. Fill only fields that are still blank, so a translation
+        someone corrected by hand in the admin is never overwritten.
+        """
+        for crop_data in data:
+            crop = Crop.objects.filter(name=crop_data["name"]).first()
+            if crop is None:
+                continue
+            changed = [
+                field for field in self.CROP_TRANSLATION_FIELDS
+                if crop_data.get(field) and not getattr(crop, field)
+            ]
+            for field in changed:
+                setattr(crop, field, crop_data[field])
+            if changed:
+                crop.save(update_fields=changed)
 
     def _backfill_usp_content_for_existing_crops(self):
         """

@@ -6,9 +6,9 @@ import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
 import styles from "./VideosPage.module.css";
 
-function formatDate(isoString) {
+function formatDate(isoString, language) {
   if (!isoString) return "";
-  return new Date(isoString).toLocaleDateString(undefined, {
+  return new Date(isoString).toLocaleDateString(language, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -16,7 +16,7 @@ function formatDate(isoString) {
 }
 
 export default function VideosPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
   const prefill = searchParams.get("q") || "";
 
@@ -95,7 +95,7 @@ export default function VideosPage() {
                   <span className="list-row-title">{video.title}</span>
                   <span className="list-row-subtitle">
                     {video.channel_title}
-                    {video.published_at && ` · ${formatDate(video.published_at)}`}
+                    {video.published_at && ` · ${formatDate(video.published_at, i18n.language)}`}
                   </span>
                 </span>
                 <span className="list-row-chevron">

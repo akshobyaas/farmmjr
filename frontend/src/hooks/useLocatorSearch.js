@@ -1,3 +1,4 @@
+import { errorMessage } from "../api/errorMessage";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fetchNearbyServices } from "../api/locator";
@@ -27,7 +28,7 @@ export function useLocatorSearch() {
         setResults(data.results);
       })
       .catch((err) => {
-        setError(err.response?.data?.detail || t("locator.fetchError"));
+        setError(errorMessage(err, t("locator.fetchError")));
       })
       .finally(() => setLoading(false));
   };

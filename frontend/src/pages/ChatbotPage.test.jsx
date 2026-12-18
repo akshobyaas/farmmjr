@@ -33,6 +33,24 @@ describe("ChatbotPage", () => {
     expect(screen.getByText(/hi! ask me about scanning crops/i)).toBeInTheDocument();
   });
 
+  it("re-translates the greeting when the language changes after the chat opened", async () => {
+    // On a page load the saved profile language (e.g. Kannada) is applied
+    // a moment after the chat has mounted; the greeting must follow it.
+    render(
+      <MemoryRouter>
+        <ChatbotPage />
+      </MemoryRouter>
+    );
+
+    try {
+      await act(() => i18n.changeLanguage("kn"));
+      expect(screen.getByText(i18n.t("chatbot.greeting", { lng: "kn" }))).toBeInTheDocument();
+      expect(screen.queryByText(/hi! ask me about scanning crops/i)).not.toBeInTheDocument();
+    } finally {
+      await act(() => i18n.changeLanguage("en"));
+    }
+  });
+
   it("sends a recognized message and shows the bot's matched reply", async () => {
     chatbotApi.sendChatMessage.mockResolvedValue({
       reply: "To check a crop for disease: go to 'Scan a Crop' from the dashboard...",

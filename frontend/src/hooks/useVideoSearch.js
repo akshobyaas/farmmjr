@@ -1,3 +1,4 @@
+import { errorMessage } from "../api/errorMessage";
 import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { searchVideos } from "../api/videos";
@@ -26,7 +27,7 @@ export function useVideoSearch(initialQuery) {
     searchVideos(query.trim())
       .then((data) => setResults(data.results))
       .catch((err) => {
-        setError(err.response?.data?.detail || t("videos.fetchError"));
+        setError(errorMessage(err, t("videos.fetchError")));
         setResults(null);
       })
       .finally(() => setLoading(false));

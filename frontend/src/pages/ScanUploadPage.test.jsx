@@ -133,6 +133,9 @@ describe("ScanUploadPage", () => {
     expect(screen.getByText(/Confidence: 84\.8%/)).toBeInTheDocument();
     expect(screen.getByText(/circular to oval brown spots/i)).toBeInTheDocument();
     expect(screen.getByText(/resistant varieties/i)).toBeInTheDocument();
+    // The server's English summary line repeats the heading and confidence
+    // above, and is never translated, so it's hidden when a prediction exists.
+    expect(screen.queryByText(/^Prediction:/)).not.toBeInTheDocument();
     expect(screen.getByText(/propiconazole/i)).toBeInTheDocument();
   });
 
