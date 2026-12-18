@@ -1,22 +1,14 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { formatShortDate } from "../utils/formatDate";
 import { useVideoSearch } from "../hooks/useVideoSearch";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
 import Icon from "../components/Icon";
 import styles from "./VideosPage.module.css";
 
-function formatDate(isoString, language) {
-  if (!isoString) return "";
-  return new Date(isoString).toLocaleDateString(language, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
-
 export default function VideosPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const prefill = searchParams.get("q") || "";
 
@@ -95,7 +87,7 @@ export default function VideosPage() {
                   <span className="list-row-title">{video.title}</span>
                   <span className="list-row-subtitle">
                     {video.channel_title}
-                    {video.published_at && ` · ${formatDate(video.published_at, i18n.language)}`}
+                    {video.published_at && ` · ${formatShortDate(video.published_at)}`}
                   </span>
                 </span>
                 <span className="list-row-chevron">

@@ -1881,16 +1881,16 @@ class Command(BaseCommand):
         in Kannada. Fill only fields that are still blank, so a translation
         someone corrected by hand in the admin is never overwritten.
         """
+        crops_by_name = Crop.objects.in_bulk(field_name="name")
         for crop_data in data:
-            crop = Crop.objects.filter(name=crop_data["name"]).first()
+            crop = crops_by_name.get(crop_data["name"])
             if crop is None:
                 continue
-            changed = [
-                field for field in self.CROP_TRANSLATION_FIELDS
-                if crop_data.get(field) and not getattr(crop, field)
-            ]
-            for field in changed:
-                setattr(crop, field, crop_data[field])
+            changed = []
+            for field in self.CROP_TRANSLATION_FIELDS:
+                if crop_data.get(field) and not getattr(crop, field):
+                    setattr(crop, field, crop_data[field])
+                    changed.append(field)
             if changed:
                 crop.save(update_fields=changed)
 

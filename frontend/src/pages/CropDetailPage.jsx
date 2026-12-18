@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { formatShortDate } from "../utils/formatDate";
 import { fetchCropDetail } from "../api/crops";
 import { fetchScanHistory } from "../api/scans";
 import { localizeField } from "../i18n/localize";
@@ -11,17 +12,6 @@ import Icon from "../components/Icon";
 import { useCropTracker } from "../hooks/useCropTracker";
 import { useDiaryEntries, getDiaryFieldVisibility } from "../hooks/useDiaryEntries";
 import styles from "./CropDetailPage.module.css";
-
-// Same short-date convention as ScanHistoryPage's own formatDate -- kept
-// as a separate copy here rather than a shared import since it's a tiny,
-// presentation-only helper (not worth a new shared module for one line).
-function formatScanDate(isoString, language) {
-  return new Date(isoString).toLocaleDateString(language, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
 
 export default function CropDetailPage() {
   const { id } = useParams();
@@ -127,7 +117,7 @@ export default function CropDetailPage() {
             </span>
             <span className={styles["crop-info-text"]}>
               <span className={styles["crop-info-label"]}>{t("crops.soilLabel")}</span>
-              <span className={styles["crop-info-value"]}>{localizeField(crop, "soil_type", i18n.language)}</span>
+              <span className={styles["crop-info-value"]}>{localizeField(crop, "soil_type")}</span>
             </span>
           </div>
           <div className={styles["crop-info-row"]}>
@@ -136,7 +126,7 @@ export default function CropDetailPage() {
             </span>
             <span className={styles["crop-info-text"]}>
               <span className={styles["crop-info-label"]}>{t("crops.climateLabel")}</span>
-              <span className={styles["crop-info-value"]}>{localizeField(crop, "climate", i18n.language)}</span>
+              <span className={styles["crop-info-value"]}>{localizeField(crop, "climate")}</span>
             </span>
           </div>
           <div className={styles["crop-info-row"]}>
@@ -145,7 +135,7 @@ export default function CropDetailPage() {
             </span>
             <span className={styles["crop-info-text"]}>
               <span className={styles["crop-info-label"]}>{t("crops.plantingMethodLabel")}</span>
-              <span className={styles["crop-info-value"]}>{localizeField(crop, "planting_method", i18n.language)}</span>
+              <span className={styles["crop-info-value"]}>{localizeField(crop, "planting_method")}</span>
             </span>
           </div>
         </div>
@@ -172,7 +162,7 @@ export default function CropDetailPage() {
                     <span className="list-row-title">
                       {scan.disease_name || t("scan.predictionUnavailable")}
                     </span>
-                    <span className="list-row-subtitle">{formatScanDate(scan.created_at, i18n.language)}</span>
+                    <span className="list-row-subtitle">{formatShortDate(scan.created_at)}</span>
                   </span>
                   <span className="list-row-chevron" aria-hidden="true">
                     <Icon name="chevronRight" size={18} />
@@ -617,7 +607,7 @@ export default function CropDetailPage() {
                   className={styles["grown-with-chip"]}
                 >
                   <Icon name="leaf" size={14} />
-                  {localizeField(companion, "name", i18n.language)}
+                  {localizeField(companion, "name")}
                 </Link>
               ))}
             </div>

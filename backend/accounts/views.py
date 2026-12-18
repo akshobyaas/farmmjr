@@ -18,6 +18,16 @@ from .permissions import IsProfileOwner
 from .throttles import LoginRateThrottle, RegisterRateThrottle, PasswordResetRateThrottle
 from .utils import send_verification_email, send_password_reset_email, send_account_found_email
 
+
+def blacklist_all_tokens(user):
+    """Revoke every refresh token issued to `user`: one read and one bulk
+    insert, however many logins have built up (not two queries per token)."""
+    pending = OutstandingToken.objects.filter(user=user, blacklistedtoken__isnull=True)
+    BlacklistedToken.objects.bulk_create(
+        [BlacklistedToken(token=token) for token in pending], ignore_conflicts=True
+    )
+
+
 User = get_user_model()
 
 
@@ -112,8 +122,7 @@ class ProfileDetailView(generics.RetrieveUpdateDestroyAPIView):
         serializer = AccountDeleteSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
 
-        for token in OutstandingToken.objects.filter(user=instance):
-            BlacklistedToken.objects.get_or_create(token=token)
+        blacklist_all_tokens(instance)
 
         self.perform_destroy(instance)
         return Response({"detail": "Account deleted."}, status=status.HTTP_200_OK)
@@ -253,6 +262,5 @@ class PasswordResetConfirmView(APIView):
         # Log out every existing session: a reset often follows a lost or
         # compromised device, so refresh tokens issued before it must stop
         # working now instead of living out their 7-day lifetime.
-        for token in OutstandingToken.objects.filter(user=user):
-            BlacklistedToken.objects.get_or_create(token=token)
+        blacklist_all_tokens(user)
         return Response({"detail": "Password reset successfully. You can now log in with your new password."}, status=status.HTTP_200_OK)

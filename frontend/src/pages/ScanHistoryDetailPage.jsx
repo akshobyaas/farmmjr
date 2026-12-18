@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { formatShortDate } from "../utils/formatDate";
 import { useScanDetail } from "../hooks/useScanDetail";
 import AppHeader from "../components/AppHeader";
 import BottomNav from "../components/BottomNav";
@@ -8,18 +9,8 @@ import BioRecommendations from "../components/BioRecommendations";
 import PageSkeleton from "../components/PageSkeleton";
 import styles from "./ScanHistoryDetailPage.module.css";
 
-// Same formatting ScanHistoryPage.jsx's list already uses -- kept local
-// to each page rather than factored out, matching that existing pattern.
-function formatDate(isoString, language) {
-  return new Date(isoString).toLocaleDateString(language, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
-
 export default function ScanHistoryDetailPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { id } = useParams();
   const { scan, error, activeTracker, diarySaveStatus, handleSaveToDiary } = useScanDetail(id);
 
@@ -94,7 +85,7 @@ export default function ScanHistoryDetailPage() {
             <div style={{ marginTop: 16 }}>
               {diarySaveStatus === "saved" ? (
                 <p className="status-message">
-                  {t("scan.savedToDiaryWithDate", { date: formatDate(scan.created_at, i18n.language) })}
+                  {t("scan.savedToDiaryWithDate", { date: formatShortDate(scan.created_at) })}
                 </p>
               ) : (
                 <button

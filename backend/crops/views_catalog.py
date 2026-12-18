@@ -44,8 +44,8 @@ class CropListView(generics.ListAPIView):
             # From 3 letters up, so "a" doesn't pull in Rice through "paddy".
             alias_hits = [
                 name for name, aliases in CROP_SEARCH_ALIASES.items()
-                if len(term) >= 3 and any(term in a for a in aliases)
-            ]
+                if any(term in a for a in aliases)
+            ] if len(term) >= 3 else []
             queryset = queryset.filter(
                 Q(name__icontains=search)
                 | Q(name_kn__icontains=search)
