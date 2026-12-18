@@ -1,16 +1,19 @@
-# React + Vite
+# Smart Farming — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + Vite app for the Smart Farming project. See the [main README](../README.md) for setup,
+features, the API it talks to, and known limitations.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev        # http://localhost:5173 (proxies /api and /media to Django on :8000)
+npx vitest run     # tests
+npm run build      # production build
+npm run lint       # oxlint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `src/pages/` — one page per route, each with its own CSS Module and test file
+- `src/hooks/` — one data hook per page
+- `src/api/` — axios client and per-feature API helpers
+- `src/utils/` — shared helpers (date formatting, audio recording)
+- `src/i18n/locales/` — English, Kannada and Hindi strings
+- `src/styles/` — design tokens and shared styles
