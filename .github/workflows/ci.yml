@@ -40,8 +40,12 @@ jobs:
       - name: Run Django system checks
         run: python manage.py check
 
+      # Every app, not just a subset: weather, videos, locator, chatbot,
+      # protection and core mock their outside services (OpenWeather,
+      # YouTube, Overpass, Gemini, the speech models), and the API keys are
+      # left blank here, so the suite needs no secrets and no network.
       - name: Run the test suite
-        run: python manage.py test accounts crops scans advisory -v 2
+        run: python manage.py test -v 2
 
   frontend:
     name: Frontend (Vitest) tests
