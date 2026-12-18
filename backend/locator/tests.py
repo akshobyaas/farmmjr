@@ -82,6 +82,36 @@ class NearbyServicesViewTests(APITestCase):
         self.assertIn("distance_km", response.data["results"][0])
 
     @patch("locator.views.requests.post")
+    @patch("locator.views.requests.get")
+    def test_same_named_town_prefers_the_karnataka_one(self, mock_get, mock_post):
+        # Real case: Nominatim's first "Puttur" is in Andhra Pradesh; the
+        # Dakshina Kannada one came second, so the app searched the wrong
+        # state and told the farmer nothing was nearby.
+        mock_get.return_value = mock_response(200, [
+            {"lat": "13.44", "lon": "79.55"},  # Puttur, Andhra Pradesh
+            {"lat": "12.76", "lon": "75.20"},  # Puttur, Karnataka
+        ])
+        mock_post.return_value = mock_response(200, OVERPASS_HIT)
+        self.client.force_authenticate(self.user)
+
+        response = self.client.get(self.url, {"place": "Puttur"})
+
+        self.assertEqual(response.data["origin"], {"lat": 12.76, "lon": 75.2})
+        params = mock_get.call_args.kwargs["params"]
+        self.assertIn("viewbox", params)  # also asks Nominatim to rank Karnataka first
+
+    @patch("locator.views.requests.post")
+    @patch("locator.views.requests.get")
+    def test_place_outside_karnataka_still_works(self, mock_get, mock_post):
+        mock_get.return_value = mock_response(200, [{"lat": "13.08", "lon": "80.28"}])  # Chennai
+        mock_post.return_value = mock_response(200, OVERPASS_HIT)
+        self.client.force_authenticate(self.user)
+
+        response = self.client.get(self.url, {"place": "Chennai"})
+
+        self.assertEqual(response.data["origin"], {"lat": 13.08, "lon": 80.28})
+
+    @patch("locator.views.requests.post")
     def test_successful_search_by_lat_lon_skips_geocoding(self, mock_post):
         mock_post.return_value = mock_response(200, OVERPASS_HIT)
         self.client.force_authenticate(self.user)

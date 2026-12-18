@@ -7,8 +7,8 @@ import Icon from "../components/Icon";
 import { LOW_CONFIDENCE_THRESHOLD } from "../components/LowConfidenceNudge";
 import styles from "./ScanHistoryPage.module.css";
 
-function formatDate(isoString) {
-  return new Date(isoString).toLocaleDateString(undefined, {
+function formatDate(isoString, language) {
+  return new Date(isoString).toLocaleDateString(language, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -16,7 +16,7 @@ function formatDate(isoString) {
 }
 
 export default function ScanHistoryPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Task 12 fix round 1 -- the "View all" link on a crop's detail page
   // navigates here as /scan/history?crop=<id>; read it so the fetch below
   // actually filters instead of silently showing everything.
@@ -63,7 +63,7 @@ export default function ScanHistoryPage() {
                     </span>
                     <span className="list-row-subtitle">
                       {typeof scan.confidence === "number" && `${(scan.confidence * 100).toFixed(1)}% · `}
-                      {formatDate(scan.created_at)}
+                      {formatDate(scan.created_at, i18n.language)}
                     </span>
                     {/* Same cut-off as the Ask-an-Expert nudge, so the list
                         shows at a glance which results an expert should

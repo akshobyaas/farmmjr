@@ -27,20 +27,20 @@ function iconFor(code) {
 
 // The backend returns real ISO-8601 timestamps/dates (see weather/views.py's
 // _to_iso_utc), so these are thin presentation wrappers, not new parsing
-// logic -- `undefined` locale means "the browser's own locale", same
-// convention ScanHistoryPage/VideosPage already use for dates.
-function formatHour(isoString) {
-  return new Date(isoString).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+// logic. They format in the app's chosen language (passed in), not the
+// browser's, so a farmer using the app in Kannada sees Kannada day names.
+function formatHour(isoString, language) {
+  return new Date(isoString).toLocaleTimeString(language, { hour: "numeric", minute: "2-digit" });
 }
-function formatWeekday(dateString) {
+function formatWeekday(dateString, language) {
   // Parsed as UTC midnight (not local midnight) so the weekday shown always
   // matches the calendar date the backend grouped by, regardless of the
   // viewer's own timezone offset.
-  return new Date(`${dateString}T00:00:00Z`).toLocaleDateString(undefined, { weekday: "short" });
+  return new Date(`${dateString}T00:00:00Z`).toLocaleDateString(language, { weekday: "short" });
 }
 
 export default function WeatherPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const {
     cityInput,
     setCityInput,
@@ -225,7 +225,7 @@ export default function WeatherPage() {
                     data-current-hour={isCurrent}
                     key={slot.time}
                   >
-                    <span className={styles["hourly-time"]}>{formatHour(slot.time)}</span>
+                    <span className={styles["hourly-time"]}>{formatHour(slot.time, i18n.language)}</span>
                     <span className={styles["hourly-icon"]} aria-hidden="true">{iconFor(slot.icon)}</span>
                     <span className={styles["hourly-temp"]}>{Math.round(slot.temperature)}°</span>
                   </div>
@@ -241,7 +241,7 @@ export default function WeatherPage() {
             <div className={styles["daily-list"]}>
               {forecast.daily.map((day) => (
                 <div className={styles["daily-row"]} key={day.date}>
-                  <span className={styles["daily-day"]}>{formatWeekday(day.date)}</span>
+                  <span className={styles["daily-day"]}>{formatWeekday(day.date, i18n.language)}</span>
                   <span className={styles["daily-icon"]} aria-hidden="true">{iconFor(day.icon)}</span>
                   <span className={styles["daily-desc"]}>{day.description}</span>
                   <span className={styles["daily-temps"]}>

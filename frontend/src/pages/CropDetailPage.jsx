@@ -15,8 +15,8 @@ import styles from "./CropDetailPage.module.css";
 // Same short-date convention as ScanHistoryPage's own formatDate -- kept
 // as a separate copy here rather than a shared import since it's a tiny,
 // presentation-only helper (not worth a new shared module for one line).
-function formatScanDate(isoString) {
-  return new Date(isoString).toLocaleDateString(undefined, {
+function formatScanDate(isoString, language) {
+  return new Date(isoString).toLocaleDateString(language, {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -172,7 +172,7 @@ export default function CropDetailPage() {
                     <span className="list-row-title">
                       {scan.disease_name || t("scan.predictionUnavailable")}
                     </span>
-                    <span className="list-row-subtitle">{formatScanDate(scan.created_at)}</span>
+                    <span className="list-row-subtitle">{formatScanDate(scan.created_at, i18n.language)}</span>
                   </span>
                   <span className="list-row-chevron" aria-hidden="true">
                     <Icon name="chevronRight" size={18} />

@@ -90,10 +90,34 @@ def _haversine_km(lat1, lon1, lat2, lon2):
     return 2 * R * math.asin(math.sqrt(a))
 
 
+# Karnataka's bounding box (west, north, east, south). Many town names repeat
+# across states: Nominatim's first "Puttur" is in Andhra Pradesh, so the
+# app searched the wrong state and told a Dakshina Kannada farmer nothing
+# was nearby. The viewbox makes Nominatim rank Karnataka matches higher
+# (bounded=0 keeps places elsewhere findable), and _pick_result() below
+# then takes the first match inside the box when there is one.
+KARNATAKA_VIEWBOX = (74.0, 18.5, 78.6, 11.5)
+GEOCODE_CANDIDATES = 5
+
+
+def _in_karnataka(lat, lon):
+    west, north, east, south = KARNATAKA_VIEWBOX
+    return south <= lat <= north and west <= lon <= east
+
+
+def _pick_result(results):
+    """(lat, lon) of the first Karnataka match, else of the top match."""
+    coords = [(float(r["lat"]), float(r["lon"])) for r in results]
+    return next((c for c in coords if _in_karnataka(*c)), coords[0])
+
+
 def _geocode_place(place):
     """Turns a typed place name into (lat, lon), or None if not found /
     the geocoding service is unavailable."""
-    params = {"q": place, "format": "json", "limit": 1, "countrycodes": "in"}
+    params = {
+        "q": place, "format": "json", "limit": GEOCODE_CANDIDATES, "countrycodes": "in",
+        "viewbox": ",".join(str(v) for v in KARNATAKA_VIEWBOX), "bounded": 0,
+    }
     try:
         response = requests.get(
             NOMINATIM_SEARCH_URL, params=params, headers=_HEADERS, timeout=REQUEST_TIMEOUT_SECONDS
@@ -109,7 +133,7 @@ def _geocode_place(place):
     if not results:
         return None, "not_found"
     try:
-        return (float(results[0]["lat"]), float(results[0]["lon"])), None
+        return _pick_result(results), None
     except (KeyError, ValueError, TypeError):
         return None, "unavailable"
 

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { sendChatMessage, transcribeAudio, synthesizeSpeech } from "../api/chatbot";
 import { isAudioRecordingSupported, startRecording } from "../utils/audioRecorder";
@@ -23,9 +23,17 @@ let nextId = 1;
 // cleanup effect below touches both.
 export function useChatbot() {
   const { t, i18n } = useTranslation();
-  const [messages, setMessages] = useState(() => [
-    { id: 0, sender: "bot", text: t("chatbot.greeting") },
+  // The greeting is stored as a translation key and translated whenever
+  // the language changes, not frozen at mount: on a page load the profile's
+  // language is applied just after the chat mounts, and a frozen greeting
+  // stayed in English for a farmer using the app in Kannada.
+  const [storedMessages, setMessages] = useState(() => [
+    { id: 0, sender: "bot", textKey: "chatbot.greeting" },
   ]);
+  const messages = useMemo(
+    () => storedMessages.map((m) => (m.textKey ? { ...m, text: t(m.textKey) } : m)),
+    [storedMessages, t]
+  );
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [isListening, setIsListening] = useState(false);

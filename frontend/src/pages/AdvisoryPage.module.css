@@ -4,6 +4,14 @@
   flex-direction: column;
   gap: 1rem;
 }
+/* .app-main centres its children, which made each one only as wide as its
+   content: with short questions the whole page shrank to a narrow column
+   and the question box fitted about four words a line. Full width (capped
+   like the scan history list) for every block on this page. */
+.advisory-main > * {
+  width: 100%;
+  max-width: 500px;
+}
 .advisory-form {
   display: flex;
   flex-direction: column;
@@ -98,6 +106,8 @@
   padding: 1rem 1.125rem;
   background: #fff;
   box-shadow: var(--shadow-card);
+  /* Questions and answers are paragraphs; centred they were hard to read. */
+  text-align: left;
 }
 .advisory-card-top {
   display: flex;

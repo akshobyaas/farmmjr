@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import WeatherPage from "./WeatherPage";
+import i18n from "../i18n";
 import * as weatherApi from "../api/weather";
 import { recentLocationsStorage } from "../hooks/recentLocationsStorage";
 
@@ -161,6 +162,31 @@ describe("WeatherPage", () => {
     expect(screen.getByText("24°")).toBeInTheDocument();
     expect(screen.getByText("29°")).toBeInTheDocument();
     expect(screen.getByText("22°")).toBeInTheDocument();
+  });
+
+  it("shows forecast day names in the app's language, not the browser's", async () => {
+    weatherApi.fetchWeather.mockResolvedValue(mockWeather);
+    weatherApi.fetchForecast.mockResolvedValue(mockForecast);
+
+    render(
+      <MemoryRouter>
+        <WeatherPage />
+      </MemoryRouter>
+    );
+
+    await userEvent.type(screen.getByPlaceholderText(/enter a place name/i), "Mangaluru");
+    await userEvent.click(screen.getByRole("button", { name: /search/i }));
+    await waitFor(() => {
+      expect(screen.getByText("30°")).toBeInTheDocument();
+    });
+
+    try {
+      await act(() => i18n.changeLanguage("kn"));
+      const kannadaDay = new Date("2026-11-02T00:00:00Z").toLocaleDateString("kn", { weekday: "short" });
+      expect(screen.getByText(kannadaDay)).toBeInTheDocument();
+    } finally {
+      await act(() => i18n.changeLanguage("en")); // restore for later tests
+    }
   });
 
   it("highlights the soonest hourly slot as the current hour", async () => {
