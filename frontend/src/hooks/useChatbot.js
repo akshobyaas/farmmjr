@@ -23,16 +23,15 @@ let nextId = 1;
 // cleanup effect below touches both.
 export function useChatbot() {
   const { t, i18n } = useTranslation();
-  // The greeting is stored as a translation key and translated whenever
-  // the language changes, not frozen at mount: on a page load the profile's
-  // language is applied just after the chat mounts, and a frozen greeting
-  // stayed in English for a farmer using the app in Kannada.
-  const [storedMessages, setMessages] = useState(() => [
-    { id: 0, sender: "bot", textKey: "chatbot.greeting" },
-  ]);
+  // The greeting is kept out of state and translated with the current
+  // language, not frozen at mount: on a page load the profile's language is
+  // applied just after the chat mounts, and a frozen greeting stayed in
+  // English for a farmer using the app in Kannada. Memoised so the effects
+  // below that watch `messages` only run when the chat actually changes.
+  const [conversation, setMessages] = useState([]);
   const messages = useMemo(
-    () => storedMessages.map((m) => (m.textKey ? { ...m, text: t(m.textKey) } : m)),
-    [storedMessages, t]
+    () => [{ id: 0, sender: "bot", text: t("chatbot.greeting") }, ...conversation],
+    [conversation, t]
   );
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
