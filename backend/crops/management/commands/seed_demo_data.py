@@ -9,7 +9,7 @@ from accounts.models import User
 
 # USP crop-tracker content: the recurring annual phenological cycle each
 # perennial crop goes through, researched for the Dakshina Kannada/Udupi/
-# Shivamogga belt specifically (see USP_FEATURES_DESIGN.md section 5 for the
+# Shivamogga belt specifically (see docs/USP_FEATURES_DESIGN.md section 5 for the
 # research brief). Rice instead reuses its own already-seeded Lifecycle day
 # values verbatim (it's an annual crop tracked by days-since-planting, not by
 # calendar month). Tuple shape: (name, day_start, day_end, month_start,
@@ -114,7 +114,7 @@ COCOA_STAGE_DEFS = [
 # verbatim (Germination 5-10, Vegetative/Tillering 20-45, Flowering/Panicle
 # 45-65, Harvest 100-140 days from planting) -- it's an annual crop tracked
 # by days-since-planting rather than calendar month, so no new research is
-# needed here; see USP_FEATURES_DESIGN.md section 1.
+# needed here; see docs/USP_FEATURES_DESIGN.md section 1.
 RICE_STAGE_DEFS = [
     ("Germination", 5, 10, None, None, 1),
     ("Vegetative growth / Tillering", 20, 45, None, None, 2),
@@ -131,7 +131,7 @@ CROP_STAGE_DEFS = {
 
 
 # Task 10 -- DiseaseRiskRule seed content (favouring-condition thresholds +
-# advisories), researched per USP_FEATURES_DESIGN.md section 5. Every
+# advisories), researched per docs/USP_FEATURES_DESIGN.md section 5. Every
 # citation below names a document/page this implementer actually fetched
 # live and can quote; none is written from training-data recall of "roughly
 # what such an institute's advisory probably says" (see task-10-report.md
@@ -764,7 +764,7 @@ DISEASE_RISK_RULE_DEFS = {
 
 # Task 16 -- CropTask seed content (irrigation/fertilizer/spraying/pruning/
 # other guidance tied to a specific CropStage), researched per
-# USP_FEATURES_DESIGN.md section 5 under the same standard as Task 10: every
+# docs/USP_FEATURES_DESIGN.md section 5 under the same standard as Task 10: every
 # citation below names a document/page this implementer actually fetched
 # live on 2026-10-18 and can quote, never written from training-data recall
 # of "roughly what such a calendar probably says." Where a non-Karnataka
