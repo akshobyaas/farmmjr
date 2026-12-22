@@ -227,6 +227,9 @@ the production build on every push. All outside services are mocked, so CI needs
 
 ```
 smart-farming-project/
+├── docs/                        # Feature design documents and build plans (see docs/README.md)
+├── ml-training/                 # CNN training notebooks, model files and training report
+├── start.bat                    # Windows: starts backend and frontend in two windows
 ├── backend/
 │   ├── config/                  # Settings, root URL routing
 │   ├── core/                    # Health-check endpoint + shared api_responses.py fail-soft helpers

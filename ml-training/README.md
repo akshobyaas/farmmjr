@@ -19,7 +19,7 @@ despite this file's older instructions implying otherwise. v1's files are kept i
 fallback, not deleted, but the app itself (`backend/scans/ml_model.py`) loads v2.
 
 This project's real regional crop system (the Dakshina Kannada / Udupi / Shivamogga arecanut-based
-mixed-cropping belt; see `../PROJECT_SCOPE_PIVOT.md`) is 4 crops: Arecanut, Black Pepper, Cocoa, Rice.
+mixed-cropping belt; see `../docs/PROJECT_SCOPE_PIVOT.md`) is 4 crops: Arecanut, Black Pepper, Cocoa, Rice.
 Cocoa has guidance content (lifecycle/fertilizer/organic-manure) in the app but, per above, no CNN
 disease detection yet.
 
