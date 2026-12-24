@@ -71,7 +71,7 @@ Beyond the original 23-phase plan, these passes have since been built, reviewed,
 - **A from-scratch Minimal visual theme** — one accent color, hairline borders, soft card shadows,
   one typeface, flat Material Symbols icons, no gradients; applied consistently across every screen
   via shared design tokens, with each page's own styling split into its own CSS Module.
-- **431 backend automated tests, 473 frontend automated tests**, all passing and run by GitHub
+- **435 backend automated tests, 473 frontend automated tests**, all passing and run by GitHub
   Actions on every push, plus hands-on end-to-end testing in a real browser against the running app.
 
 ### Recent fixes (hands-on test, December 2026)
@@ -160,7 +160,7 @@ two terminals — one for Django, one for Vite. Both must be running simultaneou
 ```bash
 cd backend
 venv\Scripts\activate           # or: source venv/bin/activate
-python manage.py test           # 431 tests, all passing
+python manage.py test           # 435 tests, all passing
 ```
 
 ```bash
