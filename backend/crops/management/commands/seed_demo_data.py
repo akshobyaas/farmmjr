@@ -1,3 +1,4 @@
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from protection.catalogue import seed_bio_products
 from crops.models import (
@@ -1529,6 +1530,7 @@ class Command(BaseCommand):
         # run would silently never be created on an existing database -- the
         # exact bug that caused the admin_expert demo account to go missing.
         self._seed_test_accounts()
+        call_command("load_service_places", stdout=self.stdout)
 
         data = [
             {

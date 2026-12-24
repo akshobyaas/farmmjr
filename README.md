@@ -55,8 +55,11 @@ Beyond the original 23-phase plan, these passes have since been built, reviewed,
   OpenWeatherMap (the browser never sees the API key; the app degrades to a plain-language message
   if no key is configured).
 - **Learning videos** — searches YouTube's Data API through the same proxy pattern.
-- **Nearby agriculture services locator** — list and map view (Leaflet) of nearby services from
-  OpenStreetMap; when a town name exists in several states (e.g. Puttur), the Karnataka one is used.
+- **Nearby agriculture services locator** — list and map view (Leaflet) of markets, input shops,
+  HOPCOMS outlets, veterinary hospitals, agriculture offices and Krishi Vigyan Kendras. Karnataka is
+  answered from a saved list of about 425 places (OpenStreetMap, plus Krishi Vigyan Kendras from
+  ICAR's list), so it works when the public map servers are down; elsewhere it searches OpenStreetMap
+  live. When a town name exists in several states (e.g. Puttur), the Karnataka one is used.
 - **Kannada Voice Assistant chatbot** — a real Gemini-backed conversational assistant (not a fixed
   FAQ matcher), with voice input and spoken replies in English, Kannada, or Hindi via self-hosted
   Meta MMS speech models, failing soft to a plain-language message if no key is configured.
@@ -71,7 +74,7 @@ Beyond the original 23-phase plan, these passes have since been built, reviewed,
 - **A from-scratch Minimal visual theme** — one accent color, hairline borders, soft card shadows,
   one typeface, flat Material Symbols icons, no gradients; applied consistently across every screen
   via shared design tokens, with each page's own styling split into its own CSS Module.
-- **435 backend automated tests, 473 frontend automated tests**, all passing and run by GitHub
+- **445 backend automated tests, 473 frontend automated tests**, all passing and run by GitHub
   Actions on every push, plus hands-on end-to-end testing in a real browser against the running app.
 
 ### Recent fixes (hands-on test, December 2026)
@@ -109,6 +112,7 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 python manage.py migrate
 python manage.py createsuperuser        # create your own admin login
 python manage.py seed_demo_data         # 4 crops + 3 pre-verified test accounts (safe to re-run)
+                                        # also loads the saved Nearby Services list
 python manage.py runserver
 ```
 
@@ -160,7 +164,7 @@ two terminals — one for Django, one for Vite. Both must be running simultaneou
 ```bash
 cd backend
 venv\Scripts\activate           # or: source venv/bin/activate
-python manage.py test           # 435 tests, all passing
+python manage.py test           # 445 tests, all passing
 ```
 
 ```bash
@@ -292,9 +296,11 @@ smart-farming-project/
   still have some hardcoded English strings outside the otherwise-complete multi-language coverage.
 - Disease details, task instructions and weather descriptions come from the database and
   OpenWeatherMap in English, so they stay English in Kannada/Hindi mode.
-- Nearby Services depends on the public OpenStreetMap servers (Nominatim, Overpass), which are
-  sometimes unreachable; an offline Karnataka list is not built yet. OpenStreetMap names Sagar
-  (Shivamogga) "Sagara", so a search for "Sagar" finds the one in Madhya Pradesh.
+- Nearby Services only lists what OpenStreetMap has, and rural Karnataka is thinly mapped (about 15
+  input shops in the whole state). More places can be added in the Django admin. The saved list is a
+  snapshot: `python manage.py load_service_places --download` refreshes it. Looking up a typed town
+  name still needs the public Nominatim server; "Use My Location" does not.
+- Krishi Vigyan Kendra positions are those of the village in ICAR's list, so they can be a few km off.
 - The self-hosted speech models are slow on a CPU: about 8 seconds per voice reply, about 40 seconds
   for the first one after a restart.
 - A farmer isn't notified when their advisory question gets answered — they have to return to

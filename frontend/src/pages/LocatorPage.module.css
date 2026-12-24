@@ -177,3 +177,10 @@
 .locator-origin-marker {
   filter: hue-rotate(130deg) saturate(1.4);
 }
+
+.locator-credit {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
