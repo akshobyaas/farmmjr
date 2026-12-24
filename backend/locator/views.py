@@ -105,17 +105,42 @@ def _in_karnataka(lat, lon):
     return south <= lat <= north and west <= lon <= east
 
 
+# Nominatim "addresstype" values. Many districts and taluks share their main
+# town's name, and the area often ranks first: "Udupi" gave the middle of the
+# district, about 25 km from the town and outside the 15 km search.
+AREA_TYPES = {"state_district", "district", "county", "subdistrict"}
+TOWN_TYPES = {"city", "town", "municipality"}
+# None: a result with no type given is trusted, as before types were read.
+PLACE_TYPES = AREA_TYPES | TOWN_TYPES | {"village", "hamlet", "suburb", "city_district", None}
+
+# Towns in the project's own region that a plain search puts in the wrong
+# place, because OpenStreetMap spells them differently ("Sagara") or several
+# villages share the name ("Kadaba" is also in Mandya and Tumakuru).
+PLACE_ALIASES = {
+    "sagar": "Sagara, Shivamogga",
+    "thirthahalli": "Tirthahalli, Shivamogga",
+    "kadaba": "Kadaba, Dakshina Kannada",
+}
+
+
 def _pick_result(results):
-    """(lat, lon) of the first Karnataka match, else of the top match."""
-    coords = [(float(r["lat"]), float(r["lon"])) for r in results]
-    return next((c for c in coords if _in_karnataka(*c)), coords[0])
+    """(lat, lon) of the best match: real places before roads, shops and
+    lakes, then Karnataka before other states, and the town itself when the
+    top match is a district or taluk of the same name."""
+    places = [(float(r["lat"]), float(r["lon"]), r.get("addresstype")) for r in results]
+    places = [p for p in places if p[2] in PLACE_TYPES] or places
+    places = [p for p in places if _in_karnataka(p[0], p[1])] or places
+    best = places[0]
+    if best[2] in AREA_TYPES:
+        best = next((p for p in places if p[2] in TOWN_TYPES), best)
+    return best[0], best[1]
 
 
 def _geocode_place(place):
     """Turns a typed place name into (lat, lon), or None if not found /
     the geocoding service is unavailable."""
     params = {
-        "q": place, "format": "json", "limit": GEOCODE_CANDIDATES, "countrycodes": "in",
+        "q": PLACE_ALIASES.get(place.strip().lower(), place), "format": "json", "limit": GEOCODE_CANDIDATES, "countrycodes": "in",
         "viewbox": ",".join(str(v) for v in KARNATAKA_VIEWBOX), "bounded": 0,
     }
     try:

@@ -102,6 +102,65 @@ class NearbyServicesViewTests(APITestCase):
 
     @patch("locator.views.requests.post")
     @patch("locator.views.requests.get")
+    def test_town_is_preferred_over_the_district_of_the_same_name(self, mock_get, mock_post):
+        # Real case: "Udupi" returns the district first. Its centre is about
+        # 25 km from the town, outside the 15 km search, so nothing was found.
+        mock_get.return_value = mock_response(200, [
+            {"lat": "13.53", "lon": "74.87", "addresstype": "state_district"},
+            {"lat": "13.34", "lon": "74.75", "addresstype": "city"},
+        ])
+        mock_post.return_value = mock_response(200, OVERPASS_HIT)
+        self.client.force_authenticate(self.user)
+
+        response = self.client.get(self.url, {"place": "Udupi"})
+
+        self.assertEqual(response.data["origin"], {"lat": 13.34, "lon": 74.75})
+
+    @patch("locator.views.requests.post")
+    @patch("locator.views.requests.get")
+    def test_district_with_no_town_of_that_name_still_works(self, mock_get, mock_post):
+        # A minor match (a road, a hamlet) must not replace the district.
+        mock_get.return_value = mock_response(200, [
+            {"lat": "12.84", "lon": "75.25", "addresstype": "state_district"},
+            {"lat": "15.10", "lon": "76.90", "addresstype": "road"},
+        ])
+        mock_post.return_value = mock_response(200, OVERPASS_HIT)
+        self.client.force_authenticate(self.user)
+
+        response = self.client.get(self.url, {"place": "Dakshina Kannada"})
+
+        self.assertEqual(response.data["origin"], {"lat": 12.84, "lon": 75.25})
+
+    @patch("locator.views.requests.post")
+    @patch("locator.views.requests.get")
+    def test_town_elsewhere_beats_a_shop_or_road_in_karnataka(self, mock_get, mock_post):
+        # The Karnataka preference is for places people live in, not for a
+        # shop or highway that happens to carry another town's name.
+        mock_get.return_value = mock_response(200, [
+            {"lat": "12.97", "lon": "77.59", "addresstype": "shop"},
+            {"lat": "13.35", "lon": "74.85", "addresstype": "trunk"},
+            {"lat": "21.15", "lon": "79.08", "addresstype": "city"},
+        ])
+        mock_post.return_value = mock_response(200, OVERPASS_HIT)
+        self.client.force_authenticate(self.user)
+
+        response = self.client.get(self.url, {"place": "Nagpur"})
+
+        self.assertEqual(response.data["origin"], {"lat": 21.15, "lon": 79.08})
+
+    @patch("locator.views.requests.post")
+    @patch("locator.views.requests.get")
+    def test_local_town_names_are_sent_in_the_form_the_map_knows(self, mock_get, mock_post):
+        mock_get.return_value = mock_response(200, [{"lat": "14.17", "lon": "75.03", "addresstype": "town"}])
+        mock_post.return_value = mock_response(200, OVERPASS_HIT)
+        self.client.force_authenticate(self.user)
+
+        self.client.get(self.url, {"place": " SAGAR "})
+
+        self.assertEqual(mock_get.call_args.kwargs["params"]["q"], "Sagara, Shivamogga")
+
+    @patch("locator.views.requests.post")
+    @patch("locator.views.requests.get")
     def test_place_outside_karnataka_still_works(self, mock_get, mock_post):
         mock_get.return_value = mock_response(200, [{"lat": "13.08", "lon": "80.28"}])  # Chennai
         mock_post.return_value = mock_response(200, OVERPASS_HIT)
