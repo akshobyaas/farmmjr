@@ -3,14 +3,24 @@ Testing/hardening pass -- locator app had no real test coverage. Covers
 the Nominatim geocode + Overpass nearby-POI proxy (both mocked, no real
 network call), its failure modes, and the 10-minute result cache.
 """
+import json
+import tempfile
+from io import StringIO
+from pathlib import Path
 from unittest.mock import patch, Mock
 
 import requests
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
+
+from .management.commands import load_service_places
+from .models import ServicePlace
+from .osm_places import categorize, clean_places
 
 User = get_user_model()
 
@@ -357,3 +367,119 @@ class NearbyServicesViewTests(APITestCase):
         self.assertEqual(first.status_code, status.HTTP_200_OK)
         self.assertEqual(second.status_code, status.HTTP_200_OK)
         self.assertEqual(mock_post.call_count, 1)
+
+
+def save_place(name="Puttur APMC", category="Market / Mandi", lat=12.76, lon=75.20, **extra):
+    return ServicePlace.objects.create(name=name, category=category, lat=lat, lon=lon, **extra)
+
+
+@patch("locator.views.requests.post")
+class SavedPlacesSearchTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.client.force_authenticate(make_user())
+        self.url = reverse("locator-nearby")
+
+    def search(self, lat=12.76, lon=75.20):
+        return self.client.get(self.url, {"lat": lat, "lon": lon})
+
+    def test_saved_places_answer_without_calling_the_map_servers(self, mock_post):
+        mock_post.side_effect = requests.ConnectionError()
+        save_place("Far Shop", "Farm Shop", lat=12.80)
+        save_place("Near Market", address="Main Road")
+
+        response = self.search()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual([r["name"] for r in response.data["results"]], ["Near Market", "Far Shop"])
+        self.assertEqual(response.data["results"][1]["distance_km"], 4.4)
+        self.assertEqual(response.data["results"][0]["address"], "Main Road")
+        mock_post.assert_not_called()
+
+    def test_place_just_outside_the_radius_is_not_listed(self, mock_post):
+        mock_post.return_value = mock_response(200, {"elements": []})
+        save_place(lat=12.76 + 0.14)  # 15.6 km north
+        self.assertEqual(self.search().data["results"], [])
+
+    def test_nothing_saved_nearby_still_searches_live(self, mock_post):
+        mock_post.return_value = mock_response(200, OVERPASS_HIT)
+        save_place()
+
+        response = self.search(lat=12.90, lon=74.85)
+
+        self.assertEqual(response.data["results"][0]["name"], "Ravi Agri Supplies")
+
+    def test_many_markets_do_not_hide_the_other_services(self, mock_post):
+        for i in range(25):
+            save_place(f"Market {i}")
+        save_place("Vet", "Veterinary Hospital", lat=12.85)
+
+        results = self.search().data["results"]
+
+        self.assertEqual(len(results), 20)
+        self.assertEqual(results[-1]["name"], "Vet")
+
+
+class CleanPlacesTests(APITestCase):
+    def test_farm_services_are_kept_with_the_right_category(self):
+        for tags, category in [
+            ({"shop": "agrarian"}, "Agricultural Supply Shop"),
+            ({"shop": "kiosk", "name": "Fertilizer Shop"}, "Agricultural Supply Shop"),
+            ({"shop": "greengrocer", "name": "Hopcoms"}, "HOPCOMS Outlet"),
+            ({"landuse": "industrial", "name": "APMC Yard"}, "Market / Mandi"),
+            ({"building": "office", "name": "Raitha Samparka Kendra"}, "Raitha Samparka Kendra"),
+            ({"amenity": "veterinary", "name": "Govt. Veterinary Hospital"}, "Veterinary Hospital"),
+        ]:
+            with self.subTest(tags=tags):
+                self.assertEqual(categorize(tags), category)
+
+    def test_things_that_only_share_the_name_are_left_out(self):
+        for tags in [
+            {"highway": "residential", "name": "APMC Road"},
+            {"amenity": "police", "name": "APMC Police Station"},
+            {"amenity": "fast_food", "name": "Hopcoms Juice Stand"},
+            {"amenity": "veterinary", "name": "Indira pet clinic"},
+            {"office": "insurance", "name": "Agriculture Insurance Company of India Ltd"},
+        ]:
+            with self.subTest(tags=tags):
+                self.assertIsNone(categorize(tags))
+
+    def test_a_market_mapped_twice_is_listed_once(self):
+        places = clean_places([
+            {"type": "node", "id": 1, "lat": 13.0, "lon": 76.1, "tags": {"amenity": "marketplace", "name": "APMC"}},
+            {"type": "way", "id": 2, "center": {"lat": 13.001, "lon": 76.1},
+             "tags": {"landuse": "industrial", "name": "APMC Yard"}},
+            {"type": "node", "id": 3, "lat": 13.2, "lon": 76.1, "tags": {"amenity": "marketplace", "name": "APMC"}},
+        ])
+        self.assertEqual([p["id"] for p in places], ["osm:node/1", "osm:node/3"])
+
+
+class LoadServicePlacesTests(APITestCase):
+    def load(self, **options):
+        call_command("load_service_places", stdout=StringIO(), stderr=StringIO(), **options)
+
+    def test_loading_twice_adds_nothing_and_keeps_hand_added_places(self):
+        save_place("Added by the team")
+        self.load()
+        count = ServicePlace.objects.count()
+        ServicePlace.objects.create(
+            external_id="osm:node/0", name="Closed", category="Farm Shop", lat=13, lon=76, source="osm",
+        )
+        self.load()
+        self.assertEqual(ServicePlace.objects.count(), count)
+        self.assertTrue(ServicePlace.objects.filter(name="Added by the team").exists())
+
+    def test_saved_files_are_all_inside_karnataka(self):
+        self.load()
+        self.assertGreater(ServicePlace.objects.count(), 400)
+        self.assertFalse(ServicePlace.objects.exclude(lat__range=(11.5, 18.5), lon__range=(74.0, 78.6)).exists())
+
+    @patch("locator.management.commands.load_service_places.requests.post")
+    def test_a_partial_download_does_not_replace_the_saved_file(self, mock_post):
+        mock_post.return_value = mock_response(200, OVERPASS_HIT | {"elements": []})
+        with tempfile.TemporaryDirectory() as folder:
+            saved = Path(folder) / "osm.json"
+            saved.write_text(json.dumps({"places": []}), encoding="utf-8")
+            with patch.object(load_service_places, "OSM_FILE", saved), self.assertRaises(CommandError):
+                self.load(download=True)
+            self.assertEqual(json.loads(saved.read_text(encoding="utf-8")), {"places": []})

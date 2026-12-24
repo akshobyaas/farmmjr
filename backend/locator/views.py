@@ -1,12 +1,13 @@
 import hashlib
 import logging
-import math
 import requests
 from django.core.cache import cache
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from core.api_responses import bad_request, service_unavailable
+from .models import ServicePlace
+from .osm_places import distance_km
 from .throttles import LocatorRateThrottle
 
 logger = logging.getLogger(__name__)
@@ -55,6 +56,7 @@ OVERPASS_REQUEST_TIMEOUT_SECONDS = 20
 SEARCH_RADIUS_METERS = 15000  # 15km -- rural agri services can be sparse,
 # so this is wider than a typical "nearby" radius for an urban POI search.
 MAX_RESULTS = 20
+MAX_PER_CATEGORY = 5  # see _limit_results()
 CACHE_TIMEOUT_SECONDS = 600  # 10 minutes. Nominatim/Overpass usage policy
 # both call for caching results rather than re-querying the same thing
 # repeatedly -- this also means two farmers in the same area only cost one
@@ -79,15 +81,6 @@ _OVERPASS_TAG_QUERIES = [
 # Government agriculture offices use a two-tag combination in OSM, handled
 # separately below since it doesn't fit the single key=value shape above.
 _GOV_AGRICULTURE_LABEL = "Agriculture Office"
-
-
-def _haversine_km(lat1, lon1, lat2, lon2):
-    R = 6371.0
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dphi = math.radians(lat2 - lat1)
-    dlambda = math.radians(lon2 - lon1)
-    a = math.sin(dphi / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlambda / 2) ** 2
-    return 2 * R * math.asin(math.sqrt(a))
 
 
 # Karnataka's bounding box (west, north, east, south). Many town names repeat
@@ -228,8 +221,43 @@ def _label_for_tags(tags):
     return "Agriculture Service"
 
 
+def _saved_places_near(lat, lon):
+    """Saved farm services within the search radius, nearest first."""
+    radius_km = SEARCH_RADIUS_METERS / 1000
+    # A degree is about 111 km (less for longitude away from the equator), so
+    # this box always contains the circle; distance_km then trims the corners.
+    margin = radius_km / 100
+    nearby = ServicePlace.objects.filter(
+        lat__range=(lat - margin, lat + margin), lon__range=(lon - margin, lon + margin),
+    )
+    results = [
+        {
+            "id": place.id, "name": place.name, "category": place.category,
+            "lat": place.lat, "lon": place.lon, "address": place.address,
+            "distance_km": round(distance_km(lat, lon, place.lat, place.lon), 1),
+        }
+        for place in nearby
+    ]
+    return sorted((r for r in results if r["distance_km"] <= radius_km), key=lambda r: r["distance_km"])
+
+
+def _limit_results(results):
+    """The nearest MAX_RESULTS, without one kind of place (a city's many
+    markets or HOPCOMS stalls) pushing every other kind off the list."""
+    chosen, extra, seen = [], [], {}
+    for result in results:
+        seen[result["category"]] = seen.get(result["category"], 0) + 1
+        (chosen if seen[result["category"]] <= MAX_PER_CATEGORY else extra).append(result)
+    chosen = (chosen + extra)[:MAX_RESULTS]
+    return sorted(chosen, key=lambda r: r["distance_km"])
+
+
 class NearbyServicesView(APIView):
     """
+    Answers from the saved Karnataka list (see ServicePlace) when it has
+    anything nearby, which is quick and doesn't depend on the public
+    Overpass servers. Everywhere else it searches OpenStreetMap live.
+
     Phase 15 -- proxies OpenStreetMap's Nominatim (geocoding a typed place
     name) and Overpass (finding nearby agriculture-related POIs by tag), so
     neither service is ever called directly from the browser. No API key
@@ -270,6 +298,12 @@ class NearbyServicesView(APIView):
         if cached is not None:
             return Response(cached, status=status.HTTP_200_OK)
 
+        saved = _saved_places_near(lat, lon)
+        if saved:
+            payload = {"origin": {"lat": lat, "lon": lon}, "results": _limit_results(saved)}
+            cache.set(cache_key, payload, CACHE_TIMEOUT_SECONDS)
+            return Response(payload, status=status.HTTP_200_OK)
+
         query = _build_overpass_query(lat, lon)
         elements, overpass_error = _query_overpass(query)
         if overpass_error:
@@ -297,7 +331,7 @@ class NearbyServicesView(APIView):
                     "category": _label_for_tags(tags),
                     "lat": el_lat,
                     "lon": el_lon,
-                    "distance_km": round(_haversine_km(lat, lon, el_lat, el_lon), 1),
+                    "distance_km": round(distance_km(lat, lon, el_lat, el_lon), 1),
                     "address": tags.get("addr:full") or tags.get("addr:street") or "",
                 }
             )

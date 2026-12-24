@@ -170,6 +170,14 @@ export default function LocatorPage() {
                     </span>
                   </div>
                 ))}
+                {/* Required by OpenStreetMap's licence; the map view shows its own. */}
+                <p className={styles["locator-credit"]}>
+                  ©{" "}
+                  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+                    OpenStreetMap
+                  </a>{" "}
+                  contributors
+                </p>
               </div>
             )}
 

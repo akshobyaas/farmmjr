@@ -1,0 +1,118 @@
+{
+ "credit": "List of Krishi Vigyan Kendras: ICAR, https://icar.org.in/en/node/15049 (read 2026-12-24)",
+ "note": "ICAR gives a village, not coordinates. Each position is the village's, so it can be a few km off; addresses say \"Near\" for that reason. Centres whose village could not be placed with certainty are left out, and Hirehalli and Hulkoti come from OpenStreetMap.",
+ "places": [
+  {
+   "id": "kvk:chandurayanahalli",
+   "name": "Krishi Vigyan Kendra, Chandurayanahalli",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 12.97277,
+   "lon": 77.19631,
+   "address": "Near Chandurayanahalli, Magadi taluk, Ramanagara district"
+  },
+  {
+   "id": "kvk:saidapur",
+   "name": "Krishi Vigyan Kendra, Saidapur",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 15.46437,
+   "lon": 75.00166,
+   "address": "Near Saidapur Farm, Dharwad"
+  },
+  {
+   "id": "kvk:gangavathi",
+   "name": "Krishi Vigyan Kendra, Gangavathi",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 15.43088,
+   "lon": 76.53197,
+   "address": "Near Gangavathi, Koppal district"
+  },
+  {
+   "id": "kvk:brahmavar",
+   "name": "Krishi Vigyan Kendra, Brahmavar",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 13.43753,
+   "lon": 74.74539,
+   "address": "Near Brahmavar, Udupi district"
+  },
+  {
+   "id": "kvk:kankanady",
+   "name": "Krishi Vigyan Kendra, Kankanady",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 12.86464,
+   "lon": 74.86,
+   "address": "Near Kankanady, Mangaluru, Dakshina Kannada"
+  },
+  {
+   "id": "kvk:haradanahalli",
+   "name": "Krishi Vigyan Kendra, Haradanahalli",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 11.87662,
+   "lon": 76.95418,
+   "address": "Near Haradanahalli, Chamarajanagar district"
+  },
+  {
+   "id": "kvk:hagari",
+   "name": "Krishi Vigyan Kendra, Hagari",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 15.153,
+   "lon": 77.05137,
+   "address": "Near Hagari, Ballari district"
+  },
+  {
+   "id": "kvk:chintamani",
+   "name": "Krishi Vigyan Kendra, Chintamani",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 13.39865,
+   "lon": 78.0533,
+   "address": "Near Chintamani, Chikkaballapura district"
+  },
+  {
+   "id": "kvk:suttur",
+   "name": "Krishi Vigyan Kendra, Suttur",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 12.16937,
+   "lon": 76.79553,
+   "address": "Near Suttur, Nanjangud taluk, Mysuru district"
+  },
+  {
+   "id": "kvk:tukkanatti",
+   "name": "Krishi Vigyan Kendra, Tukkanatti",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 16.31543,
+   "lon": 74.87285,
+   "address": "Near Tukkanatti, Belagavi district"
+  },
+  {
+   "id": "kvk:kandali",
+   "name": "Krishi Vigyan Kendra, Kandali",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 12.98783,
+   "lon": 76.04791,
+   "address": "Near Kandali, Hassan district"
+  },
+  {
+   "id": "kvk:mudigere",
+   "name": "Krishi Vigyan Kendra, Mudigere",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 13.13333,
+   "lon": 75.64191,
+   "address": "Near Mudigere, Chikkamagaluru district"
+  },
+  {
+   "id": "kvk:gonikoppal",
+   "name": "Krishi Vigyan Kendra, Gonikoppal",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 12.18442,
+   "lon": 75.92531,
+   "address": "Near Gonikoppal, Kodagu district"
+  },
+  {
+   "id": "kvk:tamaka",
+   "name": "Krishi Vigyan Kendra, Tamaka",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 13.13147,
+   "lon": 78.1642,
+   "address": "Near Tamaka, Kolar district"
+  }
+ ]
+}

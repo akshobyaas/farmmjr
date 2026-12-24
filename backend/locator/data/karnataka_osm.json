@@ -1,0 +1,3302 @@
+{
+ "credit": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+ "data_from": "2026-12-24T16:42:30Z",
+ "places": [
+  {
+   "id": "osm:node/10068502694",
+   "name": "Bhagya Nursery",
+   "category": "Garden Centre",
+   "lat": 13.239499,
+   "lon": 77.654054,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10101174017",
+   "name": "Nandini Milk Products",
+   "category": "Farm Shop",
+   "lat": 12.95098,
+   "lon": 77.622898,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10114175063",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 13.032346,
+   "lon": 76.065233,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10242661051",
+   "name": "Krishi Vignana Kendra (KVK), Hirehalli",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 13.28206,
+   "lon": 77.186205,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10248469638",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.922944,
+   "lon": 77.675736,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10278043186",
+   "name": "Manjunatha Provision Store",
+   "category": "Market / Mandi",
+   "lat": 12.804014,
+   "lon": 77.697065,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10293607191",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.97163,
+   "lon": 77.644421,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10293686930",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.931009,
+   "lon": 77.580458,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10676117967",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.008594,
+   "lon": 77.577889,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10719419554",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.98443,
+   "lon": 77.59922,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10823584730",
+   "name": "Yashoda Exotic Dragon Fruit Farm",
+   "category": "Farm Shop",
+   "lat": 12.942745,
+   "lon": 76.164614,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10854298587",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.917326,
+   "lon": 77.58045,
+   "address": ""
+  },
+  {
+   "id": "osm:node/10934276534",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.998983,
+   "lon": 77.574474,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11061447229",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.995131,
+   "lon": 77.59213,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11085704838",
+   "name": "Coconut Seller",
+   "category": "Farm Shop",
+   "lat": 12.915607,
+   "lon": 77.647289,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11133510085",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.974917,
+   "lon": 77.590313,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11178123922",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.954149,
+   "lon": 77.569666,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11178141772",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.947964,
+   "lon": 77.56822,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11178179805",
+   "name": "Mangalaa Seeds",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.952369,
+   "lon": 77.56973,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11180498976",
+   "name": "The Magical Garden",
+   "category": "Garden Centre",
+   "lat": 13.011391,
+   "lon": 77.555426,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11197549686",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.956023,
+   "lon": 77.7308,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11219782012",
+   "name": "FNP Ferns and Petals",
+   "category": "Garden Centre",
+   "lat": 13.062623,
+   "lon": 77.592398,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11250810299",
+   "name": "A Arun Vegetables and Fruits",
+   "category": "Farm Shop",
+   "lat": 12.91731,
+   "lon": 77.631771,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11283488085",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.973065,
+   "lon": 77.605353,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11303767729",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.908363,
+   "lon": 77.584768,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11304378405",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.907218,
+   "lon": 77.578472,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11465715707",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 13.105667,
+   "lon": 77.600949,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11496780440",
+   "name": "Fruit and Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 13.104773,
+   "lon": 77.577078,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11505695833",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.932056,
+   "lon": 77.631828,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11533112314",
+   "name": "Neeladri Vegetables & Fruits",
+   "category": "Farm Shop",
+   "lat": 12.920342,
+   "lon": 77.649232,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11559397479",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.06609,
+   "lon": 77.599398,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11564661244",
+   "name": "Beruru",
+   "category": "Garden Centre",
+   "lat": 12.963427,
+   "lon": 77.641144,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11676101127",
+   "name": "Thursday vegetable market",
+   "category": "Market / Mandi",
+   "lat": 14.556926,
+   "lon": 74.327754,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11853518216",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 13.000325,
+   "lon": 77.617181,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11898656680",
+   "name": "Fresho",
+   "category": "Farm Shop",
+   "lat": 12.97093,
+   "lon": 77.536605,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11925302275",
+   "name": "Ram Nagar",
+   "category": "Market / Mandi",
+   "lat": 17.365144,
+   "lon": 76.843687,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11949321000",
+   "name": "Smart Agro",
+   "category": "Agricultural Supply Shop",
+   "lat": 13.059843,
+   "lon": 77.589344,
+   "address": ""
+  },
+  {
+   "id": "osm:node/11949350696",
+   "name": "Chowdeshwari Rice Traders",
+   "category": "Agricultural Supply Shop",
+   "lat": 13.057596,
+   "lon": 77.589557,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12000103919",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.948953,
+   "lon": 77.585068,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12050499488",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.962474,
+   "lon": 77.7171,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12125960050",
+   "name": "Plant's Basket",
+   "category": "Garden Centre",
+   "lat": 12.967225,
+   "lon": 77.636596,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12135160553",
+   "name": "Veterinary Dispensary",
+   "category": "Veterinary Hospital",
+   "lat": 12.995834,
+   "lon": 77.757604,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12212978268",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.134632,
+   "lon": 77.667755,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12224096358",
+   "name": "Safvi Nursery",
+   "category": "Garden Centre",
+   "lat": 12.950766,
+   "lon": 77.745445,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12227919578",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.966429,
+   "lon": 77.730959,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12229218324",
+   "name": "Farm Shop",
+   "category": "Farm Shop",
+   "lat": 13.102727,
+   "lon": 77.596715,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12412564742",
+   "name": "Your Dream Garden",
+   "category": "Garden Centre",
+   "lat": 13.098363,
+   "lon": 77.570854,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12419267944",
+   "name": "Agriculture Office Vandse",
+   "category": "Agriculture Office",
+   "lat": 13.712931,
+   "lon": 74.761628,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12419267945",
+   "name": "Vandse Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 13.712936,
+   "lon": 74.761439,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12419519591",
+   "name": "Vyavasai Seva Sangha (Primary Agricultural Cooperative Society)",
+   "category": "Agriculture Office",
+   "lat": 13.700048,
+   "lon": 74.757079,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1242857526",
+   "name": "Koppal Market",
+   "category": "Market / Mandi",
+   "lat": 15.347306,
+   "lon": 76.154227,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12487713375",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.02966,
+   "lon": 77.580506,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12494389528",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.938696,
+   "lon": 77.747528,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12539325695",
+   "name": "Santhekatte Sunday Market",
+   "category": "Market / Mandi",
+   "lat": 13.387628,
+   "lon": 74.738972,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12603187958",
+   "name": "Lasya Reddy Farm And Nursery",
+   "category": "Garden Centre",
+   "lat": 12.91278,
+   "lon": 77.772318,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12630600146",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.957808,
+   "lon": 77.742034,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12656838937",
+   "name": "Pradhan Mantri Kisan Samridhi Kendra",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.937751,
+   "lon": 77.747566,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12669960228",
+   "name": "Universal Agro Seeds",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.977133,
+   "lon": 77.576774,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12676261330",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.995393,
+   "lon": 77.551694,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12676265223",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 13.040665,
+   "lon": 77.557456,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12740901498",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.909872,
+   "lon": 77.743761,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12758722555",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 13.068896,
+   "lon": 77.555015,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12794395282",
+   "name": "Sri Brahmesh Traders",
+   "category": "Market / Mandi",
+   "lat": 13.795737,
+   "lon": 76.294676,
+   "address": "APMC YARD,"
+  },
+  {
+   "id": "osm:node/12802387304",
+   "name": "MSSR nursery",
+   "category": "Garden Centre",
+   "lat": 12.909998,
+   "lon": 77.712373,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12809319211",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.001649,
+   "lon": 77.563345,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12833133105",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.031284,
+   "lon": 77.590952,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12839699526",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.861423,
+   "lon": 77.775299,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12870553632",
+   "name": "Govt. Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 15.018367,
+   "lon": 75.933003,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12870553636",
+   "name": "Agricultural College Extension Center",
+   "category": "Agriculture Office",
+   "lat": 15.031909,
+   "lon": 75.922266,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12955936251",
+   "name": "Mukesh Kumar Nursery",
+   "category": "Garden Centre",
+   "lat": 12.949983,
+   "lon": 77.74553,
+   "address": ""
+  },
+  {
+   "id": "osm:node/12961062067",
+   "name": "Vitla Market",
+   "category": "Market / Mandi",
+   "lat": 12.763897,
+   "lon": 75.103527,
+   "address": "Market Road"
+  },
+  {
+   "id": "osm:node/12963890401",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.984806,
+   "lon": 77.748557,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13051978514",
+   "name": "Agricultural Supply Shop",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.936757,
+   "lon": 77.75009,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13131132905",
+   "name": "Tumbibail Farm",
+   "category": "Farm Shop",
+   "lat": 14.582961,
+   "lon": 74.411147,
+   "address": "kenkani shivapura"
+  },
+  {
+   "id": "osm:node/13131294758",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.943064,
+   "lon": 77.750169,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13146401053",
+   "name": "Horticulture Department District Nursery",
+   "category": "Plant Nursery",
+   "lat": 17.914873,
+   "lon": 77.516965,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1317197138",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.97457,
+   "lon": 77.654813,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13190993001",
+   "name": "Pereira Compound",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.975856,
+   "lon": 74.819235,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13232189968",
+   "name": "Fish Market",
+   "category": "Market / Mandi",
+   "lat": 13.751102,
+   "lon": 74.730044,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13232189970",
+   "name": "Santhe - Weekly Market",
+   "category": "Market / Mandi",
+   "lat": 13.751128,
+   "lon": 74.729711,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1328610703",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.979006,
+   "lon": 77.642858,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1331946767",
+   "name": "Sarakki Market",
+   "category": "Market / Mandi",
+   "lat": 12.911528,
+   "lon": 77.57301,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1339408176",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.97006,
+   "lon": 77.650632,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13481166997",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.024268,
+   "lon": 77.586622,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13588888212",
+   "name": "Annmees Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.973863,
+   "lon": 77.510244,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13808285620",
+   "name": "Prakruti Coffee Plantation",
+   "category": "Farm Shop",
+   "lat": 12.380826,
+   "lon": 75.902699,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1396823306",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.911465,
+   "lon": 77.604152,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13974646448",
+   "name": "Raithara Thota",
+   "category": "Farm Shop",
+   "lat": 12.886855,
+   "lon": 77.554726,
+   "address": ""
+  },
+  {
+   "id": "osm:node/13974660059",
+   "name": "Vaishanvi Nursery",
+   "category": "Garden Centre",
+   "lat": 12.886583,
+   "lon": 77.555309,
+   "address": ""
+  },
+  {
+   "id": "osm:node/14074750480",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 15.920594,
+   "lon": 75.680763,
+   "address": ""
+  },
+  {
+   "id": "osm:node/14079933858",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 15.352575,
+   "lon": 76.470442,
+   "address": ""
+  },
+  {
+   "id": "osm:node/14080209026",
+   "name": "Pradhan Mantri Kisan Samridhi Kendra",
+   "category": "Farm Shop",
+   "lat": 15.351705,
+   "lon": 76.493794,
+   "address": ""
+  },
+  {
+   "id": "osm:node/14205602357",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.950645,
+   "lon": 77.595675,
+   "address": ""
+  },
+  {
+   "id": "osm:node/14232167329",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.981741,
+   "lon": 77.631362,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1434221653",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.971943,
+   "lon": 77.748707,
+   "address": "Inner Circle"
+  },
+  {
+   "id": "osm:node/14355839294",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.033902,
+   "lon": 77.575331,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1448049063",
+   "name": "Fruit, Flower and Vegetable vendors",
+   "category": "Market / Mandi",
+   "lat": 12.930113,
+   "lon": 77.584443,
+   "address": ""
+  },
+  {
+   "id": "osm:node/14517776309",
+   "name": "Joint Director of Horticulture Department",
+   "category": "Agriculture Office",
+   "lat": 17.914514,
+   "lon": 77.518389,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1465122321",
+   "name": "Jayanagar 9th Block market",
+   "category": "Market / Mandi",
+   "lat": 12.919072,
+   "lon": 77.593609,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1466728973",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.930782,
+   "lon": 77.59052,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1467374658",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.028015,
+   "lon": 77.573916,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1467501637",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.012186,
+   "lon": 77.544889,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1467779103",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.002757,
+   "lon": 77.546574,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1469249217",
+   "name": "Government Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.991726,
+   "lon": 77.599171,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1470523388",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.936595,
+   "lon": 77.617672,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1471839558",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.097489,
+   "lon": 77.400778,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1472858753",
+   "name": "Philips Arena Showroom",
+   "category": "Market / Mandi",
+   "lat": 13.004278,
+   "lon": 77.551637,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1473298102",
+   "name": "Madiwala Market",
+   "category": "Market / Mandi",
+   "lat": 12.922615,
+   "lon": 77.622572,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1474195153",
+   "name": "APMC Office",
+   "category": "Market / Mandi",
+   "lat": 14.496852,
+   "lon": 75.805733,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1474821648",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.924705,
+   "lon": 77.564837,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1568753846",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.967878,
+   "lon": 77.543897,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1636862983",
+   "name": "Nanjumalige",
+   "category": "Market / Mandi",
+   "lat": 12.292044,
+   "lon": 76.647288,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1792732237",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.256624,
+   "lon": 76.47787,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1792735708",
+   "name": "Agricultural Products Market Committee",
+   "category": "Market / Mandi",
+   "lat": 13.254259,
+   "lon": 76.485659,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1814603709",
+   "name": "Baaguru Santhe",
+   "category": "Market / Mandi",
+   "lat": 13.014216,
+   "lon": 76.384796,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1838385221",
+   "name": "Sony World",
+   "category": "Market / Mandi",
+   "lat": 13.344417,
+   "lon": 74.748548,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1840225616",
+   "name": "Davangere APMC Wholesale Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 14.461888,
+   "lon": 75.931416,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1843672251",
+   "name": "Hopcoms Mangalore Store",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.972914,
+   "lon": 77.52854,
+   "address": "Nagarbhavi Main Road"
+  },
+  {
+   "id": "osm:node/1851799046",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.001197,
+   "lon": 77.62406,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1857028750",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.968368,
+   "lon": 77.638882,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1894603786",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.422714,
+   "lon": 75.735826,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1895796735",
+   "name": "APMC Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 13.808414,
+   "lon": 75.249209,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1895933821",
+   "name": "Hosanagar Santhe Market",
+   "category": "Market / Mandi",
+   "lat": 13.91666,
+   "lon": 75.063112,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1896480285",
+   "name": "Kerodi Complex",
+   "category": "Market / Mandi",
+   "lat": 13.691932,
+   "lon": 75.243001,
+   "address": ""
+  },
+  {
+   "id": "osm:node/1988172132",
+   "name": "APMC Market",
+   "category": "Market / Mandi",
+   "lat": 12.553899,
+   "lon": 75.388405,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2175279390",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.927105,
+   "lon": 77.576309,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2242208824",
+   "name": "Government Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 13.604558,
+   "lon": 74.862299,
+   "address": "Haladi Road"
+  },
+  {
+   "id": "osm:node/2277920623",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 14.313892,
+   "lon": 74.735629,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2354824527",
+   "name": "Agricultural Office",
+   "category": "Agriculture Office",
+   "lat": 12.308074,
+   "lon": 76.297808,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2354824551",
+   "name": "Taluku Agriculture Market office",
+   "category": "Market / Mandi",
+   "lat": 12.304086,
+   "lon": 76.295277,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2460089692",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 17.177999,
+   "lon": 77.277607,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2469797658",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.667603,
+   "lon": 75.611574,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2482280214",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 16.77134,
+   "lon": 77.135922,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2505945708",
+   "name": "Government Veterinary Hospital, Kandakura",
+   "category": "Veterinary Hospital",
+   "lat": 16.780543,
+   "lon": 77.329841,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2519940917",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 17.340818,
+   "lon": 76.837206,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2583350323",
+   "name": "Raitha Samparka Kendra",
+   "category": "Raitha Samparka Kendra",
+   "lat": 16.735952,
+   "lon": 77.380416,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2587475453",
+   "name": "Homemart",
+   "category": "Market / Mandi",
+   "lat": 12.930731,
+   "lon": 77.547196,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2615895257",
+   "name": "HOPCOMS Fruit Stall",
+   "category": "HOPCOMS Outlet",
+   "lat": 14.468214,
+   "lon": 75.912203,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2624350251",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.361378,
+   "lon": 76.423105,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2624350252",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.381287,
+   "lon": 76.443063,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2624634235",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.19487,
+   "lon": 76.434477,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2626906994",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 13.991087,
+   "lon": 76.173903,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2632008812",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 16.93032,
+   "lon": 77.21596,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2635030538",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 16.603418,
+   "lon": 76.880119,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2677337434",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.921568,
+   "lon": 77.584981,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2767232789",
+   "name": "BBMP Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.990035,
+   "lon": 77.564375,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2822932339",
+   "name": "Monday Bazar",
+   "category": "Market / Mandi",
+   "lat": 13.310398,
+   "lon": 76.943364,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2903806751",
+   "name": "Wholesale & Retail Flower Market",
+   "category": "Market / Mandi",
+   "lat": 14.467148,
+   "lon": 75.921427,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2928988822",
+   "name": "Kattina Kere Market",
+   "category": "Market / Mandi",
+   "lat": 13.004867,
+   "lon": 76.098963,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2933888235",
+   "name": "Agrimart",
+   "category": "Garden Centre",
+   "lat": 16.701204,
+   "lon": 76.84394,
+   "address": "Basaveshwar Chowk"
+  },
+  {
+   "id": "osm:node/2933889107",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 16.694274,
+   "lon": 76.845406,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2934171346",
+   "name": "Horticulture Office",
+   "category": "Agriculture Office",
+   "lat": 16.706803,
+   "lon": 76.845627,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2934177558",
+   "name": "Agriculture Assistant Director Office",
+   "category": "Agriculture Office",
+   "lat": 16.704614,
+   "lon": 76.844361,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2952008222",
+   "name": "Goverment Veterinary Clinic",
+   "category": "Veterinary Hospital",
+   "lat": 12.826043,
+   "lon": 77.682093,
+   "address": ""
+  },
+  {
+   "id": "osm:node/2958334191",
+   "name": "Varsha Enterprises Garden Shop",
+   "category": "Garden Centre",
+   "lat": 12.883099,
+   "lon": 77.583092,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3010283557",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.931913,
+   "lon": 77.580412,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3058472820",
+   "name": "District HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.299473,
+   "lon": 76.628222,
+   "address": "Kamakshi Hospital Road"
+  },
+  {
+   "id": "osm:node/3081418292",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 15.079828,
+   "lon": 76.541674,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3149008138",
+   "name": "Tejas Agro agencies",
+   "category": "Agricultural Supply Shop",
+   "lat": 13.433767,
+   "lon": 75.916724,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3170506625",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 15.261196,
+   "lon": 76.378096,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3199710591",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.962559,
+   "lon": 77.637498,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3280223483",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.908534,
+   "lon": 77.397687,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3280224132",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.908369,
+   "lon": 77.411552,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3280224133",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.906321,
+   "lon": 77.420982,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3291932461",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.062591,
+   "lon": 77.582191,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3301988839",
+   "name": "H.P.M.C.",
+   "category": "Farm Shop",
+   "lat": 12.303062,
+   "lon": 76.655554,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3304402539",
+   "name": "Hutti Market",
+   "category": "Market / Mandi",
+   "lat": 16.202203,
+   "lon": 76.666164,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3362112270",
+   "name": "Dubai Market",
+   "category": "Market / Mandi",
+   "lat": 12.862036,
+   "lon": 74.846016,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3376096084",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 16.564006,
+   "lon": 76.955349,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3382357921",
+   "name": "Fish Committee",
+   "category": "Market / Mandi",
+   "lat": 16.558164,
+   "lon": 77.01146,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3382397417",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 16.535095,
+   "lon": 77.019432,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3401952831",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.940402,
+   "lon": 77.584112,
+   "address": "9th Main Road"
+  },
+  {
+   "id": "osm:node/3412384583",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.989368,
+   "lon": 77.557469,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3506436514",
+   "name": "Nitin Stores",
+   "category": "Market / Mandi",
+   "lat": 12.977142,
+   "lon": 77.637675,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3598396926",
+   "name": "Port Town Market",
+   "category": "Market / Mandi",
+   "lat": 12.943859,
+   "lon": 74.81614,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3636268902",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.329264,
+   "lon": 76.630015,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3660570661",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.963805,
+   "lon": 77.642301,
+   "address": "1st Cross"
+  },
+  {
+   "id": "osm:node/3731802289",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 13.332662,
+   "lon": 75.789959,
+   "address": "Mudigere-Kadur Road"
+  },
+  {
+   "id": "osm:node/3760087915",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.956333,
+   "lon": 77.694434,
+   "address": ""
+  },
+  {
+   "id": "osm:node/3897575411",
+   "name": "Bengalore Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.994876,
+   "lon": 77.628267,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4030235909",
+   "name": "Infantry Road Furniture Market",
+   "category": "Market / Mandi",
+   "lat": 12.980988,
+   "lon": 77.604228,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4152665004",
+   "name": "Mini market",
+   "category": "Market / Mandi",
+   "lat": 13.313069,
+   "lon": 77.11476,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4201516355",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.334692,
+   "lon": 75.773012,
+   "address": "Tharikere Road"
+  },
+  {
+   "id": "osm:node/4210647488",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.918824,
+   "lon": 77.520375,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4391233292",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.966489,
+   "lon": 77.612956,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4563661492",
+   "name": "Market",
+   "category": "Market / Mandi",
+   "lat": 16.829574,
+   "lon": 75.715743,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4570124289",
+   "name": "APMC Office",
+   "category": "Market / Mandi",
+   "lat": 17.350476,
+   "lon": 76.839285,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4584951900",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.317488,
+   "lon": 76.652992,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4614139872",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 16.203673,
+   "lon": 77.355484,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4764454021",
+   "name": "Devaraja Market",
+   "category": "Market / Mandi",
+   "lat": 12.310855,
+   "lon": 76.652029,
+   "address": ""
+  },
+  {
+   "id": "osm:node/4877044263",
+   "name": "RMC Market",
+   "category": "Market / Mandi",
+   "lat": 12.457936,
+   "lon": 75.965966,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5004567159",
+   "name": "RMC",
+   "category": "Market / Mandi",
+   "lat": 12.447951,
+   "lon": 76.385246,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5029475666",
+   "name": "Huli De Vana",
+   "category": "Farm Shop",
+   "lat": 14.036842,
+   "lon": 74.54541,
+   "address": ""
+  },
+  {
+   "id": "osm:node/506101748",
+   "name": "Urwa Market",
+   "category": "Market / Mandi",
+   "lat": 12.889046,
+   "lon": 74.829845,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5080844229",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.326172,
+   "lon": 76.673584,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5101251857",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 15.755833,
+   "lon": 76.194998,
+   "address": "Bijapur Road"
+  },
+  {
+   "id": "osm:node/5118885538",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 12.995146,
+   "lon": 76.088192,
+   "address": "B M Road"
+  },
+  {
+   "id": "osm:node/5304948821",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.903607,
+   "lon": 77.696068,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5306017407",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.943498,
+   "lon": 77.56588,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5313643624",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 16.829472,
+   "lon": 75.715308,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5351138597",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.003066,
+   "lon": 77.551849,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5386248057",
+   "name": "Fish market",
+   "category": "Market / Mandi",
+   "lat": 14.547895,
+   "lon": 74.317641,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5469008922",
+   "name": "Government Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.960479,
+   "lon": 77.635004,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5520252317",
+   "name": "Pragathi Chicken Centre",
+   "category": "Farm Shop",
+   "lat": 13.055158,
+   "lon": 77.600453,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5558151643",
+   "name": "Chickballapur Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 13.438785,
+   "lon": 77.720574,
+   "address": ""
+  },
+  {
+   "id": "osm:node/574254132",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.00559,
+   "lon": 77.570496,
+   "address": ""
+  },
+  {
+   "id": "osm:node/5997867367",
+   "name": "Hopcoms",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.711518,
+   "lon": 77.699742,
+   "address": ""
+  },
+  {
+   "id": "osm:node/6117495924",
+   "name": "Venus Egg Center",
+   "category": "Farm Shop",
+   "lat": 12.318082,
+   "lon": 76.652579,
+   "address": ""
+  },
+  {
+   "id": "osm:node/6433700556",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.919578,
+   "lon": 77.610152,
+   "address": ""
+  },
+  {
+   "id": "osm:node/663604686",
+   "name": "sri lakshmi venkteshwara flower decoraters",
+   "category": "Garden Centre",
+   "lat": 12.988578,
+   "lon": 77.570593,
+   "address": ""
+  },
+  {
+   "id": "osm:node/6779052163",
+   "name": "Nidhi Organics and Naturals",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.522203,
+   "lon": 76.895048,
+   "address": "vv road Mandya"
+  },
+  {
+   "id": "osm:node/6779075609",
+   "name": "Shree chamundeshwari agro kendra",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.521441,
+   "lon": 76.895064,
+   "address": "100 feet road"
+  },
+  {
+   "id": "osm:node/6796355254",
+   "name": "Yeshwantpur Market",
+   "category": "Market / Mandi",
+   "lat": 13.020812,
+   "lon": 77.554062,
+   "address": ""
+  },
+  {
+   "id": "osm:node/6840128338",
+   "name": "Fish Market",
+   "category": "Market / Mandi",
+   "lat": 15.854287,
+   "lon": 74.506268,
+   "address": "Belgaum - Panaji Highway"
+  },
+  {
+   "id": "osm:node/6847862474",
+   "name": "Subhash Market",
+   "category": "Market / Mandi",
+   "lat": 15.83868,
+   "lon": 74.511194,
+   "address": ""
+  },
+  {
+   "id": "osm:node/6952164914",
+   "name": "Nistula Gifts",
+   "category": "Garden Centre",
+   "lat": 12.936544,
+   "lon": 77.517675,
+   "address": ""
+  },
+  {
+   "id": "osm:node/6991449648",
+   "name": "Chinchani",
+   "category": "Market / Mandi",
+   "lat": 16.420534,
+   "lon": 74.530853,
+   "address": ""
+  },
+  {
+   "id": "osm:node/7087593320",
+   "name": "Agriplex India",
+   "category": "Agricultural Supply Shop",
+   "lat": 13.008067,
+   "lon": 77.548626,
+   "address": ""
+  },
+  {
+   "id": "osm:node/7192995422",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.006362,
+   "lon": 77.582366,
+   "address": ""
+  },
+  {
+   "id": "osm:node/7887241956",
+   "name": "Hulagola Seva Sahakari Sangha Niyamita Bhairumbe",
+   "category": "Farm Shop",
+   "lat": 14.665031,
+   "lon": 74.833563,
+   "address": ""
+  },
+  {
+   "id": "osm:node/7995078231",
+   "name": "APMC Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 13.947998,
+   "lon": 75.55119,
+   "address": "100 Ft Ring Road"
+  },
+  {
+   "id": "osm:node/8283691140",
+   "name": "Taaza Vegetables & Fruits",
+   "category": "Farm Shop",
+   "lat": 13.063788,
+   "lon": 77.585851,
+   "address": ""
+  },
+  {
+   "id": "osm:node/829100996",
+   "name": "Govt.i Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 13.313812,
+   "lon": 76.940698,
+   "address": ""
+  },
+  {
+   "id": "osm:node/8299118319",
+   "name": "Pashu Chikitsalaya",
+   "category": "Veterinary Hospital",
+   "lat": 13.012014,
+   "lon": 76.109926,
+   "address": ""
+  },
+  {
+   "id": "osm:node/8407820626",
+   "name": "Fresh Farm Veg and Fruots",
+   "category": "Farm Shop",
+   "lat": 13.069291,
+   "lon": 77.575602,
+   "address": ""
+  },
+  {
+   "id": "osm:node/8503983518",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 13.015038,
+   "lon": 76.106003,
+   "address": ""
+  },
+  {
+   "id": "osm:node/8540577968",
+   "name": "Farm Fresh Vegs",
+   "category": "Farm Shop",
+   "lat": 13.069187,
+   "lon": 77.575521,
+   "address": ""
+  },
+  {
+   "id": "osm:node/8918331762",
+   "name": "Golden Seeds Pvt Ltd",
+   "category": "Agricultural Supply Shop",
+   "lat": 13.656185,
+   "lon": 77.5543,
+   "address": "Opp. Safffron Petals"
+  },
+  {
+   "id": "osm:node/8958887074",
+   "name": "Welcome Crop Science Pvt Ltd",
+   "category": "Agricultural Supply Shop",
+   "lat": 13.655698,
+   "lon": 77.554605,
+   "address": "Opp Saffron Petals"
+  },
+  {
+   "id": "osm:node/922425468",
+   "name": "Government Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.763281,
+   "lon": 75.104974,
+   "address": ""
+  },
+  {
+   "id": "osm:node/9279659649",
+   "name": "Roots and Shoots",
+   "category": "Garden Centre",
+   "lat": 15.453793,
+   "lon": 74.996306,
+   "address": ""
+  },
+  {
+   "id": "osm:node/945903493",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.910788,
+   "lon": 77.610054,
+   "address": ""
+  },
+  {
+   "id": "osm:node/9659571345",
+   "name": "Sti manjunatha fresh world",
+   "category": "Farm Shop",
+   "lat": 13.104018,
+   "lon": 77.571423,
+   "address": ""
+  },
+  {
+   "id": "osm:node/9659728000",
+   "name": "Devanshi farm fresh",
+   "category": "Farm Shop",
+   "lat": 13.104049,
+   "lon": 77.57089,
+   "address": ""
+  },
+  {
+   "id": "osm:node/9689067677",
+   "name": "Fruit Stall",
+   "category": "Farm Shop",
+   "lat": 13.103922,
+   "lon": 77.573014,
+   "address": ""
+  },
+  {
+   "id": "osm:node/9738943446",
+   "name": "The Botany Barn",
+   "category": "Garden Centre",
+   "lat": 12.973126,
+   "lon": 77.602184,
+   "address": ""
+  },
+  {
+   "id": "osm:node/9759746760",
+   "name": "Beruru",
+   "category": "Garden Centre",
+   "lat": 13.004437,
+   "lon": 77.581602,
+   "address": "Sankey Road"
+  },
+  {
+   "id": "osm:node/9876485558",
+   "name": "M M Floritech & Nursery",
+   "category": "Garden Centre",
+   "lat": 12.358594,
+   "lon": 77.078013,
+   "address": ""
+  },
+  {
+   "id": "osm:node/9936631187",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.988106,
+   "lon": 77.550838,
+   "address": ""
+  },
+  {
+   "id": "osm:relation/17127882",
+   "name": "APMC Market Dasanapura",
+   "category": "Market / Mandi",
+   "lat": 13.106124,
+   "lon": 77.445065,
+   "address": "Huskur Road"
+  },
+  {
+   "id": "osm:relation/17817266",
+   "name": "APMC Yard Bangarpet - 563114",
+   "category": "Market / Mandi",
+   "lat": 12.979047,
+   "lon": 78.157663,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1003161628",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 15.773001,
+   "lon": 75.116776,
+   "address": ""
+  },
+  {
+   "id": "osm:way/100576513",
+   "name": "Kodava Samaja Shopping Complex",
+   "category": "Market / Mandi",
+   "lat": 12.420417,
+   "lon": 75.740405,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1046569105",
+   "name": "APMC Market",
+   "category": "Market / Mandi",
+   "lat": 12.716753,
+   "lon": 77.274623,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1046569112",
+   "name": "APMC Market",
+   "category": "Market / Mandi",
+   "lat": 12.658844,
+   "lon": 77.213016,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1050589715",
+   "name": "BMP Market",
+   "category": "Market / Mandi",
+   "lat": 12.961378,
+   "lon": 77.613963,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1074881566",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.898044,
+   "lon": 77.63487,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1076398557",
+   "name": "Sampangi Rama Nagar Vegetables Market",
+   "category": "Market / Mandi",
+   "lat": 12.966608,
+   "lon": 77.592509,
+   "address": "6th Cross Road"
+  },
+  {
+   "id": "osm:way/1077849641",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 16.336204,
+   "lon": 75.282011,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1077854172",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 16.387953,
+   "lon": 75.111636,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1079850391",
+   "name": "ಶ್ರೀ ರಾಮ ಮಾರ್ಕೆಟ್",
+   "category": "Market / Mandi",
+   "lat": 17.562944,
+   "lon": 76.567669,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1085061921",
+   "name": "Farm Shop",
+   "category": "Farm Shop",
+   "lat": 12.845271,
+   "lon": 77.689725,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1098714750",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 16.217021,
+   "lon": 77.360514,
+   "address": ""
+  },
+  {
+   "id": "osm:way/113800231",
+   "name": "Malleshwaram 8th Cross Market",
+   "category": "Market / Mandi",
+   "lat": 12.999034,
+   "lon": 77.570539,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1150654219",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.597598,
+   "lon": 75.847764,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1163783145",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.937146,
+   "lon": 77.569197,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1167161248",
+   "name": "Banashankari Market",
+   "category": "Market / Mandi",
+   "lat": 12.916762,
+   "lon": 77.573819,
+   "address": ""
+  },
+  {
+   "id": "osm:way/119132975",
+   "name": "Thippasandra Market",
+   "category": "Market / Mandi",
+   "lat": 12.972548,
+   "lon": 77.650537,
+   "address": "Thippasandra Main Road"
+  },
+  {
+   "id": "osm:way/1209134486",
+   "name": "IIHR Sales Counter",
+   "category": "Farm Shop",
+   "lat": 13.028173,
+   "lon": 77.581221,
+   "address": ""
+  },
+  {
+   "id": "osm:way/122442478",
+   "name": "APMC Yard",
+   "category": "Market / Mandi",
+   "lat": 13.944092,
+   "lon": 75.551591,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1233754560",
+   "name": "Fruit and Vegetable Marketplace",
+   "category": "Market / Mandi",
+   "lat": 13.096294,
+   "lon": 77.578666,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1281053213",
+   "name": "Commisseriate of Agriculture",
+   "category": "Agriculture Office",
+   "lat": 12.976518,
+   "lon": 77.585161,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1281397133",
+   "name": "GKVK Mangoes Seller",
+   "category": "Farm Shop",
+   "lat": 13.075112,
+   "lon": 77.570708,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1294790838",
+   "name": "Hotel Leroy Grand",
+   "category": "Market / Mandi",
+   "lat": 13.024305,
+   "lon": 77.546892,
+   "address": ""
+  },
+  {
+   "id": "osm:way/130228303",
+   "name": "Agricultural Produce Marketing Committee",
+   "category": "Market / Mandi",
+   "lat": 16.836502,
+   "lon": 75.724098,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1311159734",
+   "name": "Sri Krishnadevaraya Palike Bazaar",
+   "category": "Market / Mandi",
+   "lat": 12.97177,
+   "lon": 77.537714,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1314362689",
+   "name": "Santhe - Market",
+   "category": "Market / Mandi",
+   "lat": 13.751177,
+   "lon": 74.729732,
+   "address": ""
+  },
+  {
+   "id": "osm:way/131442463",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.950656,
+   "lon": 77.59133,
+   "address": ""
+  },
+  {
+   "id": "osm:way/131938207",
+   "name": "Urva Store Market",
+   "category": "Market / Mandi",
+   "lat": 12.900489,
+   "lon": 74.836045,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1327806628",
+   "name": "Govt veterinary hospital",
+   "category": "Veterinary Hospital",
+   "lat": 13.797903,
+   "lon": 76.28043,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1327817082",
+   "name": "Horticulture department",
+   "category": "Agriculture Office",
+   "lat": 13.800029,
+   "lon": 76.284558,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1329407857",
+   "name": "APMC grounds",
+   "category": "Market / Mandi",
+   "lat": 13.796807,
+   "lon": 76.292873,
+   "address": ""
+  },
+  {
+   "id": "osm:way/133496973",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 15.047505,
+   "lon": 76.213846,
+   "address": ""
+  },
+  {
+   "id": "osm:way/133628229",
+   "name": "Mandya Agriculture Office",
+   "category": "Agriculture Office",
+   "lat": 12.524734,
+   "lon": 76.883514,
+   "address": ""
+  },
+  {
+   "id": "osm:way/133728528",
+   "name": "APMC Yard",
+   "category": "Market / Mandi",
+   "lat": 15.422979,
+   "lon": 75.643315,
+   "address": ""
+  },
+  {
+   "id": "osm:way/134018388",
+   "name": "Gadag Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 15.427615,
+   "lon": 75.630494,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1350607179",
+   "name": "Cox Town Market",
+   "category": "Market / Mandi",
+   "lat": 12.998436,
+   "lon": 77.620307,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1351250471",
+   "name": "Gundlupet APMC",
+   "category": "Market / Mandi",
+   "lat": 11.82922,
+   "lon": 76.677324,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1352959759",
+   "name": "Footpath Stalls",
+   "category": "Market / Mandi",
+   "lat": 13.012646,
+   "lon": 77.554514,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1354165113",
+   "name": "Shivajinagar Shopping Complex",
+   "category": "Market / Mandi",
+   "lat": 12.990499,
+   "lon": 77.604553,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1377697663",
+   "name": "Banana Market",
+   "category": "Market / Mandi",
+   "lat": 12.310618,
+   "lon": 76.652133,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1377697666",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 12.311262,
+   "lon": 76.651943,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1409254606",
+   "name": "Flower Market",
+   "category": "Market / Mandi",
+   "lat": 12.869933,
+   "lon": 74.836414,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1410000970",
+   "name": "Garden Centre",
+   "category": "Garden Centre",
+   "lat": 12.949031,
+   "lon": 77.745916,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1410597948",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.01036,
+   "lon": 77.644748,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1414467029",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.934663,
+   "lon": 77.743412,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1425257892",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 14.421108,
+   "lon": 74.414102,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1425257909",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.706048,
+   "lon": 75.819579,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1443860175",
+   "name": "Joint Director of Agriculture",
+   "category": "Agriculture Office",
+   "lat": 17.913006,
+   "lon": 77.516632,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1447643598",
+   "name": "Fish Market - Alooru",
+   "category": "Market / Mandi",
+   "lat": 13.751026,
+   "lon": 74.730034,
+   "address": ""
+  },
+  {
+   "id": "osm:way/144989739",
+   "name": "HAL Market",
+   "category": "Market / Mandi",
+   "lat": 12.960745,
+   "lon": 77.66696,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1455433873",
+   "name": "Yelahanka Sante",
+   "category": "Market / Mandi",
+   "lat": 13.097322,
+   "lon": 77.599886,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1461702109",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.990913,
+   "lon": 77.717697,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1470455954",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.083115,
+   "lon": 77.643018,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1482440217",
+   "name": "monday market",
+   "category": "Market / Mandi",
+   "lat": 13.405179,
+   "lon": 76.623489,
+   "address": ""
+  },
+  {
+   "id": "osm:way/151707125",
+   "name": "RMC/APMC Yard",
+   "category": "Market / Mandi",
+   "lat": 14.183904,
+   "lon": 75.031355,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1535139622",
+   "name": "Duplin Complex",
+   "category": "Market / Mandi",
+   "lat": 12.309249,
+   "lon": 76.652102,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1544825806",
+   "name": "HOPCOMS Groceries",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.912684,
+   "lon": 77.590534,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1559430660",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.910613,
+   "lon": 77.598926,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1570377450",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.786756,
+   "lon": 76.242743,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1579458121",
+   "name": "City Market",
+   "category": "Market / Mandi",
+   "lat": 13.325863,
+   "lon": 75.776311,
+   "address": ""
+  },
+  {
+   "id": "osm:way/1593355989",
+   "name": "Office of the Deputy Director of Fisheries",
+   "category": "Agriculture Office",
+   "lat": 13.337346,
+   "lon": 75.804518,
+   "address": "Mudigere-Kadur Road"
+  },
+  {
+   "id": "osm:way/1597223629",
+   "name": "Agriculture Office",
+   "category": "Agriculture Office",
+   "lat": 17.913038,
+   "lon": 77.516582,
+   "address": ""
+  },
+  {
+   "id": "osm:way/167746250",
+   "name": "Shimoga Market",
+   "category": "Market / Mandi",
+   "lat": 13.930341,
+   "lon": 75.573479,
+   "address": ""
+  },
+  {
+   "id": "osm:way/168687967",
+   "name": "Tirthahalli Market",
+   "category": "Market / Mandi",
+   "lat": 13.692928,
+   "lon": 75.244636,
+   "address": ""
+  },
+  {
+   "id": "osm:way/168687972",
+   "name": "Fish  & Meat Market",
+   "category": "Market / Mandi",
+   "lat": 13.692907,
+   "lon": 75.243233,
+   "address": ""
+  },
+  {
+   "id": "osm:way/168717645",
+   "name": "Moodubelle Market",
+   "category": "Market / Mandi",
+   "lat": 13.279537,
+   "lon": 74.824828,
+   "address": ""
+  },
+  {
+   "id": "osm:way/169709281",
+   "name": "Murphy Town Market",
+   "category": "Market / Mandi",
+   "lat": 12.97889,
+   "lon": 77.627672,
+   "address": ""
+  },
+  {
+   "id": "osm:way/169825729",
+   "name": "Janata Bazaar",
+   "category": "Market / Mandi",
+   "lat": 12.975068,
+   "lon": 77.577514,
+   "address": "Kempe Gowda Road"
+  },
+  {
+   "id": "osm:way/170924288",
+   "name": "Horticulture Department",
+   "category": "Agriculture Office",
+   "lat": 13.691494,
+   "lon": 75.254294,
+   "address": ""
+  },
+  {
+   "id": "osm:way/172938170",
+   "name": "Udupi Market",
+   "category": "Market / Mandi",
+   "lat": 13.340689,
+   "lon": 74.747758,
+   "address": ""
+  },
+  {
+   "id": "osm:way/176304892",
+   "name": "Horticulture Department Plant Nursery",
+   "category": "Plant Nursery",
+   "lat": 14.468009,
+   "lon": 75.911729,
+   "address": ""
+  },
+  {
+   "id": "osm:way/186284500",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.342637,
+   "lon": 74.74751,
+   "address": ""
+  },
+  {
+   "id": "osm:way/189383267",
+   "name": "Janatha Bazaar",
+   "category": "Market / Mandi",
+   "lat": 15.34969,
+   "lon": 75.138629,
+   "address": ""
+  },
+  {
+   "id": "osm:way/202273587",
+   "name": "Sunday Market",
+   "category": "Market / Mandi",
+   "lat": 13.014572,
+   "lon": 77.682632,
+   "address": ""
+  },
+  {
+   "id": "osm:way/208375577",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.959176,
+   "lon": 78.271819,
+   "address": ""
+  },
+  {
+   "id": "osm:way/209733727",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.866853,
+   "lon": 74.839617,
+   "address": ""
+  },
+  {
+   "id": "osm:way/217536638",
+   "name": "Halasuru Fruit and Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 12.978542,
+   "lon": 77.627699,
+   "address": ""
+  },
+  {
+   "id": "osm:way/221166913",
+   "name": "Bengeri Shanivara Santhe",
+   "category": "Market / Mandi",
+   "lat": 15.367781,
+   "lon": 75.149393,
+   "address": ""
+  },
+  {
+   "id": "osm:way/221353984",
+   "name": "Janatha Bazaar",
+   "category": "Market / Mandi",
+   "lat": 13.006672,
+   "lon": 77.582133,
+   "address": ""
+  },
+  {
+   "id": "osm:way/229965685",
+   "name": "Market",
+   "category": "Market / Mandi",
+   "lat": 15.57103,
+   "lon": 76.420898,
+   "address": ""
+  },
+  {
+   "id": "osm:way/23494413",
+   "name": "City Market",
+   "category": "Market / Mandi",
+   "lat": 12.965707,
+   "lon": 77.576265,
+   "address": ""
+  },
+  {
+   "id": "osm:way/238030308",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.042012,
+   "lon": 77.59021,
+   "address": ""
+  },
+  {
+   "id": "osm:way/238151266",
+   "name": "Agricultural Produce Marketing Committee",
+   "category": "Market / Mandi",
+   "lat": 17.181432,
+   "lon": 77.27973,
+   "address": ""
+  },
+  {
+   "id": "osm:way/239544931",
+   "name": "Surathkal Market",
+   "category": "Market / Mandi",
+   "lat": 12.988338,
+   "lon": 74.802212,
+   "address": ""
+  },
+  {
+   "id": "osm:way/239544932",
+   "name": "Surathkal Old Market",
+   "category": "Market / Mandi",
+   "lat": 12.989023,
+   "lon": 74.801019,
+   "address": ""
+  },
+  {
+   "id": "osm:way/239758722",
+   "name": "KR Puram Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 13.007687,
+   "lon": 77.695047,
+   "address": ""
+  },
+  {
+   "id": "osm:way/248853710",
+   "name": "Dandeli New Market",
+   "category": "Market / Mandi",
+   "lat": 15.245701,
+   "lon": 74.623624,
+   "address": ""
+  },
+  {
+   "id": "osm:way/249316104",
+   "name": "Silk Cocoon Market",
+   "category": "Market / Mandi",
+   "lat": 13.393176,
+   "lon": 77.861969,
+   "address": ""
+  },
+  {
+   "id": "osm:way/249317695",
+   "name": "Chintamani Market",
+   "category": "Market / Mandi",
+   "lat": 13.4012,
+   "lon": 78.055326,
+   "address": ""
+  },
+  {
+   "id": "osm:way/249906103",
+   "name": "Yeshwanthpur Fish Market",
+   "category": "Market / Mandi",
+   "lat": 13.019717,
+   "lon": 77.55489,
+   "address": ""
+  },
+  {
+   "id": "osm:way/249906113",
+   "name": "Yeshwanthpur Market",
+   "category": "Market / Mandi",
+   "lat": 13.020626,
+   "lon": 77.55457,
+   "address": ""
+  },
+  {
+   "id": "osm:way/253448059",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 15.766589,
+   "lon": 76.745134,
+   "address": ""
+  },
+  {
+   "id": "osm:way/257907914",
+   "name": "K.R. Market",
+   "category": "Market / Mandi",
+   "lat": 14.470891,
+   "lon": 75.922522,
+   "address": ""
+  },
+  {
+   "id": "osm:way/260994096",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 13.028339,
+   "lon": 77.584433,
+   "address": ""
+  },
+  {
+   "id": "osm:way/289711832",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 16.701404,
+   "lon": 76.84244,
+   "address": ""
+  },
+  {
+   "id": "osm:way/292293383",
+   "name": "APMC Yard",
+   "category": "Market / Mandi",
+   "lat": 13.323058,
+   "lon": 76.253534,
+   "address": "B.H. Road"
+  },
+  {
+   "id": "osm:way/293954876",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 16.771381,
+   "lon": 77.135835,
+   "address": ""
+  },
+  {
+   "id": "osm:way/303740406",
+   "name": "Sandur Market",
+   "category": "Market / Mandi",
+   "lat": 15.079794,
+   "lon": 76.54149,
+   "address": ""
+  },
+  {
+   "id": "osm:way/308836205",
+   "name": "Yeshwanthpur APMC Market",
+   "category": "Market / Mandi",
+   "lat": 13.015895,
+   "lon": 77.545136,
+   "address": ""
+  },
+  {
+   "id": "osm:way/311412065",
+   "name": "Mannar's Market",
+   "category": "Market / Mandi",
+   "lat": 12.309837,
+   "lon": 76.651627,
+   "address": ""
+  },
+  {
+   "id": "osm:way/311412066",
+   "name": "Evening Bazaar",
+   "category": "Market / Mandi",
+   "lat": 12.30987,
+   "lon": 76.65111,
+   "address": ""
+  },
+  {
+   "id": "osm:way/311500387",
+   "name": "Krishi Vigyan Kendra",
+   "category": "Krishi Vigyan Kendra",
+   "lat": 15.421688,
+   "lon": 75.559773,
+   "address": ""
+  },
+  {
+   "id": "osm:way/311852708",
+   "name": "Makkaji Complex",
+   "category": "Market / Mandi",
+   "lat": 12.310126,
+   "lon": 76.654381,
+   "address": ""
+  },
+  {
+   "id": "osm:way/311852709",
+   "name": "Kaveripatnam Market",
+   "category": "Market / Mandi",
+   "lat": 12.310711,
+   "lon": 76.655528,
+   "address": ""
+  },
+  {
+   "id": "osm:way/314061238",
+   "name": "District HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.295385,
+   "lon": 76.628831,
+   "address": "Pancamantra Road"
+  },
+  {
+   "id": "osm:way/314218052",
+   "name": "District HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.302478,
+   "lon": 76.621544,
+   "address": "Sahukar Chennaiah Road"
+  },
+  {
+   "id": "osm:way/316014403",
+   "name": "Government Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.312603,
+   "lon": 76.646672,
+   "address": "Dhanvantri Road"
+  },
+  {
+   "id": "osm:way/317949880",
+   "name": "Karangalpady Market",
+   "category": "Market / Mandi",
+   "lat": 12.87645,
+   "lon": 74.846981,
+   "address": ""
+  },
+  {
+   "id": "osm:way/318725570",
+   "name": "MCC Market",
+   "category": "Market / Mandi",
+   "lat": 12.879739,
+   "lon": 74.858345,
+   "address": ""
+  },
+  {
+   "id": "osm:way/324769810",
+   "name": "Agricultural Produce Market Committee Yard",
+   "category": "Market / Mandi",
+   "lat": 15.393811,
+   "lon": 75.101236,
+   "address": ""
+  },
+  {
+   "id": "osm:way/326770617",
+   "name": "Chandrapura Market",
+   "category": "Market / Mandi",
+   "lat": 12.803079,
+   "lon": 77.705352,
+   "address": ""
+  },
+  {
+   "id": "osm:way/328765451",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.964052,
+   "lon": 77.578181,
+   "address": ""
+  },
+  {
+   "id": "osm:way/329913880",
+   "name": "APMC Market",
+   "category": "Market / Mandi",
+   "lat": 12.985242,
+   "lon": 76.219598,
+   "address": ""
+  },
+  {
+   "id": "osm:way/330036957",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.978661,
+   "lon": 77.633329,
+   "address": ""
+  },
+  {
+   "id": "osm:way/330755263",
+   "name": "APMC Yard",
+   "category": "Market / Mandi",
+   "lat": 16.91388,
+   "lon": 76.231679,
+   "address": ""
+  },
+  {
+   "id": "osm:way/334206568",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.895293,
+   "lon": 76.162279,
+   "address": ""
+  },
+  {
+   "id": "osm:way/335369728",
+   "name": "Deputy Directorate of Horticulture Department",
+   "category": "Agriculture Office",
+   "lat": 12.949658,
+   "lon": 77.584905,
+   "address": ""
+  },
+  {
+   "id": "osm:way/346011124",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.999559,
+   "lon": 77.620167,
+   "address": ""
+  },
+  {
+   "id": "osm:way/347175855",
+   "name": "Samrudhi Agro Seeds",
+   "category": "Agricultural Supply Shop",
+   "lat": 12.977224,
+   "lon": 77.576877,
+   "address": ""
+  },
+  {
+   "id": "osm:way/348141227",
+   "name": "TheBaghStore - All Indoor Plants in Bangalore",
+   "category": "Garden Centre",
+   "lat": 12.915519,
+   "lon": 77.605746,
+   "address": "6th Main Road , Mico Layout BTM 2nd Stage"
+  },
+  {
+   "id": "osm:way/348224038",
+   "name": "Yediyur Market",
+   "category": "Market / Mandi",
+   "lat": 12.930994,
+   "lon": 77.575896,
+   "address": "Kanakapura Road"
+  },
+  {
+   "id": "osm:way/352823250",
+   "name": "Vegetable Market",
+   "category": "Market / Mandi",
+   "lat": 15.460756,
+   "lon": 75.014456,
+   "address": ""
+  },
+  {
+   "id": "osm:way/36913441",
+   "name": "Russel Market",
+   "category": "Market / Mandi",
+   "lat": 12.985055,
+   "lon": 77.605869,
+   "address": "AM Road"
+  },
+  {
+   "id": "osm:way/374103361",
+   "name": "Agricultural Produce Marketing Committee Yard (APMC)",
+   "category": "Market / Mandi",
+   "lat": 13.689916,
+   "lon": 75.238302,
+   "address": ""
+  },
+  {
+   "id": "osm:way/37838218",
+   "name": "Yeshwantpur RMC Yard",
+   "category": "Market / Mandi",
+   "lat": 13.021776,
+   "lon": 77.54785,
+   "address": ""
+  },
+  {
+   "id": "osm:way/387857837",
+   "name": "Navanagar Market",
+   "category": "Market / Mandi",
+   "lat": 15.393136,
+   "lon": 75.081665,
+   "address": ""
+  },
+  {
+   "id": "osm:way/388050625",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 15.377733,
+   "lon": 75.11375,
+   "address": ""
+  },
+  {
+   "id": "osm:way/398012966",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 12.528049,
+   "lon": 76.891582,
+   "address": ""
+  },
+  {
+   "id": "osm:way/401205046",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.582678,
+   "lon": 76.17235,
+   "address": ""
+  },
+  {
+   "id": "osm:way/408157827",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.979174,
+   "lon": 77.641111,
+   "address": ""
+  },
+  {
+   "id": "osm:way/414060282",
+   "name": "Shettihalli Market",
+   "category": "Market / Mandi",
+   "lat": 13.31373,
+   "lon": 77.108015,
+   "address": ""
+  },
+  {
+   "id": "osm:way/414311441",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 13.342966,
+   "lon": 77.097939,
+   "address": ""
+  },
+  {
+   "id": "osm:way/421131119",
+   "name": "Ballapurpet Market",
+   "category": "Market / Mandi",
+   "lat": 12.970272,
+   "lon": 77.579469,
+   "address": ""
+  },
+  {
+   "id": "osm:way/439978796",
+   "name": "Fish Market",
+   "category": "Market / Mandi",
+   "lat": 14.276029,
+   "lon": 74.441703,
+   "address": ""
+  },
+  {
+   "id": "osm:way/445287789",
+   "name": "APMC Yard Honnavar",
+   "category": "Market / Mandi",
+   "lat": 14.297894,
+   "lon": 74.452516,
+   "address": ""
+  },
+  {
+   "id": "osm:way/46950394",
+   "name": "13th Cross Road",
+   "category": "Market / Mandi",
+   "lat": 13.003161,
+   "lon": 77.570847,
+   "address": ""
+  },
+  {
+   "id": "osm:way/475591049",
+   "name": "APMC yard",
+   "category": "Market / Mandi",
+   "lat": 12.26509,
+   "lon": 76.659551,
+   "address": ""
+  },
+  {
+   "id": "osm:way/479055789",
+   "name": "Karnad Fish Market",
+   "category": "Market / Mandi",
+   "lat": 13.085366,
+   "lon": 74.795901,
+   "address": ""
+  },
+  {
+   "id": "osm:way/484389614",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 15.346025,
+   "lon": 75.147813,
+   "address": ""
+  },
+  {
+   "id": "osm:way/487905981",
+   "name": "APMC Gauribidanuru",
+   "category": "Market / Mandi",
+   "lat": 13.587529,
+   "lon": 77.506623,
+   "address": ""
+  },
+  {
+   "id": "osm:way/495678898",
+   "name": "APMC Market",
+   "category": "Market / Mandi",
+   "lat": 12.910854,
+   "lon": 76.381676,
+   "address": ""
+  },
+  {
+   "id": "osm:way/512515890",
+   "name": "Fish and Meat Market",
+   "category": "Market / Mandi",
+   "lat": 12.964953,
+   "lon": 77.574531,
+   "address": ""
+  },
+  {
+   "id": "osm:way/532166924",
+   "name": "Johnson Market",
+   "category": "Market / Mandi",
+   "lat": 12.964171,
+   "lon": 77.606253,
+   "address": ""
+  },
+  {
+   "id": "osm:way/533819858",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 13.73264,
+   "lon": 76.119427,
+   "address": ""
+  },
+  {
+   "id": "osm:way/53831905",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 12.965304,
+   "lon": 77.562777,
+   "address": ""
+  },
+  {
+   "id": "osm:way/548659011",
+   "name": "APMC Market",
+   "category": "Market / Mandi",
+   "lat": 13.425145,
+   "lon": 75.25577,
+   "address": ""
+  },
+  {
+   "id": "osm:way/548963967",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.943272,
+   "lon": 77.542397,
+   "address": ""
+  },
+  {
+   "id": "osm:way/549143079",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 14.621681,
+   "lon": 75.629604,
+   "address": ""
+  },
+  {
+   "id": "osm:way/549143080",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 14.620772,
+   "lon": 75.640012,
+   "address": ""
+  },
+  {
+   "id": "osm:way/549373062",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.952995,
+   "lon": 77.577108,
+   "address": ""
+  },
+  {
+   "id": "osm:way/555380140",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 15.755573,
+   "lon": 75.154431,
+   "address": ""
+  },
+  {
+   "id": "osm:way/627281695",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 16.162488,
+   "lon": 76.519137,
+   "address": ""
+  },
+  {
+   "id": "osm:way/638568551",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 14.958576,
+   "lon": 74.717682,
+   "address": ""
+  },
+  {
+   "id": "osm:way/641214879",
+   "name": "APMC Market Yard",
+   "category": "Market / Mandi",
+   "lat": 15.887248,
+   "lon": 74.50335,
+   "address": ""
+  },
+  {
+   "id": "osm:way/653165547",
+   "name": "Karnad Market",
+   "category": "Market / Mandi",
+   "lat": 13.085399,
+   "lon": 74.794701,
+   "address": ""
+  },
+  {
+   "id": "osm:way/663287128",
+   "name": "Agricultural Produce Marketing Committee",
+   "category": "Market / Mandi",
+   "lat": 17.352423,
+   "lon": 76.838249,
+   "address": ""
+  },
+  {
+   "id": "osm:way/671789028",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 14.097121,
+   "lon": 77.279482,
+   "address": ""
+  },
+  {
+   "id": "osm:way/688356352",
+   "name": "Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.979026,
+   "lon": 77.626466,
+   "address": ""
+  },
+  {
+   "id": "osm:way/68873696",
+   "name": "APMC Office",
+   "category": "Market / Mandi",
+   "lat": 13.310244,
+   "lon": 76.942169,
+   "address": ""
+  },
+  {
+   "id": "osm:way/68873698",
+   "name": "Fertilizer Shop",
+   "category": "Agricultural Supply Shop",
+   "lat": 13.308969,
+   "lon": 76.94398,
+   "address": ""
+  },
+  {
+   "id": "osm:way/731911324",
+   "name": "Tamanna Arcade",
+   "category": "Market / Mandi",
+   "lat": 15.874871,
+   "lon": 74.512807,
+   "address": ""
+  },
+  {
+   "id": "osm:way/737530279",
+   "name": "HOPCOMS",
+   "category": "HOPCOMS Outlet",
+   "lat": 12.968163,
+   "lon": 77.528416,
+   "address": ""
+  },
+  {
+   "id": "osm:way/746705868",
+   "name": "APMC Market",
+   "category": "Market / Mandi",
+   "lat": 12.860701,
+   "lon": 77.790573,
+   "address": ""
+  },
+  {
+   "id": "osm:way/788332689",
+   "name": "APMC",
+   "category": "Market / Mandi",
+   "lat": 15.333294,
+   "lon": 74.776733,
+   "address": ""
+  },
+  {
+   "id": "osm:way/803346375",
+   "name": "Government Veterinary Hospital",
+   "category": "Veterinary Hospital",
+   "lat": 12.924809,
+   "lon": 77.617492,
+   "address": ""
+  },
+  {
+   "id": "osm:way/824005143",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 12.65557,
+   "lon": 76.489456,
+   "address": ""
+  },
+  {
+   "id": "osm:way/845587715",
+   "name": "APMC VEGETABLE MARKET DASANAPURA",
+   "category": "Market / Mandi",
+   "lat": 13.110013,
+   "lon": 77.43787,
+   "address": ""
+  },
+  {
+   "id": "osm:way/942284377",
+   "name": "APMC Yard",
+   "category": "Market / Mandi",
+   "lat": 13.312195,
+   "lon": 77.538795,
+   "address": ""
+  },
+  {
+   "id": "osm:way/970387986",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 11.916301,
+   "lon": 76.939257,
+   "address": ""
+  },
+  {
+   "id": "osm:way/971773972",
+   "name": "TAPMCS Market",
+   "category": "Market / Mandi",
+   "lat": 12.580267,
+   "lon": 77.033164,
+   "address": ""
+  },
+  {
+   "id": "osm:way/976558863",
+   "name": "Market / Mandi",
+   "category": "Market / Mandi",
+   "lat": 16.460528,
+   "lon": 76.522844,
+   "address": ""
+  }
+ ]
+}
