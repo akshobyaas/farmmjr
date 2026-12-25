@@ -1,35 +1,19 @@
-# Smart Farming Project
+# Smart Farming Guidance System
 
-AI-Based Crop Disease Detection and Smart Farming Guidance System — B.E. Major Project, NIE, Dept. of ISE, Batch 27.
+Helps Karnataka farmers spot crop diseases from a leaf photo and decide what to do next, in English, Kannada or Hindi.
 
-## Current Status: All 23 phases complete, plus the feature/USP passes below (Deployment on hold)
+- **Disease detection:** upload a leaf photo and a MobileNetV2 CNN returns a prediction with a confidence score, symptoms and treatment. Low-confidence results are passed towards an expert.
+- **Risk alerts:** weather forecasts drive day-by-day disease warnings for the farmer's own location and crop stage.
+- **Crop tracker and farming diary:** growth stages, daily tasks, activity logs and AI analysis of each entry.
+- **Voice assistant:** ask questions by voice and hear the answer in English, Kannada or Hindi.
 
-Phases 1–21 of the original plan are built and verified. **Phase 22 (Deployment) is intentionally on
-hold** — everything below runs locally. Phase 23 (final documentation/presentation prep) was folded
-into the ongoing documentation work below rather than treated as a separate step.
+**Built with:** Django, React, TensorFlow, Gemini and self-hosted Meta MMS speech models.
 
-Beyond the original 23-phase plan, these passes have since been built, reviewed, and shipped:
+**Status:** feature-complete and runs locally; there is no public demo yet. B.E. major project, Department of ISE, NIE Mysuru, 2027 batch.
 
-- The **Crop Lifecycle Tracker** — per-crop growth-stage tracking, proactive weather-driven disease
-  risk alerts, and a "Today's Tasks" dashboard card, all backed by real researched agronomy content.
-- The **Farming Diary** — a daily activity log (irrigation/fertilizer/spraying/pruning/notes, with an
-  optional photo run through the same CNN pipeline as a regular scan) plus a Gemini-backed AI analysis
-  of each entry, failing soft to a plain-language message if no key is configured.
-- The **Kannada Voice Assistant** — the chatbot is now a real Gemini-backed conversational assistant
-  (not a fixed FAQ matcher), with voice input and spoken replies in English, Kannada, or Hindi through
-  self-hosted Meta MMS speech models (no per-request cost, no browser speech API needed).
-- **Crop Protection** — a day-by-day disease-risk outlook and a farm risk map, a biological product
-  recommender with cited doses, and day-7/day-14 treatment outcome follow-ups reviewed by an expert
-  (the `protection` app).
-- A **project-wide cleanup**, in three completed parts — splitting the frontend's single `App.css`
-  into per-page CSS Modules plus a dedicated data hook per page, a dead-code/naming/duplication audit,
-  and a backend restructure standardizing API response conventions and splitting two oversized files
-  into per-feature modules — plus this documentation pass, the fourth and last part.
-- A **UI and hands-on testing pass** (December 2026) — readable type sizes and labels, a risk map key,
-  "Needs checking" tags on low-confidence scans, and fixes from using the whole app as a farmer and as
-  an expert on a phone-sized screen (see *Recent fixes* below).
+[Setup](#setup-instructions) · [API reference](#full-api-reference) · [Project structure](#project-structure) · [Known limitations](#known-limitations)
 
-### What's built
+## What's built
 
 - **Secure accounts** — JWT auth (short-lived access tokens, rotating/blacklisted refresh tokens),
   email verification and password reset via single-use self-expiring tokens, an in-flow "change my
@@ -77,7 +61,7 @@ Beyond the original 23-phase plan, these passes have since been built, reviewed,
 - **445 backend automated tests, 473 frontend automated tests**, all passing and run by GitHub
   Actions on every push, plus hands-on end-to-end testing in a real browser against the running app.
 
-### Recent fixes (hands-on test, December 2026)
+## Recent fixes (hands-on test, December 2026)
 
 - A brief server restart or dropped connection no longer logs the farmer out (only an invalid
   session does).
